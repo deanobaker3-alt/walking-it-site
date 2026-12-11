@@ -7,7 +7,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Breachwalk · Watch real cyber attacks unfold, step by step</title>
 <meta name="author" content="Dean Baker">
@@ -23,9 +23,7 @@
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" type="image/png" href="../shared/brand/breachwalk-fav.png">
 <link rel="apple-touch-icon" href="../shared/brand/breachwalk-touch.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/fonts/fonts.css">
 <style>
 /* ================= THEMES ================= */
 :root,[data-theme="dark"]{
@@ -789,7 +787,7 @@ pre.q{margin:0 12px;background:#060a14;color:#cfe0ff;border:1px solid var(--line
 .seg button,.defbtn{white-space:nowrap}
 @media (max-width:480px){
   .brand b{font-size:13px;letter-spacing:1.5px}.brand small.by{font-size:9px;letter-spacing:.8px}
-  [data-theme="pixel"] .brand b{font-size:7px;line-height:1.7;letter-spacing:0}[data-theme="pixel"] .top .iconbtn,[data-theme="pixel"] .top .anabtn,[data-theme="pixel"] .top .search{width:30px;height:30px;padding:0;display:grid;place-items:center;gap:0}[data-theme="pixel"] .brand small.by{font-size:5.5px;letter-spacing:0}
+  [data-theme="pixel"] .brand b{font-size:7px;line-height:1.7;letter-spacing:0}[data-theme="pixel"] .top .iconbtn,[data-theme="pixel"] .top .anabtn,[data-theme="pixel"] .top .search{width:30px;height:30px;padding:0;display:grid;place-items:center;gap:0}[data-theme="pixel"] .tb .hide-m{display:none}[data-theme="pixel"] .brand small.by{font-size:5.5px;letter-spacing:0}
   .seg button{padding:6px 8px;letter-spacing:.5px}.defbtn{padding:6px 8px;letter-spacing:.5px}
   [data-theme="pixel"] .seg button,[data-theme="pixel"] .defbtn{font-size:6.5px;padding:6px 7px}
 }
@@ -797,6 +795,9 @@ pre.q{margin:0 12px;background:#060a14;color:#cfe0ff;border:1px solid var(--line
 .why b{display:inline;margin:0}
 [data-theme="pixel"] .why b{color:var(--amber)}
 
+/* small phones: keep the whole wordmark and the red IT visible (buttons a little smaller) */
+@media (max-width:400px){.top{gap:6px}.top .tb{gap:4px}.top .iconbtn,.top .anabtn{width:34px;min-width:34px;height:34px;padding:0}.brand b{font-size:11.5px;letter-spacing:1px}.brand small.by{font-size:8px;letter-spacing:.3px}[data-theme="pixel"] .top .iconbtn,[data-theme="pixel"] .top .anabtn{width:28px;min-width:28px;height:28px}[data-theme="pixel"] .brand b{font-size:6px}[data-theme="pixel"] .brand small.by{font-size:5px}}
+@media (max-width:340px){.brand small.by,[data-theme="pixel"] .brand small.by{display:none}.brand b{font-size:10.5px;letter-spacing:.6px}}
 /* =====================================================================
    4K POLISH LAYER: lighting, depth and micro-interactions.
    Visual-only (colour, light, shadow, motion); sizes live in the rules above.
@@ -897,7 +898,7 @@ body[data-theme="light"]{background:radial-gradient(1100px 700px at 8% -12%,rgba
 /* the IT in "Walking IT" is always red */
 .itr{color:var(--red);font-style:italic;font-weight:600;padding-right:1px}
 [data-theme="dark"] .itr{text-shadow:0 0 10px rgba(255,90,110,.45)}
-[data-theme="pixel"] .itr{color:var(--amber);font-style:normal;text-shadow:none}
+[data-theme="pixel"] .itr{color:var(--red);font-style:normal;text-shadow:none}
 
 /* contrast fixes (audit, 25 Nov 2026): darker red in light mode, dark text on the lit pixel Diagnose button,
    and locked questions keep readable headings (only the not-yet-usable buttons are dimmed) */

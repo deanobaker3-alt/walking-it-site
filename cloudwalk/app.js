@@ -61,7 +61,7 @@ ATT.forEach(a => {
 });
 
 const S = {
-  theme: store.get(K.theme, "dark"), view: store.get(K.view, "net"), speed: store.get(K.speed, 1), sound: store.get(K.sound, false),
+  theme: store.get("walkingit:theme", store.get(K.theme, "dark")),  // one theme across Walking IT (falls back to this walk's old setting) view: store.get(K.view, "net"), speed: store.get(K.speed, 1), sound: store.get(K.sound, false),
   cat: "all", A: null, step: -1, msgI: 0, phase: "overview", playing: false, token: 0, busy: false,
   evRows: [], seqRows: [], comp: new Set(), insp: -1, timers: [],
   defs: store.get(K.defs, {}), prog: store.get(K.prog, {}), xp: store.get(K.xp, 0), hudXp: store.get(K.xp, 0), vb: null, camTok: 0,
@@ -1328,7 +1328,7 @@ function themeMenu() {
   $("#themeMenu").innerHTML = `<div class="menu">${THEMES.map(([k, l, c]) => `<button data-theme-set="${k}" class="${S.theme === k ? "on" : ""}"><span class="sw" style="background:${c}"></span>${l}${S.theme === k ? " ✓" : ""}</button>`).join("")}</div>`;
 }
 function setTheme(k) {
-  S.theme = k; store.set(K.theme, k); closeMenus(); renderTheme();
+  S.theme = k; store.set(K.theme, k); store.set("walkingit:theme", k); closeMenus(); renderTheme();
   if (k === "pixel") toast("INSERT COIN · PIXEL MODE");
   if (S.mode === "analyst") { renderCase(); renderInfo(); renderEv(); renderSide(); renderTiles(); updateControls(); return; }
   const keep = {phase: S.phase, step: S.step};
