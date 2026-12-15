@@ -23,6 +23,10 @@
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" type="image/png" href="shared/brand/walkingit-fav.png">
 <link rel="apple-touch-icon" href="shared/brand/walkingit-touch.png">
+<!-- fetch the main fonts straight away, so they're usually in before the first paint and the heading doesn't re-wrap -->
+<link rel="preload" href="shared/fonts/ibm-plex-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shared/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shared/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/fonts/fonts.css">
 <style>
 /* ================= THEMES (shared with every -walk) ================= */
