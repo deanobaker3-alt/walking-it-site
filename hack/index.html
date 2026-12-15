@@ -433,11 +433,14 @@ a.wt:hover{border-color:var(--accent)}
 @media (max-width:480px){.wi-grid{grid-template-columns:1fr}}
 
 /* ================= RESPONSIVE + MOTION ================= */
+/* the case is drawn by JavaScript: until it is, keep the footer below the fold so it doesn't jump */
+#app:empty{min-height:100vh}
+[hidden]{display:none!important}
 @media (max-width:980px){.case{grid-template-columns:1fr}.verdict{position:static}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .wrap{padding:0 14px}
   h1{font-size:22px}[data-theme="pixel"] h1{font-size:13px}
-  .tb .lbl{display:none}
+  .tb .lbl{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}  /* hidden on phones but still read out, so the icon buttons keep their names */
   .brand b{font-size:16px;letter-spacing:2px}[data-theme="pixel"] .brand b{font-size:11px}
   .brand small{display:none}
   .words{grid-template-columns:1fr}
@@ -514,6 +517,7 @@ button.aq:active{transform:scale(.99)}
 </style>
 </head>
 <body data-theme="dark">
+<script src="theme-early.js"></script>
 <div class="crt"></div>
 <a class="sr" href="#main">Skip to the case</a>
 <header class="top wrap">
