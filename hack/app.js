@@ -81,7 +81,7 @@ const PREVIEW = !DEMO && !!SCH.previewKey && hashCode(sess.get("hdh:preview") ||
 const K = {theme: "walkingit:theme", data: DEMO ? "hdh:demo:v1" : PREVIEW ? "hdh:preview:v1" : "hdh:v1"};
 const S = {theme: store.get(K.theme, "dark"), data: store.get(K.data, null), cur: -1, live: -1, focus: null};
 if (!THEMES.some(t => t[0] === S.theme)) S.theme = "dark";
-if (!S.data || typeof S.data !== "object" || !S.data.cases) S.data = {v: 1, cases: {}};
+if (!S.data || typeof S.data !== "object" || Array.isArray(S.data) || !S.data.cases || typeof S.data.cases !== "object" || Array.isArray(S.data.cases)) S.data = {v: 1, cases: {}};
 const save = () => store.set(K.data, S.data);
 const isPixel = () => S.theme === "pixel";
 const T = (simple, pixel) => isPixel() ? pixel : simple;
