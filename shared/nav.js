@@ -61,7 +61,7 @@ function open() {
     <div class="sep" role="separator"></div>
     ${WALKS.map(([id, name, sub]) => item(`../${id}/index.html`, `${name}<i>WALK</i>`, P ? sub.toUpperCase() : sub, id === here)).join("")}
     <div class="sep" role="separator"></div>
-    ${item("https://deanobaker3-alt.github.io/hump-day-hack/", "HUMP DAY <i>HACK</i>", P ? "A NEW CASE EVERY WEDNESDAY" : "A new case every Wednesday", here === "hack")}
+    ${item("../hack/", "HUMP DAY <i>HACK</i>", P ? "A NEW CASE EVERY WEDNESDAY" : "A new case every Wednesday", here === "hack")}
     ${window.WITOUR ? `<div class="sep" role="separator"></div><a role="menuitem" href="#" data-wi-tour="1"><span><span class="wm" style="letter-spacing:1px">▶ ${P ? "TAKE THE TOUR" : "Take the tour"}</span><small>${P ? "WHAT EVERY PANEL DOES" : "What every panel on this page does"}</small></span></a>` : ""}
   </div>`;
   btn.setAttribute("aria-expanded", "true"); btn.classList.add("on");

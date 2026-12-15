@@ -35,7 +35,7 @@ window.HDH_SCHEDULE = {
     {n: 19, area: "m365",       title: "The laptop from the spares cupboard"},
     {n: 20, area: "security",   title: "Prove you're not a robot"}
   ],
-  walkingIT: "",
+  walkingIT: "../",
   /* demo links for testers: ?d=CODE unlocks one case early, e.g. {"<hash of code>": 20}. Keys are hashes of the codes
      (the codes themselves are kept out of the public files). Delete a line to switch that link off. */
   demos: {},

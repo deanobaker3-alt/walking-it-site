@@ -314,7 +314,7 @@ function renderHero() {
   $("#themeLbl").textContent = T("Theme", "THEME");
 }
 /* Hump Day Hack: this week's case, from shared/hdh-schedule.js (titles only, never answers).
-   Hump Day Hack itself lives on its own site: https://deanobaker3-alt.github.io/hump-day-hack/ */
+   Hump Day Hack lives on this site at hack/ */
 function renderHdh() {
   const box = $("#hdh"), SCH = window.HDH_SCHEDULE, TM = window.HDH_TIME;
   if (!box || !SCH || !TM) { if (box) box.hidden = true; return; }
@@ -323,7 +323,7 @@ function renderHdh() {
   const area = n => (SCH.areas[SCH.cases[n - 1].area] || {}).name || "";
   let rec = null; try { rec = (JSON.parse(localStorage.getItem("hdh:v1") || "null") || {cases: {}}).cases || {}; } catch (e) { rec = {}; }
   const wm = `<div class="wm">HUMP DAY <i>HACK</i></div>`;
-  let n, h, p, cta, href = "https://deanobaker3-alt.github.io/hump-day-hack/";
+  let n, h, p, cta, href = "hack/";
   if (!cur) {
     n = 1; h = T("A new IT case to crack, every Wednesday", "NEW CASE EVERY WEDNESDAY");
     p = `${T("Case #1 drops", "CASE #1 DROPS")} <b>${esc(TM.niceRelease(1))}</b>. ${T("Read the ticket, open the evidence, find the cause, pick the fix.", "")}`;
@@ -337,7 +337,7 @@ function renderHdh() {
   } else {
     n = max; h = T("Season 1 is a wrap", "SEASON 1 CLEAR!");
     p = T(`All ${max} cases are in the archive, each with a full walkthrough.`, `ALL ${max} CASES IN THE ARCHIVE.`);
-    cta = T("Open the archive", "ARCHIVE"); href = "https://deanobaker3-alt.github.io/hump-day-hack/#archive";
+    cta = T("Open the archive", "ARCHIVE"); href = "hack/#archive";
   }
   box.hidden = false;
   box.innerHTML = `<div class="cal" aria-hidden="true">${T("Case", "CASE")}<b>${n}</b></div>
