@@ -358,7 +358,7 @@ function renderWalks() {
       <div class="w-top"><span class="w-n">${T(n, "LV " + n)}</span><span>${esc(T(w.area, w.area.toUpperCase()))}</span><span class="sp"></span>${w.start ? `<span class="badge">${T("Start here", "START")}</span>` : ""}</div>
       <div class="w-body">${walkIcon(w)}<div><h3 class="w-name" id="wn-${w.id}">${esc(w.name)}<i>WALK</i></h3><p class="w-tag">${esc(w.tagline)}</p></div></div>
       <p class="w-what">${esc(w.what)}</p>
-      <div class="w-chain"><div class="w-cl"><span>${esc(w.chainName)}</span><b class="w-st" data-def="${esc(w.stages[0] + " → " + w.stages[w.stages.length - 1])}">${esc(w.stages[0] + " → " + w.stages[w.stages.length - 1])}</b></div><div class="tiles" aria-label="${esc(w.chainName)}: ${esc(w.stages.join(", "))}">${tiles}</div></div>
+      <div class="w-chain"><div class="w-cl"><span>${esc(w.chainName)}</span><b class="w-st" data-def="${esc(w.stages[0] + " → " + w.stages[w.stages.length - 1])}">${esc(w.stages[0] + " → " + w.stages[w.stages.length - 1])}</b></div><div class="tiles" role="img" aria-label="${esc(w.chainName)}: ${esc(w.stages.join(", "))}">${tiles}</div></div>
       <div class="w-tags">${w.topics.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       <div class="w-foot"><span class="w-count">${esc(w.count)}</span><span class="sp" style="flex:1"></span><a class="btn pri" href="${esc(w.url)}" data-walk="${w.id}" >${T("Open " + full, "PLAY<span class=\"sr\"> " + full + "</span>")} <span class="arr" aria-hidden="true">›</span></a></div>
     </article>`;

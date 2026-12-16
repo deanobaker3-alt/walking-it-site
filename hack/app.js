@@ -359,7 +359,7 @@ function viewCase(n, justOpened) {
       <div class="sec"><h2>${T("Evidence locker", "EVIDENCE")}</h2><span>${st.done ? T("Case closed: everything's unlocked.", "ALL UNLOCKED") : st.clues >= MAXCLUES ? T("You've used both clues. The last locked item stays shut.", "NO CLUES LEFT") : T("Two items are open. You can unlock two of the other three, and each one costs a clue.", "2 OPEN · UNLOCK 2 OF 3")}</span></div>
       ${evid}
     </div>
-    <aside class="col"><div class="panel verdict" id="verdict" aria-labelledby="verdictH">${verdictHTML(n)}</div></aside>
+    <aside class="col"><div class="panel verdict" id="verdict" role="region" aria-labelledby="verdictH">${verdictHTML(n)}</div></aside>
   </div>`;
 }
 

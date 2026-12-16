@@ -59,7 +59,7 @@ function openPop(btn, id) {
   popBtn = btn; btn.setAttribute("aria-expanded", "true");
   pop.querySelector(".x").focus();
 }
-function qBtn(id) { const b = document.createElement("button"); b.className = "wi-q"; b.type = "button"; b.dataset.wiq = id; b.setAttribute("aria-label", "What is " + P(id).title + "?"); b.setAttribute("aria-expanded", "false"); b.textContent = "?"; return b; }
+function qBtn(id) { const b = document.createElement("button"); b.className = "wi-q"; b.type = "button"; b.dataset.wiq = id; b.setAttribute("aria-label", "Explain: " + P(id).title); b.setAttribute("aria-expanded", "false"); b.textContent = "?"; return b; }
 function addHelp() {
   const put = (sel, id, how) => { const host = document.querySelector(sel); if (!host || host.querySelector(`.wi-q[data-wiq="${id}"]`) || (host.parentNode && host.parentNode.querySelector(`:scope > .wi-q[data-wiq="${id}"]`))) return; const b = qBtn(id); if (how === "after") host.insertAdjacentElement("afterend", b); else host.appendChild(b); };
   put("#sideTitle", "side", "after");
