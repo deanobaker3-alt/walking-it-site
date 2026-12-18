@@ -1282,7 +1282,7 @@ function openAbout() {
         <li>Plain-English explanations for every step, with the technical detail one click away</li>
         <li>MITRE ATT&amp;CK techniques for every attack</li>
         <li>Three looks: simple dark, simple light and pixel arcade</li></ul>
-      <p class="muted small">Part of Walking <i class="itr">IT</i>, alongside Ticketwalk, Cloudwalk and Packetwalk. Every company, person, IP address and domain in the scenarios is made up, using documentation IP ranges and example domains. Detection queries are examples to adapt and test, not production rules. © 2026 Dean Baker. All rights reserved. Not affiliated with MITRE, Microsoft, CrowdStrike or any other vendor mentioned.</p>
+      <p class="muted small">Part of Walking <i class="itr">IT</i>, alongside Ticketwalk, Cloudwalk and Packetwalk. Free, no sign-up, no cookies, no tracking: your progress stays in your browser. Every company, person, IP address and domain in the scenarios is made up, using documentation IP ranges and example domains. Detection queries are examples to adapt and test, not production rules. © 2026 Dean Baker. All rights reserved. Not affiliated with MITRE, Microsoft, CrowdStrike or any other vendor mentioned.</p>
       <div class="row"><button class="btn pri" data-act="closeModal">${T("Got it", "OK!")}</button><button class="btn" data-act="keysFromAbout">⌨ ${T("Shortcuts", "CONTROLS")}</button></div></div></div></div>`;
 }
 

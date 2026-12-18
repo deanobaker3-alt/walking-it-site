@@ -1314,7 +1314,7 @@ function openAbout() {
         <li><b>Diagnose mode:</b> work out the fault from the clues alone</li>
         <li>Plain-English explanations for every step, with the technical detail one click away</li>
         <li>Three looks: simple dark, simple light and pixel arcade</li></ul>
-      <p class="muted small">Part of Walking <i class="itr">IT</i>, alongside Ticketwalk, Packetwalk and Breachwalk. Every company, person, device, IP address and domain in the scenarios is made up, using documentation address ranges and example domains. Error codes and cmdlets match Microsoft's documentation as of November 2026, but Microsoft changes things often, so check against your own tenant. © 2026 Dean Baker. All rights reserved. Not affiliated with Microsoft or any other vendor mentioned.</p>
+      <p class="muted small">Part of Walking <i class="itr">IT</i>, alongside Ticketwalk, Packetwalk and Breachwalk. Free, no sign-up, no cookies, no tracking: your progress stays in your browser. Every company, person, device, IP address and domain in the scenarios is made up, using documentation address ranges and example domains. Error codes and cmdlets match Microsoft's documentation as of November 2026, but Microsoft changes things often, so check against your own tenant. © 2026 Dean Baker. All rights reserved. Not affiliated with Microsoft or any other vendor mentioned.</p>
       <div class="row"><button class="btn pri" data-act="closeModal">${T("Got it", "OK!")}</button><button class="btn" data-act="keysFromAbout">⌨ ${T("Shortcuts", "CONTROLS")}</button></div></div></div></div>`;
 }
 
