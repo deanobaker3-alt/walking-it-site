@@ -113,11 +113,12 @@ main{max-width:1320px;margin:0 auto;padding:18px max(3vw,16px) 8px;display:grid;
 @keyframes louv{50%{transform:scaleY(1.9)}}
 .ledglow{animation:ledp 3.2s ease-in-out infinite}
 @keyframes ledp{50%{opacity:.7}}
-#hero .leg.r,#hero .arm.r,#hero .head{transform-box:fill-box}
-#hero .leg.r{transform-origin:50% 0}
-#hero .arm.r{transform-origin:50% 6%}
+/* fidgets move inner wrappers only: the legs and arms take their walking swing from a transform attribute, and some browsers
+   (Safari especially) apply a CSS transform-origin to that attribute too, which throws the limb off the body */
+#hero .tapg,#hero .head{transform-box:fill-box}
+#hero .tapg{transform-origin:50% 0}
 #hero .head{transform-origin:50% 100%}
-#hero.fid-tap:not(.walking) .leg.r{animation:tap .34s ease-in-out 5}
+#hero.fid-tap:not(.walking) .tapg{animation:tap .34s ease-in-out 5}
 @keyframes tap{50%{transform:translateY(-2.4px) rotate(-8deg)}}
 #hero.fid-watch:not(.walking) .arm.r{animation:armoff 2.4s linear}
 #hero.fid-watch:not(.walking) .arm2{animation:armon 2.4s linear}

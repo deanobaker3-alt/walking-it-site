@@ -704,7 +704,7 @@ function heroArt(){
   return `<g id="hero" transform="translate(${p[0].toFixed(2)},${p[1].toFixed(2)})"><ellipse class="sh" rx="15" ry="6" fill="rgba(0,0,0,.32)"/>
     <g class="body"><g class="flip" transform="scale(${hero.sx},1)">
       <g class="leg l"><rect x="-7" y="-27" width="6" height="25" rx="3" fill="#2b3a5e"/><rect x="-8.5" y="-4.5" width="8.5" height="5" rx="2.2" fill="#141821"/></g>
-      <g class="leg r"><rect x="1" y="-27" width="6" height="25" rx="3" fill="#243150"/><rect x="0" y="-4.5" width="8.5" height="5" rx="2.2" fill="#141821"/></g>
+      <g class="leg r"><g class="tapg"><rect x="1" y="-27" width="6" height="25" rx="3" fill="#243150"/><rect x="0" y="-4.5" width="8.5" height="5" rx="2.2" fill="#141821"/></g></g>
       <g class="torso">
         <g class="arm l"><rect x="-15" y="-49" width="6" height="23" rx="3" fill="#2f66cf"/><circle cx="-12" cy="-25" r="3" fill="#e2ad86"/></g>
         <path d="M-11 -30 L-11 -44 Q-11 -52 -3 -52 L3 -52 Q11 -52 11 -44 L11 -30 Q0 -26 -11 -30Z" fill="#3a7bf0"/>
