@@ -370,8 +370,9 @@ footer .soc a:hover{color:var(--text);border-color:var(--accent);text-decoration
   .brand b{font-size:16px;letter-spacing:2px}[data-theme="pixel"] .brand b{font-size:11px}
   .w-ico{width:84px;height:80px}
   .w-name{font-size:19px}[data-theme="pixel"] .w-name{font-size:12px}
-  .w-foot{flex-wrap:wrap}
-  .w-foot .btn{flex:1 1 auto}
+  .w-foot{flex-direction:column;align-items:stretch;gap:10px}  /* count above, full-width button: every card the same, however long its count */
+  .w-foot .sp{display:none}
+  .w-foot .btn{width:100%}
   .tile{font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
