@@ -145,12 +145,14 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .coffee>span{min-width:0}
 .coffee b{display:block;font:600 12px var(--mono);white-space:nowrap}
 .coffee b span{color:var(--green)}
+.coffee small{display:block;margin-top:3px;font:12px/1.4 var(--font);color:var(--muted)}
 .coffee:hover,.coffee:focus-visible{border-style:solid;border-color:rgba(var(--g),.55);background-color:rgba(var(--g),.07);box-shadow:0 0 18px -6px rgba(var(--g),var(--ga))}
 [data-theme="light"] .coffee{--g:190,120,10;--ga:.35}
 [data-theme="light"] .coffee:hover,[data-theme="light"] .coffee:focus-visible{box-shadow:0 8px 18px -10px rgba(var(--g),var(--ga))}
 [data-theme="pixel"] .coffee{border:2px dashed var(--amber);border-radius:0}
 [data-theme="pixel"] .coffee svg{stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 [data-theme="pixel"] .coffee b{font:8px var(--head);color:var(--amber);line-height:1.6;white-space:normal}
+[data-theme="pixel"] .coffee small{font:17px/1.1 var(--font);margin-top:4px}
 [data-theme="pixel"] .coffee:hover,[data-theme="pixel"] .coffee:focus-visible{border-style:solid;background:var(--panel2);box-shadow:3px 3px 0 #000}
 
 .main{min-width:0;display:flex;flex-direction:column;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
@@ -531,7 +533,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
     <div class="grp">
       <h2 class="gl" data-px="BONUS LEVELS">Rooms</h2>
       <a class="ni wi g-room" href="packetwalk/server-room/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="7" rx="1.5"/><rect x="5" y="14" width="14" height="7" rx="1.5"/><path d="M8.5 6.5h.01M8.5 17.5h.01"/></svg><span class="nl">Server Room</span><span class="new">New</span></a>
-      <span class="ni soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="nl">IT Office</span><span class="cs">Coming soon</span></span>
+      <a class="ni wi g-cloud" href="it-office/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="nl">IT Office</span><span class="new">New</span></a>
     </div>
     <div class="grp">
       <h2 class="gl" data-px="PRACTICE">Practice</h2>
@@ -542,7 +544,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
   <p class="biscuit" data-px="FREE PLAY. NO SIGN-UP. YOUR SAVES STAY IN YOUR BROWSER. NO COOKIES. NOT EVEN THE BISCUIT KIND.">Free, no sign-up. Your progress stays in your browser.<br>No cookies. Not even the biscuit kind.</p>
   <a class="coffee" href="https://buymeacoffee.com/deanbaker1x" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11.5h1.6a2.4 2.4 0 0 1 0 4.8H16.6"/><path class="steam" d="M8 3.5c-1 1 1 2 0 3.2M12 3.5c-1 1 1 2 0 3.2"/></svg>
-    <span><b data-px="INSERT COIN"><span>sudo</span> buy-me-a-coffee</b><span class="sr"> (opens Buy Me a Coffee in a new tab)</span></span>
+    <span><b data-px="INSERT COIN"><span>sudo</span> buy-me-a-coffee</b><small data-px="SUPPORT ME WITH A COFFEE">Enjoying it? Help support me with a coffee.</small><span class="sr"> (opens Buy Me a Coffee in a new tab)</span></span>
   </a>
 </aside>
 
@@ -632,13 +634,13 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
                 <p class="meta">16 steps · 3 missions <span aria-hidden="true">›</span></p>
               </div>
             </article>
-            <article class="room card soon">
-              <span class="shot" aria-hidden="true"><img src="art/it-office.webp" alt="" width="1120" height="826" loading="lazy" decoding="async"><span class="cs"><b>Coming soon</b></span></span>
+            <article class="room card bl g-cloud">
+              <span class="shot" aria-hidden="true"><img src="art/it-office.webp" alt="" width="1120" height="826" loading="lazy" decoding="async"></span>
               <div class="tb2">
-                <div class="area">Ticketwalk × Cloudwalk</div>
-                <h3 class="rname">IT Office <span class="sr">(coming soon)</span></h3>
+                <div class="area g">Ticketwalk × Cloudwalk</div>
+                <h3 class="rname"><a class="stretch" href="it-office/">IT Office</a></h3>
                 <p class="tag">Your first day in IT: set up your computer, then take the first shift.</p>
-                <p class="meta plain">22 steps · 4 tickets</p>
+                <p class="meta">22 steps · 4 tickets <span aria-hidden="true">›</span></p>
               </div>
             </article>
           </div>

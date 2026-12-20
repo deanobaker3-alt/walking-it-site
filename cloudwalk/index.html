@@ -142,6 +142,19 @@ kbd{font:11px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;
 .ctab.on b{color:var(--accentText);opacity:.9}
 [data-theme="pixel"] .ctab{font-size:15px;border-radius:0}
 .alist{overflow:auto;padding:4px 8px 10px;flex:1}
+.srl{display:flex;align-items:center;gap:10px;margin:0 8px 10px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(180deg,var(--panel2),var(--panel));color:var(--text);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.srl:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,0 6px 18px var(--glow)}
+.srl-ic{flex:none;width:34px;height:34px;padding:7px;border-radius:8px;background:var(--grid);color:var(--node);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;border:1px solid var(--line)}
+.srl-t{flex:1;display:grid;gap:1px;min-width:0}
+.srl-t b{font:600 13px var(--font);display:flex;align-items:center;gap:6px}
+.srl-t em{font:600 9.5px var(--mono);letter-spacing:1px;text-transform:uppercase;font-style:normal;color:var(--accentText);background:var(--accent);border-radius:4px;padding:1px 5px}
+.srl-t small{font-size:12px;color:var(--muted)}
+.srl-go{color:var(--muted);font-size:16px}
+[data-theme="pixel"] .srl{border-width:2px}
+[data-theme="pixel"] .srl-ic{border-radius:0}
+[data-theme="pixel"] .srl-t b{font:9px var(--head)}
+[data-theme="pixel"] .srl-t em{font:7px var(--head);border-radius:0}
+[data-theme="pixel"] .srl-t small{font-size:16px}
 .aitem{border-radius:8px;margin-bottom:4px;border:1px solid transparent;transition:background .2s,border-color .2s}
 .aitem.sel{border-color:var(--red);background:linear-gradient(90deg,rgba(255,90,110,.12),transparent 70%)}
 [data-theme="pixel"] .aitem{border-radius:0}
@@ -999,6 +1012,7 @@ body[data-theme="light"]{background:radial-gradient(1100px 700px at 8% -12%,rgba
   <aside class="side card" id="side">
     <div class="hd"><div class="h" id="sideTitle">Tickets</div><div class="ctabs" id="ctabs"></div></div>
     <div class="alist" id="alist"></div>
+    <a class="srl" href="../it-office/"><svg class="srl-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M9 19h6M12 15v4M7 8.5h6M7 11.5h4"/></svg><span class="srl-t"><b>IT Office <em>New</em></b><small>Set up a laptop with Autopilot, then work a shift</small></span><span class="srl-go" aria-hidden="true">→</span></a>
   </aside>
 
   <main class="stage card" id="stage">
