@@ -514,6 +514,14 @@ button.aq:active{transform:scale(.99)}
 .lens .px{display:none;image-rendering:pixelated;border-radius:0}
 [data-theme="pixel"] .lens img{display:none}[data-theme="pixel"] .lens .px{display:block}
 .ab-logo{display:block;width:min(180px,60%);height:auto;aspect-ratio:1;margin:0 auto 12px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+
+/* desktop: a wider page with slightly bigger type (same as the Walking IT home page) */
+@media (min-width:1200px){
+  :root,[data-theme="dark"],[data-theme="light"]{--fs:16px}
+  .wrap{max-width:1440px;width:calc(100% - 64px);padding-left:0;padding-right:0}
+  h1{font-size:34px}[data-theme="pixel"] h1{font-size:22px}
+  .case{gap:26px}
+}
 </style>
 </head>
 <body data-theme="dark">
@@ -552,5 +560,6 @@ button.aq:active{transform:scale(.99)}
 <script src="data/schedule.js"></script>
 <script src="data/cases.js"></script>
 <script src="app.js"></script>
+<script src="quirks.js"></script>
 </body>
 </html>

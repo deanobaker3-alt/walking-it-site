@@ -96,7 +96,7 @@ main{max-width:1320px;margin:0 auto;padding:18px max(3vw,16px) 8px;display:grid;
 .tab .d.ok::after{content:"";width:6px;height:3.5px;border:solid #fff;border-width:0 0 2px 2px;transform:translate(0,-1px) rotate(-45deg)}
 .tab .badge{position:absolute;top:4px;right:4px}
 @media(max-width:620px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tab{min-height:58px;font-size:13px}}
-.stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;overflow:clip;container-type:inline-size}
 .stage svg{display:block;width:100%;height:auto}
 .hit{cursor:pointer}
 .hit:focus{outline:none}
@@ -293,6 +293,53 @@ details ul{padding-left:18px;margin:6px 0}
 footer{padding:26px max(4vw,16px) 30px;color:var(--muted);font-size:14px;max-width:1320px;margin:0 auto}
 footer .itr{color:var(--red);font-style:normal;font-weight:700}
 footer a{color:var(--blue)}
+
+/* ---------- desktop first: the page is laid out for a desktop or laptop screen, then folds down for phones ---------- */
+/* intro: logo, the words, then the how-it-works chips and the numbers, all in one short band */
+.intro{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"art text side";gap:14px 26px;padding:18px 22px;align-items:center}
+.hero-art{grid-area:art;width:104px;height:104px}
+.itext{grid-area:text;min-width:0}
+.iside{grid-area:side;display:grid;gap:10px;justify-items:end}
+.intro h1{font-size:clamp(26px,2.5vw,36px);margin-bottom:6px}
+.intro .lead{font-size:16px;max-width:64ch}
+.how{margin:0;grid-template-columns:repeat(3,auto);max-width:none}
+.how li{padding:8px 12px}
+.stats{margin-top:0}
+@media(max-width:1180px){.intro{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"art text" "side side"}
+  .iside{grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start}.how{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "side";padding:18px 16px}
+  .iside{grid-template-columns:minmax(0,1fr);justify-items:stretch}.how{gap:6px}.how li{padding:9px 10px}.stats{width:100%}}
+/* nothing jumps while the page starts up: room is kept for the station buttons, empty panels stay hidden */
+.tabs:empty{min-height:62px}
+@media(max-width:620px){.tabs:empty{min-height:122px}}
+.side .card:empty{display:none}
+/* shown in the room's place until the code arrives; render() replaces it */
+.boot{display:grid;place-content:center;justify-items:center;gap:10px;aspect-ratio:760/560;max-height:var(--sceneH,none);padding:20px;text-align:center;color:var(--muted)}
+.boot b{color:var(--ink);font-size:17px}
+.spinr{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--blue);animation:spin .8s linear infinite}
+.boot .slow{opacity:0;animation:slowin .4s 8s forwards}
+@keyframes slowin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.boot .slow{opacity:1}}
+/* two columns from 901px: a wider page, the side panel stays on screen, and every scene fits the window */
+@media(min-width:901px){
+  main{max-width:1600px;grid-template-columns:minmax(0,1fr) clamp(320px,27vw,410px);align-items:start}
+  footer{max-width:1600px}
+  aside.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 6px 18px;margin:0 -6px;-webkit-mask:linear-gradient(#000 calc(100% - 18px),transparent);mask:linear-gradient(#000 calc(100% - 18px),transparent)}
+  .stage{--sceneH:max(400px,calc(100vh - 350px))}
+  .stage svg.room{width:min(100%,calc(var(--sceneH) * 760 / 560));margin:0 auto}
+  .stage svg.cz{width:min(100%,calc((var(--sceneH) - 56px) * 800 / 500));margin:0 auto;overflow:visible;clip-path:inset(0 -2000px)}
+  .stage:has(>svg.room){background:radial-gradient(ellipse at 50% 30%,light-dark(#f4f7fb,#1b2846),light-dark(#dfe5ee,#0a101d))}
+  .stage>svg.room{background:none}
+}
+/* the console: monitor, keyboard and power buttons stay put on the left while the setup steps scroll on the right */
+@container (min-width:760px){
+  .cwrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start}
+  .cleft{position:sticky;top:12px}
+  .cleft .desk{padding:18px 14px 0}
+  .cleft .screen{font-size:13px}
+  .cright{align-self:stretch;border-top:0;border-left:1px solid var(--line)}
+  .cright #raidBox:empty+#reportBox>:first-child{margin-top:0!important}
+}
 </style>
 </head>
 <body>
@@ -310,10 +357,13 @@ footer a{color:var(--blue)}
 
 <main>
   <section class="intro">
-    <div>
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="itext">
     <div class="hk"><span class="dot"></span>Packetwalk · Server Room</div>
     <h1>Build the office server</h1>
     <p class="lead">A new rack server has arrived. Fit it out, rack it, wire it and boot it, then set it up so the office can use it. Go in any order.</p>
+    </div>
+    <div class="iside">
     <ul class="how">
       <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="4.5" r="1.8"/><path d="M10 21l2.6-6.6L10 11l3-3 2.6 3.6H19M12.6 14.4L15 21M10 11l-3 2.6"/></svg><b>Walk anywhere</b><span>Click the floor<span class="dt"> or a station</span></span></li>
       <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg><b>Break things</b><span>It’s how you learn</span></li>
@@ -321,13 +371,12 @@ footer a{color:var(--blue)}
     </ul>
     <div class="stats" role="group" aria-label="At a glance"><div class="g"><b id="stSteps">0/16</b><span>steps<span class="dt"> done</span></span></div><div><b>3</b><span>missions</span></div><div class="r"><b>22</b><span>mistakes<span class="dt"> to find</span></span></div></div>
     </div>
-    <div class="hero-art" aria-hidden="true"></div>
   </section>
 
   <section aria-label="The server room">
     <nav class="tabs" id="places" aria-label="Go to"></nav>
     <section class="tips" id="tips" aria-label="Tips" aria-live="polite" hidden></section>
-    <div class="stage" id="stage"></div>
+    <div class="stage" id="stage"><div class="boot"><span class="spinr" aria-hidden="true"></span><b>Setting up the server room…</b><span class="slow">Taking a while? Try refreshing the page.</span><noscript><span>The Server Room needs JavaScript turned on.</span></noscript></div></div>
     <p class="toast" id="toast" role="status" aria-live="polite"></p>
   </section>
 
@@ -379,5 +428,6 @@ footer a{color:var(--blue)}
 </div>
 
 <script src="app.js"></script>
+<script src="../../shared/quirks.js"></script>
 </body>
 </html>

@@ -1,30 +1,87 @@
 <!DOCTYPE html>
-<!-- Walking IT by Dean Baker. © 2026 Dean Baker. All rights reserved. -->
+<!--
+  Walking IT: the page for any wrong address on the site. GitHub Pages serves it at whatever address was asked for,
+  so everything it loads uses addresses from the root of the site (/shared/...).
+  Created by Dean Baker. © 2026 Dean Baker. All rights reserved.
+-->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Wrong turn · Walking IT</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>404: Ticket not found · Walking IT</title>
 <meta name="robots" content="noindex">
+<meta name="author" content="Dean Baker">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" type="image/png" href="/shared/brand/walkingit-fav.png">
+<link rel="stylesheet" href="/shared/fonts/fonts.css">
 <style>
-html,body{margin:0;min-height:100%;background:#0a1020;color:#d9e4f5;font:16px/1.6 system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding:18vh 22px 40px;text-align:center}
-b{display:block;font:700 15px ui-monospace,Menlo,monospace;letter-spacing:2px}
-b i{color:#ff5a6e}
-h1{font:700 26px/1.3 ui-monospace,Menlo,monospace;margin:18px 0 8px}
-p{color:#8193b2;margin:0 0 22px}
-a{display:inline-block;margin:4px;padding:10px 18px;border-radius:9px;background:#4f8cff;color:#fff;text-decoration:none;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:1px;text-transform:uppercase}
-a+a{background:transparent;border:1px solid #4f8cff;color:#9fc1ff}
-a:focus-visible{outline:2px solid #52d6ff;outline-offset:3px}
+:root,[data-theme="dark"]{--bg:#0a1020;--panel:#0f172b;--line:#1f2c48;--line2:#2a3a5e;--text:#d9e4f5;--muted:#93a3c0;--red:#ff5a6e;--accent:#4f8cff;--accentText:#061226;--cyan:#52d6ff;--grid:rgba(120,150,210,.045);--plus:rgba(147,163,192,.5);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--font:"IBM Plex Sans",system-ui,sans-serif;--head:var(--mono);--r:20px}
+[data-theme="light"]{--bg:#f4f2e9;--panel:#fffdf8;--line:#e0dccd;--line2:#cfc9b6;--text:#1c2830;--muted:#55626a;--red:#c23447;--accent:#1f5fd1;--accentText:#fff;--cyan:#0d6f8f;--grid:rgba(120,110,80,.07);--plus:rgba(85,98,106,.45)}
+[data-theme="pixel"]{--bg:#0d0620;--panel:#160b33;--line:#3b1f7a;--line2:#5a2fb0;--text:#f2ecff;--muted:#b3a6e6;--red:#ff3b4e;--accent:#ff3ea5;--accentText:#1a0620;--cyan:#29e7ff;--grid:rgba(255,62,165,.07);--plus:rgba(41,231,255,.5);--mono:"VT323",ui-monospace,monospace;--font:"VT323",ui-monospace,monospace;--head:"Press Start 2P",ui-monospace,monospace;--r:0px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background-color:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:grid;place-items:center;padding:48px 22px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+[data-theme="light"] :focus-visible{outline-color:var(--accent)}
+[data-theme="pixel"] :focus-visible{outline:3px solid #ffe14a}
+.box{position:relative;width:min(640px,100%);padding:40px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);display:grid;gap:16px;justify-items:start;transition:opacity .25s,filter .25s}
+[data-theme="dark"] .box{box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+[data-theme="light"] .box{box-shadow:0 30px 60px -20px rgba(60,55,30,.2)}
+[data-theme="pixel"] .box{border-width:3px;box-shadow:8px 8px 0 #000}
+.box.off{opacity:.12;filter:blur(1px)}
+.box i.p{position:absolute;width:13px;height:13px;background:linear-gradient(var(--plus),var(--plus)) center/1px 13px no-repeat,linear-gradient(var(--plus),var(--plus)) center/13px 1px no-repeat}
+.p1{left:-20px;top:-20px}.p2{right:-20px;top:-20px}.p3{left:-20px;bottom:-20px}.p4{right:-20px;bottom:-20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:32px;height:32px;border-radius:50%}
+[data-theme="pixel"] .brand img{border-radius:0;image-rendering:pixelated}
+.brand b{font:700 15px var(--head);letter-spacing:3px}
+.brand b i{color:var(--red);padding-right:2px}
+[data-theme="pixel"] .brand b{font-size:10px;letter-spacing:1px;color:var(--cyan)}
+[data-theme="pixel"] .brand b i{color:#ffe14a;font-style:normal}
+.big{font:700 96px/1 var(--head);letter-spacing:-2px}
+[data-theme="pixel"] .big{font-size:56px;letter-spacing:0;color:var(--cyan);text-shadow:4px 4px 0 var(--accent)}
+h1{margin:0;font:700 26px var(--head)}
+[data-theme="pixel"] h1{font-size:15px;line-height:1.6;text-transform:uppercase}
+p{margin:0;font-size:17px;color:var(--muted)}
+[data-theme="pixel"] p{font-size:22px;line-height:1.25}
+.log{width:100%;padding:12px 14px;border:1px solid #1f2c48;border-radius:10px;background:#0b1326;font:13px/1.7 "IBM Plex Mono",ui-monospace,Menlo,monospace;color:#93a3c0;overflow-wrap:anywhere}
+.log .s{color:#a9bbdc}.log .m{color:#d9e4f5}
+[data-theme="pixel"] .log{border:3px solid var(--line2);border-radius:0;background:#000;font:18px/1.3 var(--mono)}
+[data-theme="pixel"] .log .m{color:#7dff3a}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--text);font:600 13px "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:1px;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accentText)}
+[data-theme="pixel"] .btn{border-radius:0;border-width:2px;font:8px var(--head);box-shadow:3px 3px 0 #000}
+#toasts{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:85;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{background:var(--panel);border:1px solid var(--line2);padding:9px 16px;border-radius:10px;font:12px "IBM Plex Mono",ui-monospace,monospace;animation:toast 2.6s ease both}
+[data-theme="pixel"] .toast{border-radius:0;font:9px var(--head);color:#ffe14a;border:3px solid #ffe14a;box-shadow:4px 4px 0 #000}
+@keyframes toast{0%{opacity:0;transform:translateY(10px)}10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+@media (max-width:560px){.box{padding:28px 22px}.big{font-size:72px}h1{font-size:22px}.box i.p{display:none}}
+@media (prefers-reduced-motion:reduce){.box{transition:none}.box.off{opacity:1;filter:none}.toast{animation:none}}
 </style>
 </head>
-<body>
-<main>
-  <b>WALKING <i>IT</i></b>
-  <h1>404: that's a wrong turn</h1>
-  <p>Nothing lives at this address. Pick a way back in.</p>
-  <a href="/">All the walks</a><a href="/hack/">This week's case</a>
+<body data-theme="dark">
+<script src="/shared/theme-early.js"></script>
+<main class="box" id="box">
+  <i class="p p1" aria-hidden="true"></i><i class="p p2" aria-hidden="true"></i><i class="p p3" aria-hidden="true"></i><i class="p p4" aria-hidden="true"></i>
+  <a class="brand" href="/" aria-label="Walking IT home"><img id="logo" src="/shared/brand/walkingit-lens-128.webp" alt="" width="32" height="32"><b>WALKING <i>IT</i></b></a>
+  <div class="big" aria-hidden="true">404</div>
+  <h1>Ticket not found.</h1>
+  <p>We've looked everywhere, including down the back of the server rack. <span id="line" aria-live="polite">Have you tried turning it off and on again?</span></p>
+  <div class="log">
+    <div><span class="t">--:--:--</span> <span class="s">WEB01 · access log</span> <span class="m">GET <span id="path">/this-page</span> → 404 Not Found</span></div>
+    <div><span class="t">--:--:--</span> <span class="s">Service desk · note</span> <span class="m">Caller: you. Priority: P4. Workaround: go back to the hub.</span></div>
+  </div>
+  <div class="row">
+    <a class="btn pri" href="/">Back to the hub <span aria-hidden="true">›</span></a>
+    <button class="btn" id="reboot" type="button">Turn it off and on again</button>
+  </div>
 </main>
+<div id="toasts"></div>
+<script src="/shared/404.js"></script>
+<script src="/shared/quirks.js"></script>
 </body>
 </html>

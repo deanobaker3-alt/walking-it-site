@@ -291,14 +291,14 @@ function bench(s){
   const V = cam(80, 104, .22, .62, .72), {C, poly, top, front, side, box, hull, rectF, T, line} = V;
   const wantR = hold === 'dimm', wantD = hold === 'disk', racked = !!s.rack;
   const X = 150, Y = 50, W = 440, D = 400, Z = 3, FR = Y + D;
-  let o = `<rect width="800" height="500" fill="url(#cWall)"/>`;
+  let o = `<rect x="-800" width="2400" height="500" fill="url(#cWall)"/>`;
   o += `<path d="M300 0V104M600 0V104" stroke="light-dark(#c6d0de,#1f2b48)" stroke-width="2"/>`;
   // the bench: top, grain, front edge
-  o += top(-80, 0, 1000, 560, 0, 'url(#cWood)');
-  o += [60, 140, 220, 320, 400, 480].map((y, i) => line([-80, y, 0], [920, y + (i % 2 ? 7 : -5), 0], `stroke="#7a5428" stroke-opacity=".13" stroke-width="${i % 3 ? 1 : 2}"`)).join('');
-  o += front(-80, 560, 1000, -40, 40, '#9c7442') + line([-80, 560, 0], [920, 560, 0], 'stroke="#e9c993" stroke-width="2"');
+  o += top(-700, 0, 2200, 560, 0, 'url(#cWood)');
+  o += [60, 140, 220, 320, 400, 480].map((y, i) => line([-700, y, 0], [1500, y + (i % 2 ? 7 : -5), 0], `stroke="#7a5428" stroke-opacity=".13" stroke-width="${i % 3 ? 1 : 2}"`)).join('');
+  o += front(-700, 560, 2200, -40, 40, '#9c7442') + line([-700, 560, 0], [1500, 560, 0], 'stroke="#e9c993" stroke-width="2"');
   const fe = C(0, 560, -40)[1];
-  o += `<rect x="0" y="${fe.toFixed(1)}" width="800" height="${(500 - fe + 1).toFixed(1)}" fill="light-dark(#a4aebe,#04070d)"/>`;
+  o += `<rect x="-800" y="${fe.toFixed(1)}" width="2400" height="${(500 - fe + 1).toFixed(1)}" fill="light-dark(#a4aebe,#04070d)"/>`;
   // the anti-static mat the server sits on
   o += top(56, 30, 650, 506, .1, 'rgba(0,0,0,.25)', 'filter="url(#cSoft2)"');
   o += box(50, 22, 0, 650, 506, 3, {t:'url(#cMat)', f:'#2a4c79', r:'#223f66'}) + top(50, 22, 650, 506, 3.01, 'url(#cMatGrid)');
@@ -402,7 +402,7 @@ const zU = u => RK.z0 + (u - 1) * RK.U;
 const rackCam = () => cam(24, 417, .3, .3, 1);
 function cabinet(V, rear){
   const {C, top, front, side, box, line} = V, {x0, x1, D, H} = RK;
-  let o = `<rect width="800" height="500" fill="url(#cWall)"/>`;
+  let o = `<rect x="-800" width="2400" height="500" fill="url(#cWall)"/>`;
   o += top(-400, -160, 1600, 900, 0, 'light-dark(#cbd3df,#131b2d)');
   for (let x = -400; x <= 1200; x += 80) o += line([x, -160, 0], [x, 740, 0], 'stroke="light-dark(#aeb9c9,#0a101d)" stroke-width="1.5"');
   for (let y = -160; y <= 740; y += 80) o += line([-400, y, 0], [1200, y, 0], 'stroke="light-dark(#aeb9c9,#0a101d)" stroke-width="1.5"');
@@ -1375,7 +1375,7 @@ function render(){
     PLACES.map(t => `<button class="tab" type="button" data-go="${t.id}" aria-current="${tab === t.id}">${ico(t.id)}${t.name}${t.id === 'board' ? (issues(S).length ? ` <span class="badge">${issues(S).length}</span>` : '') : `<span class="d ${t.done(S) ? 'ok' : ''}"><span class="vh">${t.done(S) ? ' (done)' : ''}</span></span>`}</button>`).join('');
   const bar = name => `<div class="cbar"><button class="mini" type="button" data-go="room">← Back to the room</button>${ico(tab)}<b>${name}</b></div>`;
   if (tab === 'room') $('stage').innerHTML = room(S);
-  else if (tab === 'console') $('stage').innerHTML = bar(NAMES.console) + `<div class="desk"><div class="mon"><div class="screen" id="screen" role="log" aria-live="polite"></div><span class="brand">CONTOSO</span><span class="pwr${up(S) ? ' on' : ''}"></span></div><div class="neck"></div><div class="foot"></div></div><div class="desktop"><svg class="kb" viewBox="0 0 430 64" aria-hidden="true"><rect x="4" y="6" width="380" height="54" rx="8" fill="#1d2333"/><rect x="4" y="4" width="380" height="52" rx="8" fill="#2c3449"/>${Array.from({length:4}, (_, r) => Array.from({length:r === 3 ? 1 : 14}, (_, c) => r === 3 ? '<rect x="104" y="42" width="180" height="9" rx="2" fill="#4a5470"/>' : `<rect x="${12 + c * 26.5}" y="${10 + r * 11}" width="22" height="8" rx="2" fill="#4a5470"/>`).join('')).join('')}<ellipse cx="410" cy="34" rx="13" ry="18" fill="#2c3449"/><path d="M410 18v12" stroke="#1d2333" stroke-width="2"/></svg></div><div class="cpad ctl"><div id="raidBox"></div><div class="btnrow" id="consoleBtns"></div><div id="reportBox"></div><div id="swBox"></div></div>`;
+  else if (tab === 'console') $('stage').innerHTML = bar(NAMES.console) + `<div class="cwrap"><div class="cleft"><div class="desk"><div class="mon"><div class="screen" id="screen" role="log" aria-live="polite"></div><span class="brand">CONTOSO</span><span class="pwr${up(S) ? ' on' : ''}"></span></div><div class="neck"></div><div class="foot"></div></div><div class="desktop"><svg class="kb" viewBox="0 0 430 64" aria-hidden="true"><rect x="4" y="6" width="380" height="54" rx="8" fill="#1d2333"/><rect x="4" y="4" width="380" height="52" rx="8" fill="#2c3449"/>${Array.from({length:4}, (_, r) => Array.from({length:r === 3 ? 1 : 14}, (_, c) => r === 3 ? '<rect x="104" y="42" width="180" height="9" rx="2" fill="#4a5470"/>' : `<rect x="${12 + c * 26.5}" y="${10 + r * 11}" width="22" height="8" rx="2" fill="#4a5470"/>`).join('')).join('')}<ellipse cx="410" cy="34" rx="13" ry="18" fill="#2c3449"/><path d="M410 18v12" stroke="#1d2333" stroke-width="2"/></svg></div><div class="cpad ctl cbtns"><div class="btnrow" id="consoleBtns"></div></div></div><div class="cright cpad ctl"><div id="raidBox"></div><div id="reportBox"></div><div id="swBox"></div></div></div>`;
   else $('stage').innerHTML = bar(NAMES[tab]) + (tab === 'bench' ? bench(S) : tab === 'rack' ? rack(S) : back(S));
   if (tab === 'room') { document.getElementById('world').insertAdjacentHTML('beforeend', heroArt()); placeHero(); if (walking && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
   $('panel').innerHTML = panel(S);
