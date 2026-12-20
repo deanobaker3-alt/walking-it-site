@@ -1,0 +1,8 @@
+all-MiniLM-L6-v2 (int8)
+
+minilm-int8.bin, minilm.json and vocab.txt are the int8-quantised ONNX export and the vocabulary of
+sentence-transformers/all-MiniLM-L6-v2, repacked into one flat file by tools/pack_model.py (no weights changed).
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Copyright the Sentence-Transformers authors (Nils Reimers, Iryna Gurevych) and the authors of the underlying
+MiniLM model (Microsoft). Source of the int8 export used: the @clay-design-system/embeddings npm package
+(Apache-2.0), sha256 afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1.

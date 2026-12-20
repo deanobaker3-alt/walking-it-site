@@ -1,0 +1,5 @@
+Powershelly, the Walking IT tutor. © 2026 Dean Baker. All rights reserved.
+
+model/ holds all-MiniLM-L6-v2 (int8), licensed under the Apache License 2.0: see model/NOTICE.
+The English word list in kb.json ("english") is derived from wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq),
+whose data is licensed CC BY-SA 4.0; that list is shared under the same licence.
