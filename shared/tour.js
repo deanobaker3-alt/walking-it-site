@@ -4,7 +4,6 @@
 "use strict";
 const walk = (location.pathname.match(/\/(ticketwalk|cloudwalk|packetwalk|breachwalk)\//) || [])[1];
 if (!walk) return;
-const pixel = () => document.body.getAttribute("data-theme") === "pixel";
 const store = {
   /* a saved value is only used if it's the same kind of thing as the default (number, text, list, object…),
      so an old, damaged or tampered save falls back to the default instead of breaking the page */
@@ -50,7 +49,7 @@ function openPop(btn, id) {
   const p = P(id); if (!p) return;
   pop = document.createElement("div");
   pop.className = "wi-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", p.title);
-  pop.innerHTML = `<b class="t">${p.title}</b><p>${p.text}</p><div class="row"><button class="lnk" data-wi="tour">▶ ${pixel() ? "TAKE THE TOUR" : "Take the tour"}</button><button class="x" data-wi="close">${pixel() ? "OK" : "Got it"}</button></div>`;
+  pop.innerHTML = `<b class="t">${p.title}</b><p>${p.text}</p><div class="row"><button class="lnk" data-wi="tour">▶ Take the tour</button><button class="x" data-wi="close">Got it</button></div>`;
   document.body.appendChild(pop);
   const r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   let left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
@@ -100,16 +99,16 @@ function endTour() {
 }
 function show(i) {
   tour.i = i;
-  const p = tour.list[i], target = document.querySelector(p.sel), px = pixel();
+  const p = tour.list[i], target = document.querySelector(p.sel);
   if (target && innerWidth <= 1050) target.scrollIntoView({block: "center"});
   const r = target.getBoundingClientRect(), pad = 6;
   const hole = tour.el.querySelector(".wi-hole"), bub = tour.el.querySelector(".wi-bub");
   Object.assign(hole.style, {left: (r.left - pad) + "px", top: (r.top - pad) + "px", width: (r.width + pad * 2) + "px", height: (r.height + pad * 2) + "px"});
   const n = tour.list.length, last = i === n - 1;
-  bub.innerHTML = `<div class="k">${px ? "TUTORIAL" : "Quick tour"} · ${i + 1} / ${n}</div><h3>${p.title}</h3><p>${p.text}</p>
-    <div class="row"><button class="skip" data-t="skip">${last ? "" : px ? "SKIP" : "Skip tour"}</button><span class="sp"></span>
+  bub.innerHTML = `<div class="k">Quick tour · ${i + 1} / ${n}</div><h3>${p.title}</h3><p>${p.text}</p>
+    <div class="row"><button class="skip" data-t="skip">${last ? "" : "Skip tour"}</button><span class="sp"></span>
     <div class="dots" aria-hidden="true">${tour.list.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>
-    ${i ? `<button data-t="back">${px ? "BACK" : "Back"}</button>` : ""}<button class="pri" data-t="next">${last ? (px ? "LET'S GO!" : "Let's go") : (px ? "NEXT" : "Next")}</button></div>`;
+    ${i ? `<button data-t="back">Back</button>` : ""}<button class="pri" data-t="next">${last ? "Let's go" : "Next"}</button></div>`;
   if (last) bub.querySelector(".skip").style.visibility = "hidden";
   // place the bubble beside the highlighted panel, wherever there's room
   const bw = bub.offsetWidth, bh = bub.offsetHeight, m = 14;

@@ -45,11 +45,11 @@ window.WALKS = [
   }
 ];
 
-/* "Where do you sit?" buttons: label, pixel label, and the advice shown when picked */
+/* "Where do you sit?" buttons: label, and the advice shown when picked */
 window.ROLES = [
-  {id: "new", label: "New to IT", px: "NEW PLAYER", tip: "Start with Ticketwalk: it's the day-one job. Then Cloudwalk and Packetwalk, and save Breachwalk for last."},
-  {id: "desk", label: "Service desk", px: "HELP DESK", tip: "Ticketwalk is your patch. Cloudwalk is the natural next step once tickets turn into Microsoft 365 problems."},
-  {id: "m365", label: "Microsoft 365", px: "M365", tip: "Cloudwalk: sync, MFA, Conditional Access, licensing and Intune, traced to the setting that broke."},
-  {id: "net", label: "Networking", px: "NETWORK", tip: "Packetwalk: DHCP, DNS, gateways and VPNs, with real command output and packet captures."},
-  {id: "sec", label: "Security", px: "SECURITY", tip: "Breachwalk: 15 attacks, the evidence they leave, and the defence that breaks each chain."}
+  {id: "new", label: "New to IT", tip: "Start with Ticketwalk: it's the day-one job. Then Cloudwalk and Packetwalk, and save Breachwalk for last."},
+  {id: "desk", label: "Service desk", tip: "Ticketwalk is your patch. Cloudwalk is the natural next step once tickets turn into Microsoft 365 problems."},
+  {id: "m365", label: "Microsoft 365", tip: "Cloudwalk: sync, MFA, Conditional Access, licensing and Intune, traced to the setting that broke."},
+  {id: "net", label: "Networking", tip: "Packetwalk: DHCP, DNS, gateways and VPNs, with real command output and packet captures."},
+  {id: "sec", label: "Security", tip: "Breachwalk: 15 attacks, the evidence they leave, and the defence that breaks each chain."}
 ];

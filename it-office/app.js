@@ -1,6 +1,6 @@
 /* Walking IT: IT Office. Built from tools/it-office/it-office.html by tools/build-it-office.mjs; edit the source, not this file.
    Created by Dean Baker. © 2026 Dean Baker. All rights reserved. */
-// follow the theme the visitor picked elsewhere on Walking IT (pixel arcade is dark underneath)
+// follow the theme the visitor picked elsewhere on Walking IT (an old pixel-arcade save shows dark)
 try { const v = JSON.parse(localStorage.getItem('walkingit:theme') || 'null'); if (v === 'light' || v === 'dark' || v === 'pixel') document.documentElement.dataset.theme = v === 'pixel' ? 'dark' : v; } catch(e){}
 {
 /* ---------- data ---------- */

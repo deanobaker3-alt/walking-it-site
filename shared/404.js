@@ -11,13 +11,12 @@
   var path = (location.pathname || "/").slice(0, 80);
   $("#path").textContent = path + (location.pathname.length > 80 ? "…" : "");
 
-  var THEMES = ["dark", "light", "pixel"];
+  var THEMES = ["dark", "light"];  // pixel arcade retired in December 2026: an old pixel save shows dark
   function setTheme(k) {
-    if (THEMES.indexOf(k) < 0) return;
+    if (THEMES.indexOf(k) < 0) k = "dark";
     document.body.setAttribute("data-theme", k);
-    $("#logo").src = k === "pixel" ? "/shared/brand/walkingit-lens-px19.png" : "/shared/brand/walkingit-lens-128.webp";
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", k === "light" ? "#f4f2e9" : k === "pixel" ? "#0d0620" : "#0a1020");
+    if (m) m.setAttribute("content", k === "light" ? "#f4f2e9" : "#0a1020");
     try { localStorage.setItem("walkingit:theme", JSON.stringify(k)); } catch (e) {}
   }
   setTheme(document.body.getAttribute("data-theme") || "dark");

@@ -23,8 +23,7 @@
 .sw2[aria-checked="true"] .tk{background:var(--green)}
 .sw2[aria-checked="true"] .tk::after{transform:translateX(12px)}
 .sw2.gd[aria-checked="true"] .tk{background:var(--amber)}
-[data-theme="pixel"] .sw2{font:7px var(--head);letter-spacing:.5px}
-[data-theme="pixel"] .sw2 .tk,[data-theme="pixel"] .sw2 .tk::after{border-radius:0}
+
 .n-kick{font:600 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan)}
 .n-ttl{font:700 16px var(--head);letter-spacing:.4px;margin:3px 0 8px;text-transform:uppercase}
 .n-story{font-size:15px;line-height:1.6;margin:0}
@@ -65,15 +64,7 @@
 .n-wait,.n-hint{font:12px var(--mono);color:var(--muted)}
 .n-wait::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.2s steps(4) infinite}
 @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
-[data-theme="pixel"] .n-kick{font:7px var(--head);color:var(--amber);line-height:1.8}
-[data-theme="pixel"] .n-ttl{font-size:11px;line-height:1.6;color:var(--cyan)}
-[data-theme="pixel"] .n-story{font-size:20px;line-height:1.25}
-[data-theme="pixel"] .n-msgs li{font-size:16px}[data-theme="pixel"] .n-msgs li small{font-size:14px}[data-theme="pixel"] .n-msgs li i{border-radius:0}
-[data-theme="pixel"] .n-note{border-radius:0;font-size:18px;line-height:1.2}[data-theme="pixel"] .n-note b{font:7px var(--head);line-height:1.8}
-[data-theme="pixel"] .n-more>summary{font:7px var(--head)}[data-theme="pixel"] .n-more p{font-size:18px;line-height:1.25}
-[data-theme="pixel"] .n-cont{border-radius:0;font:8px var(--head);padding:11px 13px;box-shadow:3px 3px 0 #000;background:var(--accent)}
-[data-theme="pixel"] .n-wait,[data-theme="pixel"] .n-hint{font-size:16px}
-[data-theme="pixel"] .n-badge{border-radius:0;font:6px var(--head);padding:4px 6px}
+
 @media (max-width:1050px){
   .bot{grid-template-columns:1fr}
   .narr{min-height:240px}
@@ -84,9 +75,9 @@
 /* ---------- ? help buttons and popovers ---------- */
 .wi-q{width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);display:inline-grid;place-items:center;font:600 11px var(--mono);color:var(--muted);flex:none;line-height:1;padding:0;margin-left:6px;vertical-align:1px;transition:color .2s,border-color .2s,background .2s;text-transform:none;letter-spacing:0}
 .wi-q:hover,.wi-q[aria-expanded="true"]{color:var(--text);border-color:var(--accent);background:var(--panel2)}
-[data-theme="pixel"] .wi-q{border-radius:0;border-width:2px;font:8px var(--head);width:24px;height:24px}
+
 .stage-bar .wi-q{width:30px;height:30px;border-radius:8px;background:var(--panel);margin:0}
-[data-theme="pixel"] .stage-bar .wi-q{border-radius:0}
+
 .wi-pop{position:fixed;z-index:95;width:min(320px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:wiPop .18s ease-out;font-size:13.5px;line-height:1.55;color:var(--text)}
 .wi-pop b.t{display:block;font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
 .wi-pop p{margin:0}
@@ -94,15 +85,12 @@
 .wi-pop .lnk{font:600 11px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--cyan);padding:4px 0}
 .wi-pop .x{font:600 11px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:3px 8px}
 @keyframes wiPop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
-[data-theme="pixel"] .wi-pop{border-radius:0;border:3px solid var(--violet);box-shadow:6px 6px 0 #000;font-size:18px;line-height:1.25}
-[data-theme="pixel"] .wi-pop b.t{font:8px var(--head);color:var(--amber);line-height:1.8}
-[data-theme="pixel"] .wi-pop .lnk,[data-theme="pixel"] .wi-pop .x{font:7px var(--head);border-radius:0}
 
 /* ---------- tour ---------- */
 .wi-tour{position:fixed;inset:0;z-index:96}
 .wi-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(3,6,14,.72);outline:2px solid var(--cyan);outline-offset:3px;transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 [data-theme="light"] .wi-hole{box-shadow:0 0 0 9999px rgba(19,34,59,.55)}
-[data-theme="pixel"] .wi-hole{border-radius:0;outline:3px solid var(--amber)}
+
 .wi-bub{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:16px 18px 14px;box-shadow:0 30px 80px rgba(0,0,0,.55);transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1);color:var(--text)}
 .wi-bub .k{font:600 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan)}
 .wi-bub h3{margin:4px 0 6px;font:700 17px var(--head);letter-spacing:.4px;text-transform:uppercase}
@@ -115,12 +103,6 @@
 .wi-bub button{font:600 11.5px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:7px 12px;border-radius:8px;border:1px solid var(--line2);color:var(--text)}
 .wi-bub button.pri{background:var(--accent);border-color:var(--accent);color:var(--accentText)}
 .wi-bub button.skip{border-color:transparent;color:var(--muted);padding-left:0}
-[data-theme="pixel"] .wi-bub{border-radius:0;border:3px solid var(--violet);box-shadow:8px 8px 0 #000}
-[data-theme="pixel"] .wi-bub .k{font:7px var(--head);color:var(--amber)}
-[data-theme="pixel"] .wi-bub h3{font-size:12px;line-height:1.6;color:var(--cyan)}
-[data-theme="pixel"] .wi-bub p{font-size:19px;line-height:1.25}
-[data-theme="pixel"] .wi-bub button{font:7px var(--head);border-radius:0;padding:9px 10px}
-[data-theme="pixel"] .wi-bub .dots i{border-radius:0}
 
 /* ---------- Home button ---------- */
 #wiHome{text-decoration:none}
@@ -157,10 +139,6 @@
 .n-why b{display:block;font:600 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--violet);margin-bottom:3px}
 .n-why p{margin:0;font-size:14px;line-height:1.6}
 [data-theme="light"] .n-why b{color:#5b3fc4}
-[data-theme="pixel"] .n-why{border-radius:0;border-width:2px}
-[data-theme="pixel"] .n-why b{font:7px var(--head);line-height:1.8;color:var(--violet)}
-[data-theme="pixel"] .n-why p{font-size:18px;line-height:1.25}
-
 
 /* ---------- everything that moves, made smooth ----------
    Messages and camera pans run on the GPU (see wiFly and camera in each walk's app.js).
@@ -192,11 +170,11 @@
 /* the glowing kill-chain tile and the Continue button pulse with opacity, not a repainted shadow */
 .tile.on{animation:none!important;position:relative}
 .tile.on::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 22px var(--red),0 0 4px var(--red);opacity:.35;animation:wiGlow 1.8s ease-in-out infinite;will-change:opacity;pointer-events:none}
-[data-theme="pixel"] .tile.on::after{display:none}
+
 .n-cont{position:relative}
 .n-cont.ready{animation:none!important}
 .n-cont.ready::after{content:"";position:absolute;inset:-4px;border-radius:12px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 35%,transparent),0 6px 18px -6px var(--accent);opacity:0;animation:wiGlow 1.8s ease-in-out infinite;will-change:opacity;pointer-events:none}
-[data-theme="pixel"] .n-cont.ready::after{border-radius:0}
+
 @keyframes wiGlow{0%,100%{opacity:.25}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.wi-pk{display:none}}
 

@@ -1,7 +1,7 @@
 /* Walking IT: two little extras on every page. Created by Dean Baker. © 2026 Dean Baker. All rights reserved.
    1. A hello in the browser console, for anyone who opens DevTools.
-   2. The cheat code: up, up, down, down, left, right, left, right, B, A switches to pixel arcade, and typing it again
-      switches back. It's ignored while you're typing in a box. Nothing is sent anywhere. */
+   2. The cheat code: up, up, down, down, left, right, left, right, B, A gives you an extra life (a toast and a quick
+      retro flash; no flash with reduced motion). It's ignored while you're typing in a box. Nothing is sent anywhere. */
 (function () {
   "use strict";
   try {
@@ -11,12 +11,6 @@
 
   var CODE = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
   var at = 0;
-  // each page already has its own theme switch; use whichever one this page has
-  function switcher() {
-    var all = [window.__wi, window.__tw, window.__cw, window.__pw, window.__ax, window.__hdh, window.__wi404];
-    for (var i = 0; i < all.length; i++) if (all[i] && typeof all[i].setTheme === "function") return all[i].setTheme;
-    return null;
-  }
   function toast(msg) {
     var box = document.getElementById("toasts"), d = document.createElement("div");
     d.className = "toast"; d.setAttribute("role", "status"); d.textContent = msg;
@@ -25,6 +19,21 @@
       document.body.appendChild(d);
     }
     setTimeout(function () { d.remove(); }, 2700);
+  }
+  // a quick CRT flicker with scanlines and a 1UP, over everything, gone in about a second
+  function flash() {
+    try { if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+    var d = document.createElement("div");
+    d.className = "wi-1up"; d.setAttribute("aria-hidden", "true");
+    d.style.cssText = "position:fixed;inset:0;z-index:2147483646;pointer-events:none;display:grid;place-items:center;" +
+      "background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,rgba(82,214,255,.16),rgba(10,16,32,.55));" +
+      "font:700 clamp(36px,9vw,96px)/1 ui-monospace,monospace;letter-spacing:.12em;color:#ffb547;text-shadow:3px 3px 0 #ff3ea5,0 0 24px rgba(255,181,71,.7)";
+    d.textContent = "1UP";
+    document.body.appendChild(d);
+    try {
+      d.animate([{opacity: 0}, {opacity: 1, offset: .1}, {opacity: .55, offset: .25}, {opacity: 1, offset: .4}, {opacity: 1, offset: .75}, {opacity: 0}], {duration: 1100, easing: "steps(12, end)"});
+    } catch (e) {}
+    setTimeout(function () { d.remove(); }, 1150);
   }
   document.addEventListener("keydown", function (e) {
     var t = e.target, tag = ((t && t.tagName) || "").toUpperCase();
@@ -37,17 +46,7 @@
     if (at >= CODE.length - 1) { e.preventDefault(); e.stopPropagation(); }
     if (at < CODE.length) return;
     at = 0;
-    var set = switcher();
-    if (!set) return;
-    var now = document.body.getAttribute("data-theme") || "dark", next;
-    if (now !== "pixel") {
-      try { sessionStorage.setItem("walkingit:cheat", now); } catch (x) {}
-      next = "pixel";
-    } else {
-      var was = null; try { was = sessionStorage.getItem("walkingit:cheat"); } catch (x) {}
-      next = was === "light" ? "light" : "dark";
-    }
-    set(next, true);
-    toast(next === "pixel" ? "Cheat code accepted. Extra life granted." : "Cheat code off. Back to work.");
+    toast("Cheat code accepted. Extra life granted.");
+    flash();
   }, true);
 })();

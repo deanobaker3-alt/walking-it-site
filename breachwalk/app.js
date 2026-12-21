@@ -27,7 +27,7 @@ const GLOSS = (window.GLOSSARY || []).flatMap(g => { try { return [[g[0], new Re
 const PH = ["Recon", "Initial access", "Execution & persistence", "Credential access", "Escalation & movement", "Collection & exfiltration", "Impact"];
 const CATS = [["all", "All"], ["access", "Access"], ["creds", "Creds"], ["network", "Network"], ["web", "Web"], ["malware", "Malware"], ["insider", "Insider"]];
 const SPEEDS = [0.5, 1, 1.5, 2];
-const THEMES = [["dark", "Simple · dark", "#0a1020"], ["light", "Simple · light", "#eef2f8"], ["pixel", "Pixel arcade", "#ff3ea5"]];
+const THEMES = [["dark", "Dark", "#0a1020"], ["light", "Light", "#eef2f8"]];  // pixel arcade retired in December 2026 (an old pixel save shows dark)
 const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -45,11 +45,11 @@ const store = {
   },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-const K = {theme: "attackx:theme", prog: "attackx:progress:v1", defs: "attackx:defs:v1", xp: "attackx:xp", view: "attackx:view", speed: "attackx:speed", sound: "attackx:sound", last: "attackx:last", ana: "attackx:analyst", tech: "attackx:tech"};
+const K = {theme: "attackx:theme", prog: "attackx:progress:v1", defs: "attackx:defs:v1", xp: "attackx:xp", view: "attackx:view", speed: "attackx:speed", last: "attackx:last", ana: "attackx:analyst", tech: "attackx:tech"};
 ATT.forEach(a => { a.nodeMap = {}; a.nodes.forEach(n => a.nodeMap[n.id] = n); });
 
 const S = {
-  theme: store.get("walkingit:theme", store.get(K.theme, "dark")),  // one theme across Walking IT (falls back to this walk's old setting) view: store.get(K.view, "net"), speed: store.get(K.speed, 1), sound: store.get(K.sound, false),
+  theme: store.get("walkingit:theme", store.get(K.theme, "dark")),  // one theme across Walking IT (falls back to this walk's old setting) view: store.get(K.view, "net"), speed: store.get(K.speed, 1),
   cat: "all", A: null, step: -1, msgI: 0, phase: "overview", playing: false, token: 0, busy: false,
   blocked: null, evRows: [], seqRows: [], comp: new Set(), insp: -1, timers: [],
   defs: store.get(K.defs, {}), prog: store.get(K.prog, {}), xp: store.get(K.xp, 0), hudXp: store.get(K.xp, 0), vb: null, camTok: 0,
@@ -59,14 +59,12 @@ if (!THEMES.some(t => t[0] === S.theme)) S.theme = "dark";
 if (!SPEEDS.includes(S.speed)) S.speed = 1;
 if (S.view !== "net" && S.view !== "seq") S.view = "net";
 if (!Number.isFinite(S.xp) || S.xp < 0) S.xp = S.hudXp = 0;
-const isPixel = () => S.theme === "pixel";
-const T = (simple, pixel) => isPixel() ? pixel : simple;
 const later = (fn, ms) => { const id = setTimeout(fn, ms); S.timers.push(id); return id; };
 const dur = ms => RM ? 0 : ms / S.speed;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ============================================================
-   ICONS — isometric line art (simple themes) + pixel sprites
+   ICONS — isometric line art
    ============================================================ */
 const P = (X, Y, Z) => [(X - Y) * 0.866, (X + Y) * 0.5 - Z];
 const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
@@ -222,74 +220,15 @@ function stageDefs() {
     ${[["attack", "var(--red)"], ["normal", "var(--node)"], ["data", "var(--amber)"], ["defence", "var(--green)"]].map(([k, c]) => `<radialGradient id="g-pkt-${k}"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".22" style="stop-color:${c}" stop-opacity=".85"/><stop offset=".5" style="stop-color:${c}" stop-opacity=".28"/><stop offset="1" style="stop-color:${c}" stop-opacity="0"/></radialGradient>`).join("")}
   </defs>`;
 }
-/* ---- pixel sprites (16×16, original art). Palette keys below; 'g' cells blink like LEDs. ---- */
-const SPR = {
-  laptop: ["................", "..kkkkkkkkkkkk..", "..kCCCCCCCCCCk..", "..kCbbbbbbbbCk..", "..kCbcccbbbbCk..", "..kCbbbbbbbbCk..", "..kCbccccbbbCk..", "..kCbbbbbbbbCk..", "..kCbccbbbbbCk..", "..kCCCCCCCCCCk..", "..kkkkkkkkkkkk..", ".kccccccccccccck", "kcwcwcwcwcwcwcck", "kcccccccccccccck", ".kkkkkkkkkkkkkk.", "................"],
-  server: ["....kkkkkkkk....", "....kCCCCCCk....", "....kbbbbbbk....", "....kbgbbbck....", "....kCCCCCCk....", "....kbbbbbbk....", "....kbgbbbck....", "....kCCCCCCk....", "....kbbbbbbk....", "....kbgbbbck....", "....kCCCCCCk....", "....kbbbbbbk....", "....kbgbbbck....", "....kCCCCCCk....", "....kkkkkkkk....", "................"],
-  db: ["................", "....kkkkkkkk....", "..kkCCCCCCCCkk..", "..kCCCCCCCCCCk..", "..kkCCCCCCCCkk..", "..kckkkkkkkkck..", "..kcccccccccck..", "..kcbbbgbbbbck..", "..kkcccccccckk..", "..kckkkkkkkkck..", "..kcccccccccck..", "..kcbbbgbbbbck..", "..kkcccccccckk..", "....kkkkkkkk....", "................", "................"],
-  router: ["................", "..k.........k...", "..k.........k...", "..k.........k...", "..k.........k...", ".kkkkkkkkkkkkkk.", ".kCCCCCCCCCCCCk.", ".kcbbbbbbbbbbck.", ".kcgbgbgbbbbbck.", ".kcbbbbbbbbbbck.", ".kcccccccccccck.", ".kkkkkkkkkkkkkk.", "..kk.......kk...", "................", "................", "................"],
-  ap: ["................", "...gggggggggg...", "..g..........g..", "....gggggggg....", "...g........g...", ".....gggggg.....", "................", ".......kk.......", ".......kk.......", ".kkkkkkkkkkkkkk.", ".kCCCCCCCCCCCCk.", ".kcbbbbbbbbbbck.", ".kcgbgbgbbbbbck.", ".kkkkkkkkkkkkkk.", "..kk........kk..", "................"],
-  switch: ["................", "................", "................", "................", "kkkkkkkkkkkkkkkk", "kCCCCCCCCCCCCCCk", "kcbbbbbbbbbbbbck", "kcwbwbwbwbwbwbck", "kcgbgbgbgbgbgbck", "kcbbbbbbbbbbbbck", "kcccccccccccccck", "kkkkkkkkkkkkkkkk", "................", "................", "................", "................"],
-  phone: ["................", ".....kkkkkk.....", "....kCCCCCCk....", "....kCbbbbCk....", "....kCbccbCk....", "....kCbbbbCk....", "....kCbcbbCk....", "....kCbbbbCk....", "....kCbccbCk....", "....kCbbbbCk....", "....kCCCCCCk....", "....kCCwwCCk....", "....kCCCCCCk....", ".....kkkkkk.....", "................", "................"],
-  usb: ["................", "................", "......kkkk......", "......kwwk......", "......kwwk......", ".....kkkkkk.....", ".....kCCCCk.....", ".....kcccck.....", ".....kcbbck.....", ".....kcgbck.....", ".....kcbbck.....", ".....kcccck.....", ".....kcccck.....", ".....kkkkkk.....", "................", "................"],
-  cloud: ["................", "................", "......kkkk......", ".....kCCCCk.....", "..kkkCCCCCCkk...", ".kCCCCCCCCCCCk..", "kCCCCCCCCCCCCCk.", "kCccccccccccCCCk", "kcccccccccccccck", ".kkkkkkkkkkkkkk.", "................", "................", "................", "................", "................", "................"],
-  idp: ["................", "................", "......kkkk......", ".....kCCCCk.....", "..kkkCCCCCCkk...", ".kCCCCCCCCCCCk..", "kCCCCyyyCCCCCCk.", "kCcccyccycccCCCk", "kccccyyyyyycccck", ".kkkkkkkkkkkkkk.", "................", "................", "................", "................", "................", "................"],
-  mail: ["................", "................", "................", "kkkkkkkkkkkkkkkk", "kCkCCCCCCCCCCkCk", "kCCkCCCCCCCCkCCk", "kCCCkCCCCCCkCCCk", "kCCCCkCCCCkCCCCk", "kCCCCCkCCkCCCCCk", "kCCCCCCkkCCCCCCk", "kCCCCCCCCCCCCCCk", "kcccccccccccccck", "kkkkkkkkkkkkkkkk", "................", "................", "................"],
-  /* the attacker: an original glitch-bug with bright legs, in four moods */
-  bugA: ["................", "...C........C...", "....C......C....", ".....kkkkkk.....", "....krrrrrrk....", "...krwkrrwkrk...", "...krrrrrrrrk...", "CC.kkrrrrrrkk.CC", "..CkrrbrrbrrkC..", "...krrrrrrrrk...", "CC.krrbrrbrrk.CC", "..CkrrrrrrrrkC..", "....krrrrrrk....", "...C.kkkkkk.C...", "..C..........C..", "................"],
-  bugB: ["................", "...C........C...", "....C......C....", ".....kkkkkk.....", "....krrrrrrk....", "...krwkrrwkrk...", "...krrrrrrrrk...", "..CkkrrrrrrkkC..", "CC.krrbrrbrrk.CC", "...krrrrrrrrk...", "..CkrrbrrbrrkC..", "CC.krrrrrrrrk.CC", "....krrrrrrk....", "....CkkkkkkC....", "...C........C...", "................"],
-  bugHappy: ["................", "..C..........C..", "...C........C...", ".....kkkkkk.....", "....krrrrrrk....", "...krkkrrkkrk...", "...krkwwwwkrk...", "CC.kkrkkkkrkk.CC", "..CkrrbrrbrrkC..", "...krrrrrrrrk...", "CC.krrbrrbrrk.CC", "..CkrrrrrrrrkC..", "....krrrrrrk....", "...C.kkkkkk.C...", "..C..........C..", "................"],
-  bugDizzy: ["................", "................", "...CC......CC...", ".....kkkkkk.....", "....krrrrrrk....", "...kryrrrryrk...", "...krrrkkrrrk...", "...kkrrrrrrkk...", "...krrbrrbrrk...", "...krrrrrrrrk...", "...krrbrrbrrk...", "...krrrrrrrrk...", "....krrrrrrk....", ".....kkkkkk.....", "....C......C....", "................"]
-};
-const PXPAL = {
-  normal: {k: "#0b0620", c: "#29e7ff", C: "#b8fbff", b: "#163a5c", w: "#ffffff", g: "#7dff3a", y: "#ffe14a", m: "#ff3ea5", r: "#ff3b4e", o: "#ff9a2e"},
-  hostile: {k: "#0b0620", c: "#ff3b4e", C: "#ffc2c8", b: "#5c1622", w: "#ffffff", g: "#ffe14a", y: "#ffe14a", m: "#ff3ea5", r: "#ff3b4e", o: "#ff9a2e"}
-};
-const ACCENT = {web: "y", dns: "m", dc: "o", build: "o", vpn: "y"};
-const SPRMAP = {server: "server", web: "server", dns: "server", dc: "server", build: "server", db: "db", laptop: "laptop", phone: "phone", router: "router", vpn: "router", ap: "ap", usb: "usb", switch: "switch", mail: "mail", cloud: "cloud", idp: "idp"};
-function sprite(grid, pal) {
-  const px = 4, ox = -32, oy = -60, byCol = {}, leds = [];
-  grid.forEach((row, y) => { for (let x = 0; x < 16; x++) { const ch = row[x]; if (ch === "." || !pal[ch]) continue; const d = `M${ox + x * px},${oy + y * px}h${px}v${px}h-${px}z`; if (ch === "g") leds.push(d); else (byCol[pal[ch]] = byCol[pal[ch]] || []).push(d); } });
-  return Object.entries(byCol).map(([c, ds]) => `<path d="${ds.join("")}" fill="${c}"/>`).join("") +
-    (leds.length ? `<path class="led" d="${leds.join("")}" fill="${pal.g}" style="animation-delay:-${(Math.random() * 1.4).toFixed(2)}s"/>` : "");
-}
-function pixelIcon(kind, hostile) {
-  if (kind === "attacker") {
-    const pal = PXPAL.hostile;
-    return `<g class="px bug"><g class="fr fa">${sprite(SPR.bugA, pal)}</g><g class="fr fb">${sprite(SPR.bugB, pal)}</g><g class="fr fh">${sprite(SPR.bugHappy, pal)}</g><g class="fr fd">${sprite(SPR.bugDizzy, pal)}</g>` +
-      `<g transform="translate(0,-68)"><g class="stars"><rect x="14" y="-2" width="4" height="4"/><rect x="-18" y="-2" width="4" height="4"/><rect x="-2" y="-9" width="4" height="4"/></g></g></g>`;
-  }
-  const grid = SPR[SPRMAP[kind] || "server"];
-  const mk = h => { const pal = Object.assign({}, PXPAL[h ? "hostile" : "normal"]); if (ACCENT[kind]) pal.g = pal[ACCENT[kind]]; return sprite(grid, pal); };
-  return hostile ? `<g class="px">${mk(true)}</g>` : `<g class="px"><g class="pxn">${mk(false)}</g><g class="pxh">${mk(true)}</g></g>`;
-}
 /* Highest point of each icon above the node's base, so badges and callouts sit just above it */
 const ISO_TOP = {server: -75, web: -75, dns: -65, dc: -87, build: -75, db: -58, laptop: -60, attacker: -67, phone: -40, router: -47, vpn: -47, ap: -34, usb: -20, switch: -32, mail: -56, cloud: -52, idp: -52};
 function iconTop(n) {
-  if (!isPixel()) return ISO_TOP[n.kind] || -60;
-  const grid = n.kind === "attacker" ? SPR.bugA : SPR[SPRMAP[n.kind] || "server"];
-  const row = grid.findIndex(r => /[^.]/.test(r));
-  return -60 + Math.max(0, row) * 4;
+  return ISO_TOP[n.kind] || -60;
 }
 function icon(n) {
-  const hostile = n.kind === "attacker" || n.hostile;
-  return isPixel() ? pixelIcon(n.kind, hostile) : isoIcon(n.kind);
+  return isoIcon(n.kind);
 }
 
-/* ============================================================
-   SOUND (pixel theme, opt-in)
-   ============================================================ */
-let AC = null;
-function sfx(type) {
-  if (!S.sound || !isPixel()) return;
-  try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    if (AC.state === "suspended") AC.resume();
-    const seq = {send: [[660, .05]], arrive: [[440, .05]], block: [[880, .07], [660, .07], [990, .12]], win: [[523, .08], [659, .08], [784, .08], [1047, .16]], lose: [[392, .12], [330, .12], [262, .22]], comp: [[180, .12], [140, .14]], clue: [[740, .04], [988, .06]]}[type] || [[440, .05]];
-    let t = AC.currentTime;
-    seq.forEach(([f, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = "square"; o.frequency.value = f; g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); t += d * .9; });
-  } catch (e) {}
-}
 
 /* ============================================================
    HELPERS
@@ -305,9 +244,6 @@ function tween(ms, step, done, tok) {
 function toast(msg) { const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; $("#toasts").appendChild(d); setTimeout(() => d.remove(), 2700); }
 function award(n, why, at) {
   S.xp += n; store.set(K.xp, S.xp); renderHud();
-  if (!isPixel()) return;
-  if (at && S.mode === "explore") floatText(at[0], at[1], `+${n} ${why}`, "var(--amber)");
-  else toast(`+${n} ${why}`);
 }
 function prog(a) {
   const p = S.prog[a.id];
@@ -326,8 +262,8 @@ function burst(x, y, n, cols, spread) {
   if (RM || !G.fx) return;
   for (let i = 0; i < n; i++) {
     const a = Math.PI * 2 * i / n + Math.random() * .7, d = spread * (.45 + Math.random() * .75);
-    const s = isPixel() ? (Math.random() < .5 ? 6 : 4) : 2 + Math.random() * 2.5;
-    const p = isPixel() ? el("rect", {x: (x - s / 2).toFixed(1), y: (y - s / 2).toFixed(1), width: s, height: s}) : el("circle", {cx: x, cy: y, r: s.toFixed(1)});
+    const s = (2 + Math.random() * 2.5);
+    const p = el("circle", {cx: x, cy: y, r: s.toFixed(1)});
     p.setAttribute("class", "part"); p.style.fill = cols[i % cols.length];
     p.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "px"); p.style.setProperty("--dy", (Math.sin(a) * d).toFixed(1) + "px");
     p.style.animationDuration = (650 + Math.random() * 450) + "ms";
@@ -336,21 +272,16 @@ function burst(x, y, n, cols, spread) {
 }
 function confetti() {
   if (RM || !G.fx || !S.vb) return;
-  const [vx, vy, vw, vh] = S.vb, cols = ["#7dff3a", "#29e7ff", "#ffe14a", "#ff3ea5", "#ffffff"], n = isPixel() ? 46 : 34;
+  const [vx, vy, vw, vh] = S.vb, cols = ["#7dff3a", "#29e7ff", "#ffe14a", "#ff3ea5", "#ffffff"], n = 34;
   for (let i = 0; i < n; i++) {
-    const x = vx + Math.random() * vw, y = vy + Math.random() * vh * .25, s = isPixel() ? 6 : 5;
-    const p = el("rect", {x: x.toFixed(1), y: y.toFixed(1), width: s, height: isPixel() ? s : s * 1.8, rx: isPixel() ? 0 : 1});
+    const x = vx + Math.random() * vw, y = vy + Math.random() * vh * .25, s = 5;
+    const p = el("rect", {x: x.toFixed(1), y: y.toFixed(1), width: s, height: (s * 1.8), rx: 1});
     p.setAttribute("class", "conf"); p.style.fill = cols[i % cols.length];
     p.style.setProperty("--dx", ((Math.random() - .5) * 120).toFixed(1) + "px"); p.style.setProperty("--dy", (vh * (.55 + Math.random() * .4)).toFixed(1) + "px");
     p.style.setProperty("--r", ((Math.random() - .5) * 720).toFixed(0) + "deg"); p.style.setProperty("--t", (1.3 + Math.random() * 1.1).toFixed(2) + "s");
     p.style.animationDelay = (Math.random() * .4).toFixed(2) + "s";
     G.fx.appendChild(p); setTimeout(() => p.remove(), 3000);
   }
-}
-function floatText(x, y, text, color) {
-  if (!G.fx) return;
-  const t = el("text", {x: x.toFixed(1), y: y.toFixed(1), class: "floaty"}); t.textContent = text; t.style.fill = color || "var(--amber)";
-  G.fx.appendChild(t); setTimeout(() => t.remove(), 1300);
 }
 function flash() {
   if (RM) return;
@@ -369,16 +300,10 @@ function setMood(mood, ms) {
    ============================================================ */
 function renderTheme() {
   document.body.setAttribute("data-theme", S.theme);
-  $("#sndBtn").style.display = isPixel() ? "" : "none";
-  $("#sndBtn").classList.toggle("on", S.sound);
-  $("#sndBtn").innerHTML = `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6h2.6L8.5 3v10L5.1 10H2.5z" class="fill"/>${S.sound
-    ? '<path d="M10.6 5.7a3.2 3.2 0 0 1 0 4.6M12.4 3.9a5.8 5.8 0 0 1 0 8.2"/>'
-    : '<path d="M10.5 6l3.5 4M14 6l-3.5 4"/>'}</svg>`;
-  $("#sndBtn").title = S.sound ? T("Sound on (click to mute)", "SOUND ON") : T("Sound off (click to unmute)", "SOUND OFF");
-  $("#sideTitle").textContent = T("Attacks", "SELECT STAGE");
-  $("#evTitle").textContent = T("Evidence timeline", "LOOT LOG");
-  $("#defLbl").textContent = T("Defences", "POWER-UPS");
-  $("#anaLbl").textContent = S.mode === "analyst" ? T("Exit analyst", "EXIT CASE") : T("Analyst mode", "DETECTIVE");
+  $("#sideTitle").textContent = "Attacks";
+  $("#evTitle").textContent = "Evidence timeline";
+  $("#defLbl").textContent = "Defences";
+  $("#anaLbl").textContent = S.mode === "analyst" ? "Exit analyst" : "Analyst mode";
   $("#anaBtn").classList.toggle("on", S.mode === "analyst");
   renderHud();
 }
@@ -400,7 +325,7 @@ function renderTiles() {
   let cur = 0;
   if (S.mode === "analyst") {
     $("#tiles").innerHTML = PH.map((p, i) => `<div class="tile" title="${i + 1}. ${p}">?</div>`).join("");
-    $("#kcName").textContent = T("Unknown", "???");
+    $("#kcName").textContent = "Unknown";
     return;
   }
   if (a && S.phase !== "overview") {
@@ -409,7 +334,7 @@ function renderTiles() {
     if (S.phase !== "done") cur = a.steps[S.step].ph;
   }
   $("#tiles").innerHTML = PH.map((p, i) => `<div class="tile ${cur === i + 1 ? "on" : seen.has(i + 1) ? "seen" : ""}" title="${i + 1}. ${p}">${i + 1}</div>`).join("");
-  $("#kcName").textContent = cur ? PH[cur - 1] : (S.phase === "done" ? T("Complete", "FINISHED") : "—");
+  $("#kcName").textContent = cur ? PH[cur - 1] : (S.phase === "done" ? "Complete" : "—");
 }
 function renderSide() {
   const counts = {}; ATT.forEach(a => counts[a.cat] = (counts[a.cat] || 0) + 1);
@@ -454,16 +379,15 @@ function buildStage() {
     G.links.appendChild(el("line", Object.assign({class: "linkglow", "data-l": x + "|" + y}, at)));
     G.links.appendChild(el("line", Object.assign({class: "link", "data-l": x + "|" + y}, at)));
   });
-  const px = isPixel();
   a.nodes.forEach((n, i) => {
     const hostile = n.kind === "attacker" || n.hostile;
     const g = el("g", {class: "node" + (hostile ? " hostile" : "") + (n.kind === "attacker" ? " atk" : ""), id: "n-" + n.id, transform: `translate(${n.x},${n.y})`});
-    const halo = px ? `<path d="M-30,-2h60v4h8v4h-8v4h-60v-4h-8v-4h8z"/>` : `<ellipse class="pool" rx="70" ry="25" cy="4"/><ellipse class="ring" rx="54" ry="18" cy="4"/><ellipse class="ring r2" rx="64" ry="22" cy="4"/>`;
+    const halo = `<ellipse class="pool" rx="70" ry="25" cy="4"/><ellipse class="ring" rx="54" ry="18" cy="4"/><ellipse class="ring r2" rx="64" ry="22" cy="4"/>`;
     g.innerHTML = `<g class="nin" style="animation-delay:${RM ? 0 : i * 70}ms">
-      <g class="halo">${halo}</g>${px ? `<rect class="pshadow" x="-22" y="1" width="44" height="4"/>` : ""}
+      <g class="halo">${halo}</g>
       <g class="ico">${icon(n)}</g>
-      <g class="compbadge" transform="translate(0,${iconTop(n) - (px ? 14 : 15)})">${px ? `<rect x="-34" y="-9" width="68" height="16" rx="0"/><text y="3">PWNED</text>` : `<rect x="-46" y="-9.5" width="92" height="17" rx="8.5"/><circle class="bdot" cx="-36" cy="-1" r="2.2"/><text x="6" y="2.6">COMPROMISED</text>`}</g>
-      <text class="nl" y="${px ? 22 : 36}">${esc(n.label)}</text><text class="ns" y="${px ? 38 : 52}">${esc(n.sub)}</text></g>`;
+      <g class="compbadge" transform="translate(0,${iconTop(n) - 15})"><rect x="-46" y="-9.5" width="92" height="17" rx="8.5"/><circle class="bdot" cx="-36" cy="-1" r="2.2"/><text x="6" y="2.6">COMPROMISED</text></g>
+      <text class="nl" y="36">${esc(n.label)}</text><text class="ns" y="52">${esc(n.sub)}</text></g>`;
     G.nodes.appendChild(g);
   });
   S.vb = null;
@@ -527,7 +451,7 @@ function camera(ids, instant) {
 function clearFx() { document.querySelectorAll(".wi-pk").forEach(e => e.remove()); if (G.fx) { G.fx.innerHTML = ""; G.trails.innerHTML = ""; G.call.innerHTML = ""; } }
 function anchor(id) { const n = S.A.nodeMap[id]; return [n.x, n.y - 34]; }
 /* ============================================================
-   WALKING IT: smooth messages. In the simple themes each message is an HTML layer above the map,
+   WALKING IT: smooth messages. Each message is an HTML layer above the map,
    moved by the browser's compositor (Web Animations API), so it glides even when the page is busy.
    ============================================================ */
 function wiPkLayer() {
@@ -571,7 +495,7 @@ function wiFly(ms, step, done, tok, o) {
   run.finished.then(end, () => el.remove());
 }
 function animateMsg(m, cb) {
-  const tok = S.token, px = isPixel();
+  const tok = S.token;
   const p0 = anchor(m.from), p1 = anchor(m.to);
   const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1;
   const nx = -dy / L, ny = dx / L, bend = Math.min(70, L * .16) * (m.kind === "attack" ? 1 : -1);
@@ -582,28 +506,19 @@ function animateMsg(m, cb) {
   trail.innerHTML = `<path class="trail glow k-${m.kind}" d="${trailD}" pathLength="1"/><path class="trail k-${m.kind}" d="${trailD}" pathLength="1"/>`;
   G.trails.appendChild(trail);
   const g = el("g", {class: "pkt k-" + m.kind});
-  g.innerHTML = (px ? `<g class="cube"><rect class="dotp" x="-6" y="-6" width="12" height="12"/><rect class="shine" x="-6" y="-6" width="4" height="4"/></g>` : `<circle class="pglow" r="16" fill="url(#g-pkt-${m.kind})"/><circle class="dotp" r="4"/><circle class="pcore" r="1.8"/>`) + `<g class="lbl"><rect class="card"/><text></text></g>`;
+  g.innerHTML = `<circle class="pglow" r="16" fill="url(#g-pkt-${m.kind})"/><circle class="dotp" r="4"/><circle class="pcore" r="1.8"/>` + `<g class="lbl"><rect class="card"/><text></text></g>`;
   G.fx.appendChild(g);
   const txt = g.querySelector("text"), lbl = g.querySelector(".lbl"); txt.textContent = m.label; lbl.style.opacity = 0;
   let tw = 120; try { tw = txt.getComputedTextLength(); } catch (e) {}
-  const rw = tw + 18, rh = px ? 20 : 22;
+  const rw = tw + 18, rh = 22;
   const rect = g.querySelector("rect.card");
   rect.setAttribute("x", -rw / 2); rect.setAttribute("y", -rh - 12); rect.setAttribute("width", rw); rect.setAttribute("height", rh);
   txt.setAttribute("y", -12 - rh / 2 + 1);
   const stopAt = m.blocked ? .74 : 1;
-  let lastDust = 0;
-  sfx("send");
   $("#stage").classList.add("flying");
-  (px || RM ? tween : wiFly)(dur(1950), (t, now) => {
+  (RM ? tween : wiFly)(dur(1950), (t, now) => {
     const e = ease(t) * stopAt;
     let [x, y] = bez(e);
-    if (px) {
-      y -= Math.abs(Math.sin(e * Math.PI * 3)) * 6; x = Math.round(x / 2) * 2; y = Math.round(y / 2) * 2;
-      if (now - lastDust > 60 && t < .98 && !RM) {
-        lastDust = now;
-        const d = el("rect", {class: "dust k-" + m.kind, x: x - 2, y: y - 2, width: 4, height: 4}); G.trails.appendChild(d); setTimeout(() => d.remove(), 520);
-      }
-    }
     g.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
     // label fades in once the packet has left its node, and out just before it lands, so it never sits on an icon
     lbl.style.opacity = Math.max(0, Math.min(1, (t - .06) / .12, m.blocked ? 1 : (.8 - t) / .12)).toFixed(2);
@@ -614,21 +529,19 @@ function animateMsg(m, cb) {
     const end = bez(stopAt);
     if (m.blocked) {
       const sh = el("g", {transform: `translate(${end[0].toFixed(1)},${end[1].toFixed(1)})`});
-      sh.innerHTML = `<g class="shield"><circle class="burst" r="16"/>${px ? "" : `<circle class="sglow" r="26"/>`}<path class="sbody" d="M0,-16 L13,-10 V0 C13,9 7,15 0,18 C-7,15 -13,9 -13,0 V-10 Z"/><path d="M-5,0 l4,4 7,-8" fill="none" stroke="#04130c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text y="34">${px ? "BLOCKED!" : "BLOCKED"}</text></g>`;
+      sh.innerHTML = `<g class="shield"><circle class="burst" r="16"/><circle class="sglow" r="26"/><path class="sbody" d="M0,-16 L13,-10 V0 C13,9 7,15 0,18 C-7,15 -13,9 -13,0 V-10 Z"/><path d="M-5,0 l4,4 7,-8" fill="none" stroke="#04130c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text y="34">BLOCKED</text></g>`;
       G.fx.appendChild(sh);
-      burst(end[0], end[1], px ? 16 : 12, ["#3ddc97", "#7dff3a", "#29e7ff", "#ffffff"], px ? 70 : 52);
+      burst(end[0], end[1], 12, ["#3ddc97", "#7dff3a", "#29e7ff", "#ffffff"], 52);
       g.style.transition = "opacity .5s"; g.style.opacity = "0";
       setMood("dizzy", 2800);
-      sfx("block");
     } else {
       const n = S.A.nodeMap[m.to];
-      const rp = px ? el("rect", {class: "ripple k-" + m.kind, x: n.x - 26, y: n.y - 60, width: 52, height: 52}) : el("g", {class: "rippleg"});
-      if (!px) rp.innerHTML = `<ellipse class="ripple k-${m.kind}" cx="${n.x}" cy="${n.y + 4}" rx="46" ry="16"/><ellipse class="ripple r2 k-${m.kind}" cx="${n.x}" cy="${n.y + 4}" rx="46" ry="16"/><circle class="ripple r3 k-${m.kind}" cx="${n.x}" cy="${n.y - 30}" r="30"/>`;
+      const rp = el("g", {class: "rippleg"});
+      rp.innerHTML = `<ellipse class="ripple k-${m.kind}" cx="${n.x}" cy="${n.y + 4}" rx="46" ry="16"/><ellipse class="ripple r2 k-${m.kind}" cx="${n.x}" cy="${n.y + 4}" rx="46" ry="16"/><circle class="ripple r3 k-${m.kind}" cx="${n.x}" cy="${n.y - 30}" r="30"/>`;
       G.fx.appendChild(rp); setTimeout(() => rp.remove(), 1300);
       const ng = document.getElementById("n-" + m.to); if (ng) { ng.classList.remove("bump"); void ng.getBBox(); ng.classList.add("bump"); }
       g.style.transition = "opacity .45s"; g.style.opacity = "0";
       setTimeout(() => g.remove(), 500);
-      sfx("arrive");
     }
     setTimeout(() => trail.classList.add("fade"), 350);
     cb && cb();
@@ -637,13 +550,12 @@ function animateMsg(m, cb) {
 function showCallout(text, nodeId, good) {
   const n = S.A.nodeMap[nodeId] || S.A.nodes[0];
   const g = el("g", {transform: `translate(${n.x},${n.y + iconTop(n) - 50})`});
-  const px = isPixel();
-  g.innerHTML = `<g class="callout${good ? " good" : ""}"><rect class="cbg"/>${px ? "" : `<path class="cptr" d="M-6,13.4 L0,20 L6,13.4"/><circle class="cbar" r="3.2"/>`}<text></text></g>`;
+  g.innerHTML = `<g class="callout${good ? " good" : ""}"><rect class="cbg"/><path class="cptr" d="M-6,13.4 L0,20 L6,13.4"/><circle class="cbar" r="3.2"/><text></text></g>`;
   G.call.appendChild(g);
   const t = g.querySelector("text"); t.textContent = text;
-  let w = 140; try { w = t.getComputedTextLength() + (px ? 22 : 34); } catch (e) {}
+  let w = 140; try { w = t.getComputedTextLength() + 34; } catch (e) {}
   const r = g.querySelector("rect.cbg"); r.setAttribute("x", -w / 2); r.setAttribute("y", -14); r.setAttribute("width", w); r.setAttribute("height", 28);
-  if (!px) { const b = g.querySelector(".cbar"); b.setAttribute("cx", -w / 2 + 13); b.setAttribute("cy", 0); t.setAttribute("x", 6); }
+  const b = g.querySelector(".cbar"); b.setAttribute("cx", -w / 2 + 13); b.setAttribute("cy", 0); t.setAttribute("x", 6);
 }
 
 /* ============================================================
@@ -651,12 +563,12 @@ function showCallout(text, nodeId, good) {
    ============================================================ */
 function renderSeq(animateLast) {
   if (S.mode !== "explore") return;
-  const a = S.A, box2 = $("#seq"), px = isPixel();
-  const lanes = a.lanes, pad = 10, minLw = px ? 94 : 90;
+  const a = S.A, box2 = $("#seq");
+  const lanes = a.lanes, pad = 10, minLw = 90;
   const W = Math.max(box2.clientWidth || 800, lanes.length * minLw + pad * 2);
   const lw = (W - pad * 2) / lanes.length;
   const lx = id => pad + (lanes.indexOf(id) + .5) * lw;
-  const cw = px ? 7.6 : 6.7;                       // rough character width for wrapping
+  const cw = 6.7;                       // rough character width for wrapping
   const cut = (t, n) => (t = t || "", t.length > n ? t.slice(0, Math.max(3, n - 1)) + "…" : t);
   const wrap2 = (t, n) => {                         // word-wrap into at most two lines
     const w = String(t || "").split(" "), L = [""];
@@ -669,7 +581,7 @@ function renderSeq(animateLast) {
   const HH = 58;
   const head = lanes.map(id => {
     const n = a.nodeMap[id], bad = n.kind === "attacker" || n.hostile, x = lx(id), bw = lw - 12;
-    const L = wrap2(n.label, hn), lh = px ? 14 : 13, y0 = L.length > 1 ? 21 : 27;
+    const L = wrap2(n.label, hn), lh = 13, y0 = L.length > 1 ? 21 : 27;
     return `<g class="lhead ${bad ? "bad" : ""}"><title>${esc(n.label)} · ${esc(n.sub)}</title>
       <rect x="${x - bw / 2}" y="6" width="${bw}" height="${HH - 10}" rx="8"/>
       ${L.map((l, i) => `<text class="lanehd" x="${x}" y="${y0 + i * lh}">${esc(l)}</text>`).join("")}
@@ -684,10 +596,10 @@ function renderSeq(animateLast) {
     if (r.step !== lastStep) {
       if (lastStep >= 0) y += 8;
       const cur = r.step === S.step, st = a.steps[r.step];
-      const tt = `${T("Step", "STAGE")} ${r.step + 1}`, sub = st.title;
+      const tt = `Step ${r.step + 1}`, sub = st.title;
       body += `<g class="sband ${cur ? "cur" : ""}"><rect x="${pad}" y="${y}" width="${W - pad * 2}" height="26" rx="6"/>
         <text class="sstep" x="${pad + 12}" y="${y + 17}">${esc(tt.toUpperCase())}</text>
-        <text class="sstitle" x="${pad + 12 + (px ? 74 : 62)}" y="${y + 17}">${esc(cut(sub, Math.floor((W - 110) / cw)))}</text></g>`;
+        <text class="sstitle" x="${pad + 12 + 62}" y="${y + 17}">${esc(cut(sub, Math.floor((W - 110) / cw)))}</text></g>`;
       y += 26 + 12; lastStep = r.step;
     }
     if (r.type === "msg") {
@@ -712,7 +624,7 @@ function renderSeq(animateLast) {
         if (m.blocked) lxp = dir > 0 ? Math.min(lxp, xe - half) : Math.max(lxp, xe + half);
         lxp = Math.min(Math.max(lxp, pad + half), W - pad - half);
         body += `<text class="slabel s-${m.kind} ${dr}" x="${lxp}" y="${ay - 7}"><title>${esc(m.label)}</title>${esc(lab)}</text>`;
-        if (m.blocked) body += `<g class="sblock ${dr}"><circle cx="${xe + dir * 11}" cy="${ay}" r="8"/><text x="${xe + dir * 11}" y="${ay + 4}">✕</text></g><text class="slabel s-defence ${dr}" x="${xe + dir * 11}" y="${ay + 24}">${T("BLOCKED", "BLOCKED!")}</text>`;
+        if (m.blocked) body += `<g class="sblock ${dr}"><circle cx="${xe + dir * 11}" cy="${ay}" r="8"/><text x="${xe + dir * 11}" y="${ay + 4}">✕</text></g><text class="slabel s-defence ${dr}" x="${xe + dir * 11}" y="${ay + 24}">BLOCKED</text>`;
         y += m.blocked ? 54 : 42;
       }
     } else if (r.type === "call") {
@@ -727,7 +639,7 @@ function renderSeq(animateLast) {
   const sdefs = `<defs><linearGradient id="seqCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a4a"/><stop offset="1" stop-color="#131d36"/></linearGradient><linearGradient id="seqCardBad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a2a"/><stop offset="1" stop-color="#1c1526"/></linearGradient><linearGradient id="seqBand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#52d6ff" stop-opacity=".18"/><stop offset="1" stop-color="#52d6ff" stop-opacity=".03"/></linearGradient></defs>`;
   box2.innerHTML = `<div class="seqhead"><svg width="${W}" height="${HH}" viewBox="0 0 ${W} ${HH}">${sdefs}${lanes.map(id => `<line class="lane" x1="${lx(id)}" y1="${HH - 4}" x2="${lx(id)}" y2="${HH}"/>`).join("")}${head}</svg></div>
     <svg class="seqbody" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${markers}</defs>${lanesSvg}${body}</svg>`;
-  if (!S.seqRows.length) box2.insertAdjacentHTML("beforeend", `<div class="empty seqempty">${T("Press Play and each message will appear here, top to bottom, in the order it happens.", "PRESS START")}</div>`);
+  if (!S.seqRows.length) box2.insertAdjacentHTML("beforeend", `<div class="empty seqempty">Press Play and each message will appear here, top to bottom, in the order it happens.</div>`);
   if (animateLast) box2.scrollTo({top: box2.scrollHeight, behavior: RM ? "auto" : "smooth"});
 }
 
@@ -737,13 +649,13 @@ function renderSeq(animateLast) {
 function sevChip(a) { return `<span class="chip ${a.severity === "Critical" ? "crit" : "high"}">${esc(a.severity)}</span>`; }
 function defsHTML(a) {
   return `<div class="defs">${a.defences.map(d => { const on = S.defs[a.id] && S.defs[a.id][d.id];
-    return `<button class="def ${on ? "on" : ""}" data-def="${d.id}"><span class="tg"></span><span><span class="dn">${esc(d.name)}</span><span class="dd2">${esc(d.desc)}</span><span class="dat">${d.stops === false ? T("Reduces impact at step ", "SHIELDS STEP ") : T("Blocks at step ", "BLOCKS STEP ")}${d.at}</span></span></button>`; }).join("")}</div>`;
+    return `<button class="def ${on ? "on" : ""}" data-def="${d.id}"><span class="tg"></span><span><span class="dn">${esc(d.name)}</span><span class="dd2">${esc(d.desc)}</span><span class="dat">${d.stops === false ? "Reduces impact at step " : "Blocks at step "}${d.at}</span></span></button>`; }).join("")}</div>`;
 }
-function linkBtn() { return FRAMED ? "" : `<button class="back" data-act="copylink" title="Copy a link to this exact view">🔗 ${T("Link", "LINK")}</button>`; }
+function linkBtn() { return FRAMED ? "" : `<button class="back" data-act="copylink" title="Copy a link to this exact view">🔗 Link</button>`; }
 function queriesHTML(a, i) {
   const q = (QUERIES[a.id] || {})[i + 1]; if (!q) return "";
   const tab = q[S.qtab] ? S.qtab : (q.kql ? "kql" : "cql");
-  return `<details class="qbox"${S.qopen ? " open" : ""}><summary>🔎 ${T("Detection queries", "HUNT CODES")} <span class="muted">${T("(examples)", "(EXAMPLES)")}</span></summary>
+  return `<details class="qbox"${S.qopen ? " open" : ""}><summary>🔎 Detection queries <span class="muted">(examples)</span></summary>
     <div class="qtabs">${["kql", "cql"].filter(k => q[k]).map(k => `<button class="qtab ${k === tab ? "on" : ""}" data-qtab="${k}">${k === "kql" ? "Microsoft KQL" : "CrowdStrike CQL"}</button>`).join("")}<button class="qcopy" data-act="qcopy">Copy</button></div>
     <pre class="q" id="qtext">${esc(q[tab])}</pre>
     <div class="qnote">${tab === "kql" ? "Microsoft Sentinel / Defender XDR advanced hunting." : "CrowdStrike Falcon Next-Gen SIEM."} Example only: table, event and field names vary by tenant, connector and parser, so test it before you rely on it.</div></details>`;
@@ -752,10 +664,10 @@ const plainStep = (a, i) => ((PLAIN[a.id] || {}).steps || [])[i] || {what: a.ste
 function glossHTML(text, max) {
   const hits = GLOSS.filter(g => g[1].test(text)).slice(0, max || 4);
   if (!hits.length) return "";
-  return `<div class="gloss"><b class="h2">📖 ${T("Words to know", "WORD LIST")}</b><dl>${hits.map(g => `<dt>${esc(g[0])}</dt><dd>${esc(g[2])}</dd>`).join("")}</dl></div>`;
+  return `<div class="gloss"><b class="h2">📖 Words to know</b><dl>${hits.map(g => `<dt>${esc(g[0])}</dt><dd>${esc(g[2])}</dd>`).join("")}</dl></div>`;
 }
 function techHTML(inner) {
-  return `<details class="tech"${S.techOpen ? " open" : ""}><summary>🛠 ${T("Technical detail", "TECH SPECS")} <span class="muted">${T("(for analysts)", "(ADVANCED)")}</span></summary><div class="tech-in">${inner}</div></details>`;
+  return `<details class="tech"${S.techOpen ? " open" : ""}><summary>🛠 Technical detail <span class="muted">(for analysts)</span></summary><div class="tech-in">${inner}</div></details>`;
 }
 function refreshQ() { const b = document.querySelector("#info .qbox"); if (b && S.phase === "step") b.outerHTML = queriesHTML(S.A, S.step); }
 function renderInfo() {
@@ -764,48 +676,48 @@ function renderInfo() {
   const a = S.A, box2 = $("#info");
   let head = "", body = "";
   if (S.phase === "overview") {
-    head = `<span class="h">${T("Attack overview", "MISSION BRIEF")}</span><span style="display:flex;gap:6px;align-items:center">${linkBtn()}${sevChip(a)}</span>`;
-    body = `<div class="kick">${esc(CATS.find(c => c[0] === a.cat)[1])} · ${a.steps.length} ${T("steps", "STAGES")}</div>
+    head = `<span class="h">Attack overview</span><span style="display:flex;gap:6px;align-items:center">${linkBtn()}${sevChip(a)}</span>`;
+    body = `<div class="kick">${esc(CATS.find(c => c[0] === a.cat)[1])} · ${a.steps.length} steps</div>
       <div class="ttl">${esc(a.name)}</div><div class="subt">${esc(a.sub)}</div>
-      <div class="row" style="margin:12px 0 4px"><button class="btn pri" data-act="play">▶ ${T("Play attack", "START")}</button><button class="btn" data-act="card">📄 ${T("Revision card", "CHEAT SHEET")}</button></div>
+      <div class="row" style="margin:12px 0 4px"><button class="btn pri" data-act="play">▶ Play attack</button><button class="btn" data-act="card">📄 Revision card</button></div>
       ${techHTML(`<p class="para">${esc(a.summary)}</p>
         <div class="kv">${a.facts.map(f => `<span>${esc(f[0])}</span><span>${esc(f[1])}</span>`).join("")}</div>
         <div class="box see"><b class="h2">MITRE ATT&amp;CK</b><ul class="mitre">${a.mitre.map(m => { const [id, ...rest] = m.split(" "); return `<li><b>${esc(id)}</b>${esc(rest.join(" "))}</li>`; }).join("")}</ul></div>`)}
-      <div class="kick" style="margin-top:14px">${T("Try a defence: switch one on, then press Play", "POWER-UPS: EQUIP, THEN PRESS START")}</div>
+      <div class="kick" style="margin-top:14px">Try a defence: switch one on, then press Play</div>
       ${defsHTML(a)}`;
   } else if (S.phase === "step") {
     const s = a.steps[S.step], blk = S.blocked;
-    head = `<span class="h">${blk ? T("Blocked", "BLOCKED!") : T("Step details", "STAGE INFO")}</span><span style="display:flex;gap:6px">${linkBtn()}<button class="back" data-act="overview">‹ ${T("Overview", "BRIEF")}</button></span>`;
+    head = `<span class="h">${blk ? "Blocked" : "Step details"}</span><span style="display:flex;gap:6px">${linkBtn()}<button class="back" data-act="overview">‹ Overview</button></span>`;
     const msgs = blk ? stepMsgs() : s.msgs;
     const mcards = msgs.map((m, i) => `<div class="mcard ${i >= S.msgI ? "pending" : ""}"><span class="mt k-${blk ? "defence" : m.kind}">${blk ? "Blocked" : m.kind === "normal" ? "Normal" : m.kind === "data" ? "Data" : "Attack"}</span><span class="ml">${esc(m.label)}<small>${esc(a.nodeMap[m.from].label)} → ${esc(a.nodeMap[m.to].label)}</small></span></div>`).join("");
     const ns = nonstopAt(a, S.step), pl = plainStep(a, S.step);
-    body = `<div class="kick">${T("Step", "STAGE")} ${S.step + 1} ${T("of", "/")} ${a.steps.length} · ${esc(PPH[s.ph - 1] || s.tactic)}</div>
-      <div class="ttl">${esc(blk ? T("Stopped", "STAGE CLEAR!") : s.title)}</div><div class="subt">${esc(blk ? blk.name : s.sub)}</div>
-      ${blk ? `<div class="box good"><b class="h2">🛡 ${esc(blk.name)}</b>${esc(blk.result)}</div><p class="para muted">${T("Without it", "WITHOUT THIS POWER-UP")}: ${esc(pl.what)}</p>`
+    body = `<div class="kick">Step ${S.step + 1} of ${a.steps.length} · ${esc(PPH[s.ph - 1] || s.tactic)}</div>
+      <div class="ttl">${esc(blk ? "Stopped" : s.title)}</div><div class="subt">${esc(blk ? blk.name : s.sub)}</div>
+      ${blk ? `<div class="box good"><b class="h2">🛡 ${esc(blk.name)}</b>${esc(blk.result)}</div><p class="para muted">Without it: ${esc(pl.what)}</p>`
             : ""}
-      ${msgs.length ? `<div class="kick" style="margin:12px 0 6px">${T("What moves", "ON THE WIRE")}</div>${mcards}` : ""}
-      ${!blk ? `<div class="box see"><b class="h2">👁 ${T("How you'd spot it", "HOW TO SPOT IT")}</b>${esc(pl.spot)}</div>` : ""}
+      ${msgs.length ? `<div class="kick" style="margin:12px 0 6px">What moves</div>${mcards}` : ""}
+      ${!blk ? `<div class="box see"><b class="h2">👁 How you'd spot it</b>${esc(pl.spot)}</div>` : ""}
       ${ns.map(d => `<div class="box good"><b class="h2">🛡 ${esc(d.name)}</b>${esc(d.result)}</div>`).join("")}
       ${!blk ? glossHTML(pl.what + " " + pl.spot) : ""}
-      ${!blk ? techHTML(`<div class="kick">${T("Attack technique", "TECHNIQUE")}</div><p class="para mono-s">${esc(s.tactic)}</p>
+      ${!blk ? techHTML(`<div class="kick">Attack technique</div><p class="para mono-s">${esc(s.tactic)}</p>
         ${s.facts ? `<div class="kv">${s.facts.map(f => `<span>${esc(f[0])}</span><span>${esc(f[1])}</span>`).join("")}</div>` : ""}
-        <div class="box see"><b class="h2">👁 ${T("What the analyst sees", "WHAT THE SOC SEES")}</b>${esc(s.defender)}</div>
+        <div class="box see"><b class="h2">👁 What the analyst sees</b>${esc(s.defender)}</div>
         ${queriesHTML(a, S.step)}`) : ""}
-      ${blk ? `<div class="row"><button class="btn pri" data-act="next">${T("See the debrief", "CONTINUE")} ▶</button></div>` : ""}`;
+      ${blk ? `<div class="row"><button class="btn pri" data-act="next">See the debrief ▶</button></div>` : ""}`;
   } else {
     const st = S.blocked;
-    head = `<span class="h">${T("Debrief", "RESULTS")}</span><span style="display:flex;gap:6px">${linkBtn()}<button class="back" data-act="overview">‹ ${T("Overview", "BRIEF")}</button></span>`;
+    head = `<span class="h">Debrief</span><span style="display:flex;gap:6px">${linkBtn()}<button class="back" data-act="overview">‹ Overview</button></span>`;
     const outcome = st
-      ? `<div class="box good"><b class="h2">${T("Attack stopped", "STAGE CLEAR!")}</b>${T("Stopped at step", "BLOCKED AT STAGE")} ${st.at}: <b>${esc(a.steps[st.at - 1].title)}</b> by <b>${esc(st.name)}</b>.</div>`
-      : `<div class="box bad"><b class="h2">${T("The attacker succeeded", "GAME OVER")}</b>${T("All", "")} ${a.steps.length} ${T("steps completed", "STAGES LOST")}. ${T("Switch on a defence and press Replay to see where it breaks the chain.", "EQUIP A POWER-UP AND TRY AGAIN.")}</div>`;
+      ? `<div class="box good"><b class="h2">Attack stopped</b>Stopped at step ${st.at}: <b>${esc(a.steps[st.at - 1].title)}</b> by <b>${esc(st.name)}</b>.</div>`
+      : `<div class="box bad"><b class="h2">The attacker succeeded</b>All ${a.steps.length} steps completed. Switch on a defence and press Replay to see where it breaks the chain.</div>`;
     const tried = Object.keys(prog(a).blocks || {}).length;
-    body = `<div class="kick">${esc(a.name)}</div><div class="ttl">${T("Debrief", "RESULTS")}</div>
+    body = `<div class="kick">${esc(a.name)}</div><div class="ttl">Debrief</div>
       ${outcome}
-      <div class="kick" style="margin-top:12px">${T("How to detect it", "SPOT IT")}</div><ul class="ul">${a.debrief.detect.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      <div class="kick" style="margin-top:12px">${T("How to stop it", "STOP IT")}</div><ul class="ul">${a.debrief.prevent.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      <div class="kick" style="margin-top:14px">${T("Defences", "POWER-UPS")} (${tried}/${a.defences.length} ${T("seen working", "FOUND")})</div>
+      <div class="kick" style="margin-top:12px">How to detect it</div><ul class="ul">${a.debrief.detect.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="kick" style="margin-top:12px">How to stop it</div><ul class="ul">${a.debrief.prevent.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="kick" style="margin-top:14px">Defences (${tried}/${a.defences.length} seen working)</div>
       ${defsHTML(a)}
-      <div class="row"><button class="btn pri" data-act="replay">↺ ${T("Replay", "RETRY")}</button><button class="btn" data-act="card">📄 ${T("Revision card", "CHEAT SHEET")}</button><button class="btn" data-act="nextAttack">${T("Next attack", "NEXT STAGE")} ▶</button></div>`;
+      <div class="row"><button class="btn pri" data-act="replay">↺ Replay</button><button class="btn" data-act="card">📄 Revision card</button><button class="btn" data-act="nextAttack">Next attack ▶</button></div>`;
   }
   box2.innerHTML = `<div class="ph">${head}</div><div class="ib2 fx-in">${body}</div>`;
   box2.scrollTop = 0;
@@ -821,7 +733,7 @@ const SEVL = {high: "High", med: "Medium", low: "Low", info: "Info", block: "Blo
 function renderEv(newFrom) {
   const rows = S.evRows;
   if (!rows.length) {
-    const msg = S.mode === "analyst" ? T("Waiting for the first clue…", "SCANNING…") : S.phase === "overview" ? T("Evidence appears here as the attack plays: log lines, alerts and packets, just as your SOC would see them.", "NO LOOT YET. PRESS START!") : T("No evidence yet. Some steps leave no trace in your logs.", "NOTHING YET…");
+    const msg = S.mode === "analyst" ? "Waiting for the first clue…" : S.phase === "overview" ? "Evidence appears here as the attack plays: log lines, alerts and packets, just as your SOC would see them." : "No evidence yet. Some steps leave no trace in your logs.";
     $("#etable").innerHTML = `<div class="empty">${msg}</div>`; return;
   }
   $("#etable").innerHTML = `<table class="et"><thead><tr><th>#</th><th>Time</th><th>Source</th><th>Event</th><th>Severity</th></tr></thead><tbody>${rows.map((r, i) => {
@@ -845,12 +757,12 @@ function openInsp(i) {
       const ch = bytes.slice(o, o + 8);
       hx += `<span class="o">${o.toString(16).padStart(4, "0")}</span><span>${ch.join(" ")}</span><span class="a">${ch.map(b => { const c = parseInt(b, 16); return c >= 32 && c < 127 ? esc(String.fromCharCode(c)) : "."; }).join("")}</span>`;
     }
-    right = `<div class="where">BYTES · ${bytes.length} ${T("in this frame", "IN THIS FRAME")}</div><div class="hex">${hx}</div>`;
+    right = `<div class="where">BYTES · ${bytes.length} in this frame</div><div class="hex">${hx}</div>`;
   } else {
-    left = `<div class="where">${T("Where you'd see this", "FOUND IN")}: ${esc(r.src)}</div><div class="grp">${r.fields.map(f => fieldHTML(f)).join("")}</div>`;
-    right = `<div class="where">${T("Raw", "RAW DATA")}</div><pre class="raw">${esc(r.raw)}</pre>`;
+    left = `<div class="where">Where you'd see this: ${esc(r.src)}</div><div class="grp">${r.fields.map(f => fieldHTML(f)).join("")}</div>`;
+    right = `<div class="where">Raw</div><pre class="raw">${esc(r.raw)}</pre>`;
   }
-  $("#insp").innerHTML = `<div class="insp sev-${r.sev}"><div class="ih"><span class="badge">${T("Evidence", "LOOT")} ${i + 1} · ${SEVL[r.sev]}</span><div class="it"><b title="${esc(r.title)}">${esc(r.title)}</b><span>${esc(r.t)} · ${esc(r.src)}</span></div>
+  $("#insp").innerHTML = `<div class="insp sev-${r.sev}"><div class="ih"><span class="badge">Evidence ${i + 1} · ${SEVL[r.sev]}</span><div class="it"><b title="${esc(r.title)}">${esc(r.title)}</b><span>${esc(r.t)} · ${esc(r.src)}</span></div>
     <button class="iconbtn" data-act="ip" title="Previous (←)" ${i === 0 ? "disabled" : ""}>‹</button><button class="iconbtn" data-act="in" title="Next (→)" ${i === S.evRows.length - 1 ? "disabled" : ""}>›</button><button class="iconbtn" data-act="ix" title="Close (Esc)">✕</button></div>
     <div class="ib"><div>${left}</div><div>${right}</div></div></div>`;
 }
@@ -871,14 +783,14 @@ function rowsForStep(j, stop) {
   if (stop && stop.at - 1 === j) {
     const m = (s.msgs.find(x => x.kind === "attack") || s.msgs[0]);
     if (m) rows.seq.push({type: "msg", step: j, m: Object.assign({}, m, {blocked: true})});
-    rows.seq.push({type: "call", step: j, text: "🛡 " + stop.short + " " + T("blocked it", "BLOCKED IT!"), good: true});
+    rows.seq.push({type: "call", step: j, text: "🛡 " + stop.short + " " + "blocked it", good: true});
     rows.ev.push(stop.ev);
     return rows;
   }
   s.msgs.forEach(m => rows.seq.push({type: "msg", step: j, m}));
   if (s.callout) rows.seq.push({type: "call", step: j, text: s.callout});
   (s.evidence || []).forEach(e => rows.ev.push(e));
-  nonstopAt(a, j).forEach(d => { rows.seq.push({type: "call", step: j, text: "🛡 " + d.short + " " + T("reduced the impact", "SHIELD UP!"), good: true}); rows.ev.push(d.ev); });
+  nonstopAt(a, j).forEach(d => { rows.seq.push({type: "call", step: j, text: "🛡 " + d.short + " " + "reduced the impact", good: true}); rows.ev.push(d.ev); });
   return rows;
 }
 function compAfter(j) {
@@ -925,7 +837,7 @@ function runMsgs(single) {
   const list = stepMsgs(), a = S.A, s = a.steps[S.step];
   if (!list.length) {
     const where = (s.focus || [])[0] || (s.compromise || [])[0] || a.lanes[0];
-    if (S.blocked) { showCallout("🛡 " + S.blocked.short + " " + T("blocked it", "BLOCKED IT!"), where, true); const p = nodePos(where); if (p) burst(p[0], p[1] - 40, 14, ["#3ddc97", "#7dff3a", "#29e7ff"], 60); setMood("dizzy", 2800); sfx("block"); }
+    if (S.blocked) { showCallout("🛡 " + S.blocked.short + " " + "blocked it", where, true); const p = nodePos(where); if (p) burst(p[0], p[1] - 40, 14, ["#3ddc97", "#7dff3a", "#29e7ff"], 60); setMood("dizzy", 2800);  }
     else if (s.callout) { showCallout(s.callout, where); S.seqRows.push({type: "call", step: S.step, text: s.callout}); renderSeq(true); }
     later(() => { if (tok === S.token) stepDone(tok); }, dur(1300));
     return;
@@ -952,10 +864,10 @@ function stepDone(tok, instant) {
   if (S.blocked) {
     const d = S.blocked;
     if (instant) { const m = stepMsgs()[0]; if (m) S.seqRows.push({type: "msg", step: S.step, m}); }
-    S.seqRows.push({type: "call", step: S.step, text: "🛡 " + d.short + " " + T("blocked it", "BLOCKED IT!"), good: true});
+    S.seqRows.push({type: "call", step: S.step, text: "🛡 " + d.short + " " + "blocked it", good: true});
     S.evRows.push(d.ev);
     const p = prog(a); if (!p.blocks[d.id]) { p.blocks[d.id] = 1; saveProg(); const m = stepMsgs()[0]; award(150, "BLOCK", nodePos(m ? m.to : (s.focus || [])[0])); }
-    $("#banner").innerHTML = `<div class="banner good">🛡 ${isPixel() ? "BLOCKED! " + esc(d.short.toUpperCase()) : "Blocked at step " + d.at + " by " + esc(d.short)}</div>`;
+    $("#banner").innerHTML = `<div class="banner good">🛡 ${("Blocked at step " + d.at + " by " + esc(d.short))}</div>`;
     renderEv(before); renderSeq(true); renderSide(); updateControls();
     if (S.playing) { if (window.WIG && WIG.guided()) { S.playing = false; updateControls(); } else later(() => { if (tok === S.token && S.playing) finish(); }, dur(2600)); }
     wiN("stepDone");
@@ -966,7 +878,7 @@ function stepDone(tok, instant) {
   if (s.callout && s.msgs.length) showCallout(s.callout, (s.focus || [])[0] || (s.compromise || [])[0] || s.msgs[s.msgs.length - 1].to);
   (s.evidence || []).forEach(e => S.evRows.push(e));
   nonstopAt(a, S.step).forEach(d => {
-    S.seqRows.push({type: "call", step: S.step, text: "🛡 " + d.short + " " + T("reduced the impact", "SHIELD UP!"), good: true});
+    S.seqRows.push({type: "call", step: S.step, text: "🛡 " + d.short + " " + "reduced the impact", good: true});
     S.evRows.push(d.ev);
     const where = (s.compromise || [])[0] || (s.focus || [])[0] || a.lanes[0];
     showCallout("🛡 " + d.short, where, true);
@@ -976,8 +888,8 @@ function stepDone(tok, instant) {
   const newComp = (s.compromise || []).filter(id => !S.comp.has(id));
   (s.compromise || []).forEach(id => S.comp.add(id));
   if (newComp.length && !instant) {
-    sfx("comp"); setMood("happy", 1800);
-    newComp.forEach(id => { const p = nodePos(id); if (!p) return; burst(p[0], p[1] + 20, isPixel() ? 18 : 12, ["#ff3b4e", "#ff9a2e", "#ffe14a"], isPixel() ? 64 : 48); if (isPixel()) floatText(p[0], p[1] - 34, "PWNED!", "#ff3b4e"); });
+     setMood("happy", 1800);
+    newComp.forEach(id => { const p = nodePos(id); if (!p) return; burst(p[0], p[1] + 20, 12, ["#ff3b4e", "#ff9a2e", "#ffe14a"], 48);  });
   }
   nodeStates(focusSet(s));
   renderEv(before); renderSeq(!instant); renderSide(); updateControls();
@@ -995,9 +907,8 @@ function finish() {
   setHash(a.id);
   const p = prog(a);
   $("#banner").innerHTML = st
-    ? `<div class="banner good">${isPixel() ? "★ STAGE CLEAR ★" : "🛡 Attack stopped at step " + st.at}</div>`
-    : `<div class="banner bad">${isPixel() ? "GAME OVER · TRY A POWER-UP" : "⚠ Attack succeeded: try switching on a defence"}</div>`;
-  sfx(st ? "win" : "lose");
+    ? `<div class="banner good">${("🛡 Attack stopped at step " + st.at)}</div>`
+    : `<div class="banner bad">⚠ Attack succeeded: try switching on a defence</div>`;
   renderSide(); renderTiles(); renderInfo(); renderEv(); renderSeq(false); renderHud(); nodeStates(null); updateControls();
   camera([], false);
   if (!p.done) { p.done = true; p.max = a.steps.length; saveProg(); award(100, "CLEAR", S.vb ? [S.vb[0] + S.vb[2] / 2, S.vb[1] + S.vb[3] / 2] : null); }
@@ -1008,12 +919,12 @@ function updateControls() {
   const pb = $("#playBtn");
   if (S.mode === "analyst") {
     const k = S.kase, all = k && k.shown >= k.rows.length;
-    pb.innerHTML = all ? `↺ ${T("New case", "NEW CASE")}` : S.playing ? `❚❚ ${T("Pause clues", "PAUSE")}` : `▶ ${T("Resume clues", "RESUME")}`;
+    pb.innerHTML = all ? `↺ New case` : S.playing ? `❚❚ Pause clues` : `▶ Resume clues`;
     $("#prevBtn").disabled = true; $("#nextBtn").disabled = !!all; $("#stepBtn").disabled = !!all;
     $("#spdBtn").textContent = S.speed + "×";
     return;
   }
-  pb.innerHTML = S.phase === "done" ? `↺ ${T("Replay", "RETRY")}` : S.playing ? `❚❚ ${T("Pause", "PAUSE")}` : `▶ ${S.phase === "overview" ? T("Play", "START") : T("Play", "PLAY")}`;
+  pb.innerHTML = S.phase === "done" ? `↺ Replay` : S.playing ? `❚❚ Pause` : `▶ ${S.phase === "overview" ? "Play" : "Play"}`;
   $("#prevBtn").disabled = S.phase === "overview";
   $("#nextBtn").disabled = S.phase === "done";
   $("#stepBtn").disabled = S.phase === "done" || S.busy;
@@ -1107,7 +1018,7 @@ function nextClue(manual) {
   const before = k.shown; k.shown++;
   k.blips.push([18 + Math.random() * 64, 18 + Math.random() * 64]);
   S.evRows = k.rows.slice(0, k.shown);
-  renderEv(before); renderCase(true); sfx("clue"); updateControls(); refreshCaseHeader();
+  renderEv(before); renderCase(true);  updateControls(); refreshCaseHeader();
   if (S.playing && k.shown < k.rows.length && k.ans[0] === undefined) later(() => nextClue(false), dur(4200));
 }
 function revealAll() {
@@ -1124,7 +1035,6 @@ function answer(qi, id) {
   if (opt.ok) pts = qi === 0 ? 100 + 40 * (k.rows.length - k.shown) : 100;
   k.pts += pts;
   if (pts) award(pts, qi === 0 ? "SOLVED" : "CORRECT");
-  sfx(opt.ok ? "win" : "lose");
   if (qi === 0) { k.ansShown0 = k.shown; revealAll(); }
   if (Object.keys(k.ans).length === 3 && !k.done) {
     k.done = true;
@@ -1147,12 +1057,12 @@ function exitAnalyst(toId) {
 }
 function caseHeader() {
   const k = S.kase, stats = store.get(K.ana, {played: 0, solved: 0, best: 0});
-  return `<span class="h">${T("Case", "CASE")} #${String(k.n).padStart(3, "0")}</span><span class="tag">${T("Unknown activity · Contoso", "INTRUDER ALERT")}</span><span class="sp"></span><span class="tag">${T("Solved", "SOLVED")} ${stats.solved}/${stats.played} · ${T("best", "BEST")} ${stats.best}</span><button class="back" data-act="exitAna">✕ ${T("Exit", "EXIT")}</button>`;
+  return `<span class="h">Case #${String(k.n).padStart(3, "0")}</span><span class="tag">Unknown activity · Contoso</span><span class="sp"></span><span class="tag">Solved ${stats.solved}/${stats.played} · best ${stats.best}</span><button class="back" data-act="exitAna">✕ Exit</button>`;
 }
 function refreshCaseHeader() { const h = document.querySelector("#case .case-h"); if (h) h.innerHTML = caseHeader(); const f = document.querySelector("#case .case-f"); if (f) f.innerHTML = caseFooter(); }
 function caseFooter() {
   const k = S.kase, all = k.shown >= k.rows.length;
-  return `<span>${T("Clues", "CLUES")} <b>${k.shown}/${k.rows.length}</b></span><span class="sp"></span>${k.ans[0] === undefined ? `<span class="muted">${T("Answer early for bonus points", "EARLY ANSWER = BONUS")}: +${40 * (k.rows.length - k.shown)}</span>` : ""}${all ? "" : `<button class="btn" data-act="clue">${T("Next clue now", "NEXT CLUE")} ▶</button>`}`;
+  return `<span>Clues <b>${k.shown}/${k.rows.length}</b></span><span class="sp"></span>${k.ans[0] === undefined ? `<span class="muted">Answer early for bonus points: +${40 * (k.rows.length - k.shown)}</span>` : ""}${all ? "" : `<button class="btn" data-act="clue">Next clue now ▶</button>`}`;
 }
 function renderCase(newClue) {
   const k = S.kase; if (!k) return;
@@ -1160,8 +1070,8 @@ function renderCase(newClue) {
   const blips = k.blips.map((b, i) => { const r = k.rows[i]; return `<span class="blip sev-${r ? r.sev : "info"}" style="left:${b[0]}%;top:${b[1]}%"></span>`; }).join("");
   $("#case").innerHTML = `<div class="case">
     <div class="case-h">${caseHeader()}</div>
-    <div class="case-b"><div class="radar-wrap"><div class="radar">${blips}</div><div class="radar-cap">${T("Click a clue to inspect it", "CLICK A CLUE TO INSPECT")}</div></div>
-      <div class="feed">${feed || `<div class="empty">${T("Listening for the first alert…", "SCANNING…")}</div>`}</div></div>
+    <div class="case-b"><div class="radar-wrap"><div class="radar">${blips}</div><div class="radar-cap">Click a clue to inspect it</div></div>
+      <div class="feed">${feed || `<div class="empty">Listening for the first alert…</div>`}</div></div>
     <div class="case-f">${caseFooter()}</div></div>`;
 }
 /* plain-English feedback for analyst answers */
@@ -1170,37 +1080,37 @@ function anaExplain(k, qi, ans, ok) {
   const code = m => m.split(" ")[0];
   const why = (h, body) => `<div class="why"><b>${h}</b> ${body}</div>`;
   if (qi === 0) {
-    let h = `<b class="h2">${ok ? T("Correct", "NAILED IT") : T("Not this time", "MISSED")}${ok ? ` · +${100 + 40 * (k.rows.length - k.ansShown0)}` : ""}</b>${T("It was", "IT WAS")} <b>${esc(a.name)}</b>: ${esc(a.summary)}`;
-    if (X[a.id]) h += why(T("The giveaways:", "THE GIVEAWAYS:"), esc(X[a.id]));
-    if (!ok) { const p = ATT.find(x => x.id === ans); if (p && X[p.id]) h += why(`${T("If it had been", "IF IT WAS")} ${esc(p.name)}${T(", you'd expect:", ":")}`, esc(X[p.id])); }
+    let h = `<b class="h2">${ok ? "Correct" : "Not this time"}${ok ? ` · +${100 + 40 * (k.rows.length - k.ansShown0)}` : ""}</b>It was <b>${esc(a.name)}</b>: ${esc(a.summary)}`;
+    if (X[a.id]) h += why("The giveaways:", esc(X[a.id]));
+    if (!ok) { const p = ATT.find(x => x.id === ans); if (p && X[p.id]) h += why(`If it had been ${esc(p.name)}, you'd expect:`, esc(X[p.id])); }
     return h;
   }
   if (qi === 1) {
     const right = k.q[1].find(o => o.ok).id, owners = m => ATT.filter(x => x.mitre.includes(m)).map(x => x.name);
-    let h = `<b class="h2">${ok ? T("Correct · +100", "CORRECT · +100") : T("Not quite", "MISSED")}</b><b>${esc(right)}</b> ${T("is part of this attack.", "BELONGS TO THIS ATTACK.")}`;
-    if (TX[code(right)]) h += why(T("What it means:", "MEANING:"), esc(TX[code(right)]));
+    let h = `<b class="h2">${ok ? "Correct · +100" : "Not quite"}</b><b>${esc(right)}</b> is part of this attack.`;
+    if (TX[code(right)]) h += why("What it means:", esc(TX[code(right)]));
     if (!ok) {
       const own = owners(ans);
-      h += why(`${T("You picked", "YOU PICKED")} ${esc(ans)}:`, esc(TX[code(ans)] || "") + (own.length ? ` ${T("You'd see that in", "SEEN IN")} ${esc(own.join(" and "))}, ${T("not this attack.", "NOT HERE.")}` : ""));
+      h += why(`You picked ${esc(ans)}:`, esc(TX[code(ans)] || "") + (own.length ? ` You'd see that in ${esc(own.join(" and "))}, not this attack.` : ""));
     }
     return h;
   }
   const best = k.q[2].filter(o => o.ok), pick = k.q[2].find(o => o.id === ans).d;
   const st = n => a.steps[n - 1] ? a.steps[n - 1].title : "";
-  let h = `<b class="h2">${ok ? T("Correct · +100", "CORRECT · +100") : T("Not quite", "MISSED")}</b>${T("Earliest stop", "EARLIEST STOP")}: <b>${esc(best.map(o => o.label).join(" or "))}</b>, ${T("at step", "STEP")} ${best[0].d.at} (${esc(st(best[0].d.at))}).`;
-  h += why(T("How it works:", "HOW:"), esc(best[0].d.desc));
+  let h = `<b class="h2">${ok ? "Correct · +100" : "Not quite"}</b>Earliest stop: <b>${esc(best.map(o => o.label).join(" or "))}</b>, at step ${best[0].d.at} (${esc(st(best[0].d.at))}).`;
+  h += why("How it works:", esc(best[0].d.desc));
   if (!ok) {
-    if (pick.stops === false) h += why(`${T("Why not", "WHY NOT")} ${esc(pick.name)}?`, `${T("It doesn't break the chain. It only reduces the damage:", "IT ONLY SHIELDS YOU:")} ${esc(pick.result)}`);
-    else h += why(`${T("Why not", "WHY NOT")} ${esc(pick.name)}?`, `${T("It does stop the attack, but later, at step", "IT STOPS IT LATER, AT STEP")} ${pick.at} (${esc(st(pick.at))}). ${T("By then the attacker has already got further, so there's more to clean up. Earliest wins.", "EARLIEST WINS.")}`);
+    if (pick.stops === false) h += why(`Why not ${esc(pick.name)}?`, `It doesn't break the chain. It only reduces the damage: ${esc(pick.result)}`);
+    else h += why(`Why not ${esc(pick.name)}?`, `It does stop the attack, but later, at step ${pick.at} (${esc(st(pick.at))}). By then the attacker has already got further, so there's more to clean up. Earliest wins.`);
   }
   return h;
 }
 function renderCaseInfo(keepScroll) {
   const k = S.kase, box2 = $("#info"), top = box2.scrollTop;
   const qs = [
-    [T("What's the attack?", "WHAT'S THE ATTACK?"), T("Answer before all the clues are in for bonus points.", "FASTER = MORE POINTS.")],
-    [T("Which ATT&CK technique is part of it?", "WHICH ATT&CK TECHNIQUE?"), T("All the clues are in now.", "ALL CLUES IN.")],
-    [T("Which defence stops it earliest?", "WHICH POWER-UP STOPS IT FIRST?"), T("Some defences only reduce the damage.", "SOME ONLY SHIELD YOU.")]
+    ["What's the attack?", "Answer before all the clues are in for bonus points."],
+    ["Which ATT&CK technique is part of it?", "All the clues are in now."],
+    ["Which defence stops it earliest?", "Some defences only reduce the damage."]
   ];
   const qHTML = (qi) => {
     const ans = k.ans[qi], locked = qi > 0 && k.ans[0] === undefined;
@@ -1208,7 +1118,7 @@ function renderCaseInfo(keepScroll) {
       let cls = "", tag = "";
       if (ans !== undefined) {
         if (o.ok) cls = "ok"; else if (o.id === ans) cls = "bad";
-        if (qi === 2) tag = `<span class="qx">${o.d.stops === false ? T("reduces impact only", "SHIELD ONLY") : T("acts at step ", "STEP ") + o.d.at}</span>`;
+        if (qi === 2) tag = `<span class="qx">${o.d.stops === false ? "reduces impact only" : "acts at step " + o.d.at}</span>`;
       }
       return `<button class="qopt ${cls}" data-ans="${qi}|${esc(o.id)}" ${ans !== undefined || locked ? "disabled" : ""}>${tag}${esc(o.label)}${qi === 0 && o.sub ? `<small>${esc(o.sub)}</small>` : ""}</button>`;
     }).join("");
@@ -1219,10 +1129,10 @@ function renderCaseInfo(keepScroll) {
     }
     return `<div class="qsec ${locked ? "locked" : ""}"><div class="kick">${qi + 1}. ${qs[qi][0]}</div><div class="muted qhint">${qs[qi][1]}</div>${opts}${after}</div>`;
   };
-  const done = k.done ? `<div class="box good"><b class="h2">${T("Case closed", "CASE CLOSED")}</b>${T("You scored", "SCORE")} <b>${k.pts}</b> ${T("points on this case.", "POINTS")}</div>
-      <div class="row"><button class="btn pri" data-act="watch">▶ ${T("Watch the replay", "WATCH REPLAY")}</button><button class="btn" data-act="newcase">${T("Next case", "NEXT CASE")} ▶</button></div>` : "";
-  box2.innerHTML = `<div class="ph"><span class="h">${T("Analyst mode", "DETECTIVE MODE")}</span><button class="back" data-act="exitAna">✕ ${T("Exit", "EXIT")}</button></div>
-    <div class="ib2 ${keepScroll ? "" : "fx-in"}"><p class="para">${T("Something is happening at Contoso. Alerts and logs are arriving one at a time. Work out what's going on from the evidence alone.", "SOMETHING IS ATTACKING CONTOSO. READ THE CLUES. NAME THE ATTACK.")}</p>
+  const done = k.done ? `<div class="box good"><b class="h2">Case closed</b>You scored <b>${k.pts}</b> points on this case.</div>
+      <div class="row"><button class="btn pri" data-act="watch">▶ Watch the replay</button><button class="btn" data-act="newcase">Next case ▶</button></div>` : "";
+  box2.innerHTML = `<div class="ph"><span class="h">Analyst mode</span><button class="back" data-act="exitAna">✕ Exit</button></div>
+    <div class="ib2 ${keepScroll ? "" : "fx-in"}"><p class="para">Something is happening at Contoso. Alerts and logs are arriving one at a time. Work out what's going on from the evidence alone.</p>
     ${qHTML(0)}${qHTML(1)}${qHTML(2)}${done}</div>`;
   box2.scrollTop = keepScroll ? top : 0;
 }
@@ -1239,7 +1149,7 @@ function openCard() {
   const a = S.A; if (!a) return;
   const {stops, keyEv} = cardData(a);
   const softs = a.defences.filter(d => d.stops === false);
-  $("#modal").innerHTML = `<div class="scrim" data-act="closeModal"><div class="modal wide"><div class="mh"><span class="h">${T("Revision card", "CHEAT SHEET")}</span><button class="iconbtn" data-act="closeModal">✕</button></div>
+  $("#modal").innerHTML = `<div class="scrim" data-act="closeModal"><div class="modal wide"><div class="mh"><span class="h">Revision card</span><button class="iconbtn" data-act="closeModal">✕</button></div>
     <div class="rcard" id="rcard">
       <div class="rc-top"><div><div class="rc-kick">${esc(CATS.find(c => c[0] === a.cat)[1])} · ${esc(a.severity)}</div><div class="rc-title">${esc(a.name)}</div><div class="rc-sub">${esc(a.sub)}</div></div><div class="rc-brand">BREACHWALK · BY DEAN BAKER</div></div>
       <p class="rc-sum">${esc(a.summary)}</p>
@@ -1251,7 +1161,7 @@ function openCard() {
       </div>
       <div class="rc-foot"><span><b>ATT&amp;CK:</b> ${a.mitre.map(m => esc(m.split(" ")[0])).join(", ")}</span></div>
     </div>
-    <div class="rc-actions"><button class="btn pri" data-act="print" ${FRAMED ? "disabled" : ""}>🖨 ${T("Print / save as PDF", "PRINT")}</button><button class="btn" data-act="copycard">📋 ${T("Copy as text", "COPY TEXT")}</button>${FRAMED ? `<span class="muted small">${T("Printing works on your hosted copy; copying works everywhere.", "PRINT WORKS ON YOUR HOSTED COPY.")}</span>` : ""}</div>
+    <div class="rc-actions"><button class="btn pri" data-act="print" ${FRAMED ? "disabled" : ""}>🖨 Print / save as PDF</button><button class="btn" data-act="copycard">📋 Copy as text</button>${FRAMED ? `<span class="muted small">Printing works on your hosted copy; copying works everywhere.</span>` : ""}</div>
   </div></div>`;
 }
 function cardText(a) {
@@ -1274,16 +1184,16 @@ function printCard() {
 }
 function openAbout() {
   const nD = ATT.reduce((s, a) => s + a.defences.length, 0), nQ = Object.values(QUERIES).reduce((s, o) => s + Object.keys(o).length, 0);
-  $("#modal").innerHTML = `<div class="scrim" data-act="closeModal"><div class="modal"><div class="mh"><span class="h">${T("About", "ABOUT")}</span><button class="iconbtn" data-act="closeModal">✕</button></div>
+  $("#modal").innerHTML = `<div class="scrim" data-act="closeModal"><div class="modal"><div class="mh"><span class="h">About</span><button class="iconbtn" data-act="closeModal">✕</button></div>
     <div class="about"><img class="ab-logo" src="../shared/brand/breachwalk-logo-640.webp" alt="Breachwalk logo: a magnifying glass looking into a security operations centre during an attack" width="240" height="240"><div class="ab-by">Made by Dean Baker</div>
       <p>Watch real-world attacks play out step by step, see the evidence a SOC analyst would see, and switch on defences to find exactly where each one breaks the chain.</p>
       <ul><li><b>${ATT.length}</b> attacks, <b>${nD}</b> defences and <b>${nQ}</b> example detection queries (Microsoft KQL and CrowdStrike CQL)</li>
         <li><b>Analyst mode:</b> solve mystery cases from the evidence alone</li>
         <li>Plain-English explanations for every step, with the technical detail one click away</li>
         <li>MITRE ATT&amp;CK techniques for every attack</li>
-        <li>Three looks: simple dark, simple light and pixel arcade</li></ul>
+        <li>Two looks: dark and light</li></ul>
       <p class="muted small">Part of Walking <i class="itr">IT</i>, alongside Ticketwalk, Cloudwalk and Packetwalk. Free, no sign-up, no cookies, no tracking: your progress stays in your browser. Every company, person, IP address and domain in the scenarios is made up, using documentation IP ranges and example domains. Detection queries are examples to adapt and test, not production rules. © 2026 Dean Baker. All rights reserved. Not affiliated with MITRE, Microsoft, CrowdStrike or any other vendor mentioned.</p>
-      <div class="row"><button class="btn pri" data-act="closeModal">${T("Got it", "OK!")}</button><button class="btn" data-act="keysFromAbout">⌨ ${T("Shortcuts", "CONTROLS")}</button></div></div></div></div>`;
+      <div class="row"><button class="btn pri" data-act="closeModal">Got it</button><button class="btn" data-act="keysFromAbout">⌨ Shortcuts</button></div></div></div></div>`;
 }
 
 /* ============================================================
@@ -1297,7 +1207,6 @@ function themeMenu() {
 }
 function setTheme(k) {
   S.theme = k; store.set(K.theme, k); store.set("walkingit:theme", k); closeMenus(); renderTheme();
-  if (k === "pixel") toast("INSERT COIN · PIXEL MODE");
   if (S.mode === "analyst") { renderCase(); renderInfo(); renderEv(); renderSide(); renderTiles(); updateControls(); return; }
   const keep = {phase: S.phase, step: S.step};
   buildStage();
@@ -1310,7 +1219,7 @@ function defMenu() {
   if (S.mode !== "explore") return;
   if ($("#defMenu").innerHTML) return closeMenus();
   closeMenus();
-  $("#defMenu").innerHTML = `<div class="menu" style="width:340px;left:auto;right:0"><div class="kick" style="padding:4px 6px 0">${T("Switch on, then replay", "EQUIP, THEN RETRY")}</div>${defsHTML(S.A)}</div>`;
+  $("#defMenu").innerHTML = `<div class="menu" style="width:340px;left:auto;right:0"><div class="kick" style="padding:4px 6px 0">Switch on, then replay</div>${defsHTML(S.A)}</div>`;
 }
 function spdMenu() {
   if ($("#spdMenu").innerHTML) return closeMenus();
@@ -1322,7 +1231,7 @@ function toggleDef(id) {
   S.defs[a.id][id] = !S.defs[a.id][id]; store.set(K.defs, S.defs);
   const d = a.defences.find(x => x.id === id);
   const on = S.defs[a.id][id];
-  toast(on ? T(`${d.short} on. Press Play to replay`, `${d.short.toUpperCase()} EQUIPPED!`) : T(`${d.short} off`, `${d.short.toUpperCase()} REMOVED`));
+  toast(on ? `${d.short} on. Press Play to replay` : `${d.short} off`);
   const menuOpen = !!$("#defMenu").innerHTML;
   toOverview(false);
   if (menuOpen) { $("#defMenu").innerHTML = ""; defMenu(); }
@@ -1338,20 +1247,20 @@ function setView(v) {
 }
 let palSel = 0, palItems = [];
 function openPalette() {
-  $("#modal").innerHTML = `<div class="scrim" data-act="closeModal"><div class="modal pal"><input id="palIn" placeholder="${T("Search attacks, steps or ATT&CK IDs…", "SEARCH STAGES…")}" autocomplete="off"><div class="pres" id="pres"></div></div></div>`;
+  $("#modal").innerHTML = `<div class="scrim" data-act="closeModal"><div class="modal pal"><input id="palIn" placeholder="Search attacks, steps or ATT&CK IDs…" autocomplete="off"><div class="pres" id="pres"></div></div></div>`;
   const inp = $("#palIn"); inp.focus(); palSel = 0; palSearch("");
   inp.oninput = () => { palSel = 0; palSearch(inp.value); };
 }
 function palSearch(q) {
   q = q.trim().toLowerCase(); palItems = [];
-  if (!q || "analyst mode detective case".includes(q)) palItems.push({ana: true, k: T("Analyst mode", "DETECTIVE"), t: T("Solve a mystery case", "SOLVE A CASE"), d: T("Evidence only", "CLUES ONLY")});
+  if (!q || "analyst mode detective case".includes(q)) palItems.push({ana: true, k: "Analyst mode", t: "Solve a mystery case", d: "Evidence only"});
   ATT.forEach(a => {
     const hay = (a.name + " " + a.sub + " " + a.mitre.join(" ") + " " + a.summary).toLowerCase();
     if (!q || hay.includes(q)) palItems.push({a: a.id, step: -1, k: a.name, t: a.sub, d: CATS.find(c => c[0] === a.cat)[1]});
     if (q) a.steps.forEach((s, i) => { if ((s.title + " " + s.sub + " " + s.tactic + " " + s.text).toLowerCase().includes(q)) palItems.push({a: a.id, step: i, k: a.name + " · " + (i + 1), t: s.title, d: s.sub}); });
   });
   palItems = palItems.slice(0, 40);
-  $("#pres").innerHTML = palItems.length ? palItems.map((p, i) => `<button class="${i === palSel ? "on" : ""}" data-pi="${i}"><span class="pk">${esc(p.k)}</span><span><span class="pt">${esc(p.t)}</span> <span class="pd">— ${esc(p.d)}</span></span></button>`).join("") : `<div class="empty">${T("No matches.", "NOTHING FOUND")}</div>`;
+  $("#pres").innerHTML = palItems.length ? palItems.map((p, i) => `<button class="${i === palSel ? "on" : ""}" data-pi="${i}"><span class="pk">${esc(p.k)}</span><span><span class="pt">${esc(p.t)}</span> <span class="pd">— ${esc(p.d)}</span></span></button>`).join("") : `<div class="empty">No matches.</div>`;
   const on = $("#pres .on"); if (on) on.scrollIntoView({block: "nearest"});
 }
 function palGo(i) {
@@ -1363,7 +1272,7 @@ function palGo(i) {
 }
 function openKeys() {
   const rows = (h, list) => `<h4>${h}</h4>` + list.map(([k, d]) => `<div><span>${d}</span><span>${k.split(" ").map(x => `<kbd>${x}</kbd>`).join(" ")}</span></div>`).join("");
-  $("#modal").innerHTML = `<div class="scrim" data-act="closeModal"><div class="modal"><div class="mh"><span class="h">${T("Keyboard shortcuts", "CONTROLS")}</span><button class="iconbtn" data-act="closeModal">✕</button></div><div class="keys">
+  $("#modal").innerHTML = `<div class="scrim" data-act="closeModal"><div class="modal"><div class="mh"><span class="h">Keyboard shortcuts</span><button class="iconbtn" data-act="closeModal">✕</button></div><div class="keys">
     <div style="display:block">${rows("Playback", [["Space", "Play or pause"], ["→", "Next step / next clue"], ["←", "Previous step"], ["S", "One message at a time"], ["1 – 9", "Go to step"], ["[ ]", "Slower / faster"], ["Esc", "Back to overview"]])}${rows("Modes", [["A", "Analyst mode"], ["B", "Defences"]])}</div>
     <div style="display:block">${rows("View", [["V", "Network / sequence"], ["D", "Diagram only"], ["L", "Show / hide the list"], ["F", "Fullscreen"], ["T", "Change theme"]])}${rows("Find", [["Ctrl K", "Search"], ["N P", "Next / previous attack"], ["?", "These shortcuts"]])}${rows("Evidence inspector", [["← →", "Previous / next item"], ["Esc", "Close it"]])}</div>
   </div></div></div>`;
@@ -1383,7 +1292,6 @@ function toggleAnalyst() { if (S.mode === "analyst") exitAnalyst(); else startCa
    EVENTS
    ============================================================ */
 document.addEventListener("click", e => {
-  if (AC && AC.state === "suspended") { try { AC.resume(); } catch (er) {} }
   const t = e.target.closest("[data-act],[data-a],[data-cat],[data-step],[data-def],[data-theme-set],[data-spd],[data-pi],[data-ev],[data-ans],[data-qtab]");
   if (!e.target.closest(".dd")) closeMenus();
   if ($("#side").classList.contains("open") && !e.target.closest("#side") && !e.target.closest("#menuBtn")) $("#side").classList.remove("open");
@@ -1426,7 +1334,6 @@ $("#spdBtn").onclick = spdMenu; $("#themeBtn").onclick = themeMenu; $("#defBtn")
 $("#vNet").onclick = () => setView("net"); $("#vSeq").onclick = () => setView("seq");
 $("#searchBtn").onclick = openPalette; $("#keysBtn").onclick = openKeys; $("#menuBtn").onclick = toggleList;
 $("#diaBtn").onclick = toggleDia; $("#fsBtn").onclick = fullscreen; $("#anaBtn").onclick = toggleAnalyst; $("#aboutBtn").onclick = openAbout;
-$("#sndBtn").onclick = () => { S.sound = !S.sound; store.set(K.sound, S.sound); renderTheme(); if (S.sound) sfx("win"); };
 document.addEventListener("keydown", e => {
   const tg = (e.target.tagName || "").toUpperCase();
   if ($("#modal").innerHTML) {
@@ -1497,7 +1404,7 @@ try { console.log("%cBREACH%cWALK%c  by Dean Baker · © 2026", "font:700 14px m
    ============================================================ */
 function wiN(t) { try { if (window.WIG) window.WIG.on(t); } catch (e) { console.error(e); } }
 window.WI_ENGINE = {
-  walk: "breachwalk", S, T, isPixel,
+  walk: "breachwalk", S,
   intro: a => (PLAIN[a.id] || {}).intro || a.summary,
   story: (a, i) => plainStep(a, i).what,
   more: (a, i) => a.steps[i].text,
@@ -1507,17 +1414,17 @@ window.WI_ENGINE = {
   blocked: () => S.phase === "step" && S.blocked ? {name: S.blocked.name, short: S.blocked.short, result: S.blocked.result} : null,
   gKey: (a, i) => ({set: "steps", i}),
   runLabel: a => "",
-  anaName: () => T("Analyst mode", "DETECTIVE MODE"),
-  fixInfo: a => { const on = defsOn(a); return on.length ? {icon: "🛡", label: T("Defences switched on", "POWER-UPS EQUIPPED"), text: on.map(d => d.name).join(", ") + ". " + T("Press Start to see where the chain breaks.", "PRESS START.")} : null; },
+  anaName: () => "Analyst mode",
+  fixInfo: a => { const on = defsOn(a); return on.length ? {icon: "🛡", label: "Defences switched on", text: on.map(d => d.name).join(", ") + ". " + "Press Start to see where the chain breaks."} : null; },
   outcome: a => { const st = stopper(a), n = a.steps.length; return st
-    ? {title: T("Attack stopped", "STAGE CLEAR"), text: `${st.name} stopped it at step ${st.at}: ${a.steps[st.at - 1].title}. Everything after that never happened.`, grand: "The crook got some of the way, but the lock held at the moment that mattered, so their plan fell apart.", next: T("The debrief on the right explains how to spot it and stop it. Try a different defence and Replay to see where else the chain breaks.", "TRY ANOTHER POWER-UP AND RETRY.")}
-    : {title: T("The attacker got through", "GAME OVER"), text: `All ${n} steps worked and nothing stopped it.`, grand: "The burglar got in, found what they wanted and left before anyone noticed. Nobody locked the door.", next: T("Switch on a defence (the Defences button above the map), then Replay to see where it breaks the chain.", "EQUIP A POWER-UP AND RETRY.")}; },
+    ? {title: "Attack stopped", text: `${st.name} stopped it at step ${st.at}: ${a.steps[st.at - 1].title}. Everything after that never happened.`, grand: "The crook got some of the way, but the lock held at the moment that mattered, so their plan fell apart.", next: "The debrief on the right explains how to spot it and stop it. Try a different defence and Replay to see where else the chain breaks."}
+    : {title: "The attacker got through", text: `All ${n} steps worked and nothing stopped it.`, grand: "The burglar got in, found what they wanted and left before anyone noticed. Nobody locked the door.", next: "Switch on a defence (the Defences button above the map), then Replay to see where it breaks the chain."}; },
   cont() { if (S.mode !== "explore") return; if (S.phase === "done") return playPause(); if (S.phase === "overview") { S.playing = true; updateControls(); return goStep(0); } if (S.busy) return; S.playing = true; updateControls(); if (S.msgI < stepMsgs().length) return runMsgs(false); nextStep(); },
   replay() { if (S.phase === "done") playPause(); },
   pause() { S.playing = false; updateControls(); }
 };
 
-window.__ax = {S, ATT, QUERIES, SPR, goStep, finish, toOverview, loadAttack, setTheme, toggleDef, playPause, openInsp, setView, singleStep, nextStep,
+window.__ax = {S, ATT, QUERIES, goStep, finish, toOverview, loadAttack, setTheme, toggleDef, playPause, openInsp, setView, singleStep, nextStep,
   startCase, answer, nextClue, exitAnalyst, openCard, openAbout, cardText, route, parseHash};
 renderTheme();
 setView(S.view);

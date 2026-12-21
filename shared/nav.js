@@ -12,7 +12,6 @@ const WALKS = [
 const here = (location.pathname.match(/\/(ticketwalk|cloudwalk|packetwalk|breachwalk|hack)\//) || [])[1] || "";
 const tb = document.querySelector(".top .tb");
 if (!tb) return;
-const pixel = () => document.body.getAttribute("data-theme") === "pixel";
 
 const css = document.createElement("style");
 css.textContent = `
@@ -26,14 +25,7 @@ css.textContent = `
 .wi-menu .here{margin-left:auto;font:600 9.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--accent);white-space:nowrap}
 .wi-menu .sep{height:1px;background:var(--line);margin:5px 4px}
 .wi-menu .lg{width:22px;height:22px;flex:none;border-radius:50%}
-[data-theme="pixel"] .wi-menu .lg{image-rendering:pixelated;border-radius:0}
-[data-theme="pixel"] .wi-menu a{border-radius:0}
-[data-theme="pixel"] .wi-menu .wm{font-size:8px;letter-spacing:.5px;line-height:1.7;color:var(--cyan)}
-[data-theme="pixel"] .wi-menu .wm i{color:var(--amber);font-style:normal}
-[data-theme="pixel"] .wi-menu small{font-size:15px}
-[data-theme="pixel"] .wi-menu .here{font:6px var(--head);color:var(--amber)}
-#wiBtn .ic rect{rx:1}
-[data-theme="pixel"] #wiBtn .ic rect{rx:0}`;
+#wiBtn .ic rect{rx:1}`;
 document.head.appendChild(css);
 
 const dd = document.createElement("div");
@@ -53,16 +45,15 @@ function close(focus) {
   if (focus) btn.focus();
 }
 function open() {
-  const P = pixel();
-  const logo = `<img class="lg" src="../shared/brand/walkingit-${P ? "lens-px19.png" : "lens-128.webp"}" alt="" width="22" height="22">`;
-  const item = (href, wm, sub, cur) => `<a role="menuitem" href="${href}"${cur ? ' aria-current="page"' : ""}><span><span class="wm">${wm}</span><small>${sub}</small></span>${cur ? `<span class="here">${P ? "YOU ARE HERE" : "You're here"}</span>` : ""}</a>`;
+  const logo = `<img class="lg" src="../shared/brand/walkingit-lens-128.webp" alt="" width="22" height="22">`;
+  const item = (href, wm, sub, cur) => `<a role="menuitem" href="${href}"${cur ? ' aria-current="page"' : ""}><span><span class="wm">${wm}</span><small>${sub}</small></span>${cur ? `<span class="here">You're here</span>` : ""}</a>`;
   box.innerHTML = `<div class="menu wi-menu" role="menu" aria-label="Walking IT">
-    <a role="menuitem" href="../index.html">${logo}<span><span class="wm">WALKING <i>IT</i></span><small>${P ? "HOME · ALL WALKS" : "Home: all the walks"}</small></span></a>
+    <a role="menuitem" href="../index.html">${logo}<span><span class="wm">WALKING <i>IT</i></span><small>Home: all the walks</small></span></a>
     <div class="sep" role="separator"></div>
-    ${WALKS.map(([id, name, sub]) => item(`../${id}/index.html`, `${name}<i>WALK</i>`, P ? sub.toUpperCase() : sub, id === here)).join("")}
+    ${WALKS.map(([id, name, sub]) => item(`../${id}/index.html`, `${name}<i>WALK</i>`, sub, id === here)).join("")}
     <div class="sep" role="separator"></div>
-    ${item("../hack/", "HUMP DAY <i>HACK</i>", P ? "A NEW CASE EVERY WEDNESDAY" : "A new case every Wednesday", here === "hack")}
-    ${window.WITOUR ? `<div class="sep" role="separator"></div><a role="menuitem" href="#" data-wi-tour="1"><span><span class="wm" style="letter-spacing:1px">▶ ${P ? "TAKE THE TOUR" : "Take the tour"}</span><small>${P ? "WHAT EVERY PANEL DOES" : "What every panel on this page does"}</small></span></a>` : ""}
+    ${item("../hack/", "HUMP DAY <i>HACK</i>", "A new case every Wednesday", here === "hack")}
+    ${window.WITOUR ? `<div class="sep" role="separator"></div><a role="menuitem" href="#" data-wi-tour="1"><span><span class="wm" style="letter-spacing:1px">▶ Take the tour</span><small>What every panel on this page does</small></span></a>` : ""}
   </div>`;
   btn.setAttribute("aria-expanded", "true"); btn.classList.add("on");
   const first = box.querySelector("a"); if (first) first.focus();

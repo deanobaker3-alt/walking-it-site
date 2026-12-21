@@ -5,7 +5,7 @@
 "use strict";
 const WALKS = window.WALKS || [];
 const ROLES = window.ROLES || [];
-const THEMES = [["dark", "Simple · dark", "#0a1020"], ["light", "Simple · light", "#f4f2e9"], ["pixel", "Pixel arcade", "#ff3ea5"]];
+const THEMES = [["dark", "Dark", "#0a1020"], ["light", "Light", "#f4f2e9"]];
 const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -26,26 +26,16 @@ const K = {theme: "walkingit:theme", role: "walkingit:role", keys: "walkingit:ke
 const S = {theme: store.get(K.theme, "dark"), role: store.get(K.role, null), keys: store.get(K.keys, true)};
 if (!THEMES.some(t => t[0] === S.theme)) S.theme = "dark";
 if (!ROLES.some(r => r.id === S.role)) S.role = null;
-const isPixel = () => S.theme === "pixel";
-const T = (simple, pixel) => isPixel() ? pixel : simple;
 const walkName = w => w.name.charAt(0) + w.name.slice(1).toLowerCase() + "walk";
 
 /* ============================================================
-   THEME: the page carries both wordings; pixel arcade swaps in its own (data-px)
+   THEME: dark or light (pixel arcade was retired in December 2026; an old pixel save shows dark)
    ============================================================ */
-function swapWords() {
-  $$("[data-px]").forEach(el => {
-    if (el.dataset.simple === undefined) el.dataset.simple = el.innerHTML;
-    const want = isPixel() ? el.dataset.px : el.dataset.simple;
-    if (el.innerHTML !== want) el.innerHTML = want;
-  });
-  $$("#chips .chip").forEach(c => { const r = ROLES.find(x => x.id === c.dataset.role); if (r) c.textContent = T(r.label, r.px); });
-}
 function renderTheme() {
   document.body.setAttribute("data-theme", S.theme);
   const meta = $('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", S.theme === "light" ? "#f4f2e9" : S.theme === "pixel" ? "#0d0620" : "#0a1020");
-  swapWords(); renderStatus(); renderTip(); renderHdh(); renderNews(); renderShift();
+  if (meta) meta.setAttribute("content", S.theme === "light" ? "#f4f2e9" : "#0a1020");
+  renderStatus(); renderTip(); renderHdh(); renderNews(); renderShift();
 }
 
 /* status pill: how many walks and scenarios, and when the site last changed (the newest "What's new" line) */
@@ -55,14 +45,14 @@ function renderStatus() {
   const box = $("#statusX"); if (!box || !WALKS.length) return;
   const scen = WALKS.reduce((n, w) => n + (parseInt(w.count, 10) || 0), 0);
   const last = day(((window.WI_NEWS || [])[0] || {}).date);
-  const txt = T(`${WALKS.length} walks · ${scen} scenarios${last ? " · updated " + last : ""}`, `${WALKS.length} GAMES · ${scen} LEVELS`);
+  const txt = `${WALKS.length} walks · ${scen} scenarios${last ? " · updated " + last : ""}`;
   if (box.textContent !== txt) box.textContent = txt;
 }
 /* which shift you're on, by your own clock */
 function renderShift() {
   const h = new Date().getHours();
   const t = h >= 5 && h < 12 ? "Morning shift" : h >= 12 && h < 17 ? "Afternoon shift" : h >= 17 && h < 23 ? "Late shift" : "On call";
-  $("#shiftT").textContent = T(t, t.toUpperCase());
+  $("#shiftT").textContent = t;
   $("#shift").hidden = false;
 }
 
@@ -128,19 +118,19 @@ function renderHdh() {
   if (!rec || typeof rec !== "object") rec = {};
   let h, p, cta, href = "hack/";
   if (!cur) {
-    h = T("A new IT case to crack, every Wednesday", "NEW CASE EVERY WEDNESDAY");
-    p = `${T("Case #1 drops", "CASE #1 DROPS")} <b>${esc(TM.niceRelease(1))}</b>.`;
-    cta = T("How it works", "INFO");
+    h = "A new IT case to crack, every Wednesday";
+    p = `${"Case #1 drops"} <b>${esc(TM.niceRelease(1))}</b>.`;
+    cta = "How it works";
   } else if (live) {
     const r = rec[live] || {};
-    const you = r.at ? (r.won ? `<span class="won">${T("You cracked it", "CRACKED!")}</span>` : `<span class="lost">${T("Gone cold this week", "GAME OVER")}</span>`) : "";
+    const you = r.at ? (r.won ? `<span class="won">${"You cracked it"}</span>` : `<span class="lost">${"Gone cold this week"}</span>`) : "";
     h = `#${live} · ${esc(SCH.cases[live - 1].title)}`;
-    p = `<span class="live">${T("Live now", "LIVE")}</span> · ${esc(area(live))}${you ? " · " + you : ""}`;
-    cta = r.at ? T("See your result", "RESULT") : T("Crack this week's case", "PLAY");
+    p = `<span class="live">${"Live now"}</span> · ${esc(area(live))}${you ? " · " + you : ""}`;
+    cta = r.at ? "See your result" : "Crack this week's case";
   } else {
-    h = T("Season 1 is a wrap", "SEASON 1 CLEAR!");
-    p = T(`All ${max} cases are in the archive, each with a full walkthrough.`, `ALL ${max} CASES IN THE ARCHIVE.`);
-    cta = T("Open the archive", "ARCHIVE"); href = "hack/#archive";
+    h = "Season 1 is a wrap";
+    p = `All ${max} cases are in the archive, each with a full walkthrough.`;
+    cta = "Open the archive"; href = "hack/#archive";
   }
   if (sec) sec.hidden = false;
   const html = `<div class="wm">HUMP DAY <i>HACK</i></div><h3>${h}</h3><p>${p}</p>
@@ -155,7 +145,7 @@ function renderNews() {
   if (!items.length) { box.hidden = true; return; }
   const safe = h => /^[a-z0-9][a-z0-9/#._-]*$/i.test(h || "") && !/^(javascript|data):/i.test(h);
   box.hidden = false;
-  box.innerHTML = `<h2 id="newsH">${T("What's new", "NEW!")}</h2><ul>${items.map(x => {
+  box.innerHTML = `<h2 id="newsH">${"What's new"}</h2><ul>${items.map(x => {
     const t = esc(x.text || "");
     return `<li><time datetime="${esc(x.date || "")}">${esc(day(x.date))}</time>${safe(x.href) ? `<a href="${esc(x.href)}">${t}</a>` : `<span>${t}</span>`}</li>`;
   }).join("")}</ul>`;
@@ -167,7 +157,7 @@ function renderNews() {
 function renderTip() {
   const r = ROLES.find(x => x.id === S.role);
   $("#tip").innerHTML = r ? esc(r.tip).replace(/(Ticketwalk|Cloudwalk|Packetwalk|Breachwalk)/g, "<b>$1</b>")
-    : esc(T("Pick one and we'll point you at the right walk. Not sure? Start with Ticketwalk.", "PICK A PLAYER TO SEE WHERE TO START."));
+    : esc("Pick one and we'll point you at the right walk. Not sure? Start with Ticketwalk.");
   $$("#chips .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.role === S.role)));
   markPick();
 }
@@ -202,28 +192,27 @@ function themeMenu() {
 function setTheme(k, quiet) {
   if (!THEMES.some(t => t[0] === k)) return;
   S.theme = k; store.set(K.theme, k); closeMenus(); renderTheme();
-  if (k === "pixel" && !quiet) toast("INSERT COIN · PIXEL MODE");
 }
 function keysPanel() {
   if ($("#keysBox").innerHTML) return closeMenus();
   closeMenus();
   const row = (keys, what) => `<li><span>${keys.map(k => `<kbd>${k}</kbd>`).join("")}</span>${what}</li>`;
-  $("#keysBox").innerHTML = `<div class="keys" role="region" aria-labelledby="keysH"><h2 id="keysH">${T("Keyboard shortcuts", "CONTROLS")}</h2>
-    <ul>${row(["1", "4"], T("Open a walk (1 to 4, in order)", "PICK A GAME"))}${row(["H"], T("Hump Day Hack", "HUMP DAY HACK"))}${row(["T"], T("Switch theme", "SWITCH THEME"))}${row(["?"], T("Show these shortcuts", "SHOW CONTROLS"))}</ul>
-    <button class="sw2" role="switch" aria-checked="${S.keys}" id="keysOn">${T("Single-key shortcuts", "SHORTCUTS")}<span class="tg" aria-hidden="true"></span></button></div>`;
+  $("#keysBox").innerHTML = `<div class="keys" role="region" aria-labelledby="keysH"><h2 id="keysH">${"Keyboard shortcuts"}</h2>
+    <ul>${row(["1", "4"], "Open a walk (1 to 4, in order)")}${row(["H"], "Hump Day Hack")}${row(["T"], "Switch theme")}${row(["?"], "Show these shortcuts")}</ul>
+    <button class="sw2" role="switch" aria-checked="${S.keys}" id="keysOn">${"Single-key shortcuts"}<span class="tg" aria-hidden="true"></span></button></div>`;
   $("#keysBtn").setAttribute("aria-expanded", "true"); $("#keysBtn").classList.add("on");
   $("#keysOn").focus();
 }
 function openAbout() {
   closeMenus();
   const list = WALKS.map(w => `<li><b>${esc(walkName(w))}</b>: ${esc(w.tagline)} <span class="small">(${esc(w.count)})</span></li>`).join("");
-  $("#modal").innerHTML = `<div class="scrim" data-act="close"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="abT"><div class="mh"><span id="abT">${T("About", "INFO")}</span><button class="iconbtn" data-act="close" aria-label="Close">✕</button></div>
+  $("#modal").innerHTML = `<div class="scrim" data-act="close"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="abT"><div class="mh"><span id="abT">${"About"}</span><button class="iconbtn" data-act="close" aria-label="Close">✕</button></div>
     <div class="about"><img class="ab-logo" src="shared/brand/walkingit-logo-640.webp" alt="Walking IT logo: a magnifying glass looking down a corridor of helpdesk, network, cloud and security kit" width="240" height="240"><div class="ab-by">Made by Dean Baker</div>
       <p>Walking <i class="itr">IT</i> is a family of free, interactive training sites for people starting out in IT. Each one walks you through real-world problems step by step, in plain English, and shows you what a real engineer or analyst would see along the way.</p>
       <ul>${list}</ul>
-      <p>Every walk follows the same pattern: plain English first, the technical detail one click away, the real evidence (logs, tickets, command output, admin screens), and a fix or defence you can switch on to see how the story changes. There are three looks: simple dark, simple light and pixel arcade.</p>
+      <p>Every walk follows the same pattern: plain English first, the technical detail one click away, the real evidence (logs, tickets, command output, admin screens), and a fix or defence you can switch on to see how the story changes. There are two looks: dark and light.</p>
       <p class="small">Every company, person, IP address and domain in the scenarios is made up, using documentation IP ranges and example domains. Commands and queries are examples to learn from, not production scripts. Not affiliated with Microsoft, CrowdStrike, MITRE or any other vendor mentioned. © 2026 Dean Baker. All rights reserved.</p>
-      <div class="row"><button class="btn pri" data-act="close">${T("Got it", "OK!")}</button></div></div></div></div>`;
+      <div class="row"><button class="btn pri" data-act="close">${"Got it"}</button></div></div></div></div>`;
   const b = $("#modal .modal .btn.pri"); if (b) b.focus({preventScroll: true});
 }
 function closeModal() { if (!$("#modal").innerHTML) return; $("#modal").innerHTML = ""; $("#aboutBtn").focus(); }

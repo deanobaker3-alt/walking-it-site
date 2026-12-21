@@ -75,13 +75,13 @@ function exStep(a, i) {
 function noteHTML(n) {
   if (G.grand) {
     const txt = n.kind === "herring"
-      ? T(`That was a red herring. It's like changing the batteries in the TV remote when the real problem is that the telly isn't plugged in: lots of effort, no difference. ${esc(n.short)} didn't touch the real cause.`, `RED HERRING! ${esc(n.short).toUpperCase()} DIDN'T TOUCH THE REAL PROBLEM.`)
+      ? `That was a red herring. It's like changing the batteries in the TV remote when the real problem is that the telly isn't plugged in: lots of effort, no difference. ${esc(n.short)} didn't touch the real cause.`
       : n.kind === "shield"
-        ? T(`${esc(n.short)} didn't stop the attack, but it limits the damage, like a fire door that keeps a fire to one room.`, `${esc(n.short).toUpperCase()} SHIELDED YOU!`)
-        : T(`This is where ${esc(n.short)} comes in. It's the right key for the right lock, so this time it works.`, `${esc(n.short).toUpperCase()} WORKED!`);
-    return `<div class="n-note ${n.kind === "herring" ? "warn" : "good"}"><b>${n.kind === "herring" ? "🔁 " + T("Didn't help", "NO CHANGE") : "🛡 " + esc(n.short)}</b>${txt}</div>`;
+        ? `${esc(n.short)} didn't stop the attack, but it limits the damage, like a fire door that keeps a fire to one room.`
+        : `This is where ${esc(n.short)} comes in. It's the right key for the right lock, so this time it works.`;
+    return `<div class="n-note ${n.kind === "herring" ? "warn" : "good"}"><b>${n.kind === "herring" ? "🔁 " + "Didn't help" : "🛡 " + esc(n.short)}</b>${txt}</div>`;
   }
-  const lab = n.kind === "herring" ? "🔁 " + T("Tried", "TRIED") + ": " + esc(n.name) : (n.kind === "shield" ? "🛡 " : "🔧 ") + esc(n.name);
+  const lab = n.kind === "herring" ? "🔁 " + "Tried" + ": " + esc(n.name) : (n.kind === "shield" ? "🛡 " : "🔧 ") + esc(n.name);
   return `<div class="n-note ${n.kind === "herring" ? "warn" : "good"}"><b>${lab}</b>${esc(n.result)}</div>`;
 }
 function msgsHTML(a) {
@@ -90,70 +90,70 @@ function msgsHTML(a) {
   const shown = Math.min(list.length, S.busy ? S.msgI + 1 : S.msgI);
   if (!shown) return "";
   const blk = E.blocked();
-  return `<ul class="n-msgs" aria-label="${T("What's moving", "ON THE WIRE")}">${list.slice(0, shown).map((m, i) => {
+  return `<ul class="n-msgs" aria-label="What's moving">${list.slice(0, shown).map((m, i) => {
     const from = E.node(m.from), to = E.node(m.to), now = S.busy && i === S.msgI;
-    const extra = m.blocked || blk ? ` · <b>${T("blocked", "BLOCKED")}</b>` : m.lost ? ` · <b>${T("never arrives", "LOST")}</b>` : "";
+    const extra = m.blocked || blk ? ` · <b>blocked</b>` : m.lost ? ` · <b>never arrives</b>` : "";
     return `<li class="k-${m.kind}${now ? " now" : ""}${m.lost ? " lost" : ""}"><i aria-hidden="true"></i><span>${esc(m.label)}</span><small>${esc(from ? from.label : m.from)} → ${esc(to ? to.label : m.to)}${extra}</small></li>`;
   }).join("")}</ul>`;
 }
 function moreHTML(a, plainText, techText) {
   const inner = G.grand
-    ? `<p class="lab">${T("In IT terms", "IN IT TERMS")}</p><p>${esc(plainText)}</p>`
+    ? `<p class="lab">In IT terms</p><p>${esc(plainText)}</p>`
     : techText ? `<p>${esc(techText)}</p>` : "";
   if (!inner) return "";
-  return `<details class="n-more"${G.more ? " open" : ""}><summary>${T("Tell me more", "MORE INFO")}</summary>${inner}</details>`;
+  return `<details class="n-more"${G.more ? " open" : ""}><summary>Tell me more</summary>${inner}</details>`;
 }
 function goHTML(label, act, ready) { return `<button class="n-cont${ready ? " ready" : ""}" data-n="${act}">${label}</button>`; }
 
 /* ---------- render ---------- */
 function render(force) {
   const a = S.A;
-  $("#narrH").textContent = T("What's happening", "WHAT'S GOING ON");
-  $("#gdLbl").textContent = T("Grandad mode", "GRANDAD");
-  $("#apLbl").textContent = T("Auto-play", "AUTO");
+  $("#narrH").textContent = "What's happening";
+  $("#gdLbl").textContent = "Grandad mode";
+  $("#apLbl").textContent = "Auto-play";
   if (!a) { body.innerHTML = ""; return; }
   let html = "";
   if (S.mode !== "explore") {
-    html = `<div class="n-kick">${esc(E.anaName())}</div><div class="n-ttl">${T("Solve it from the clues", "SOLVE THE CASE")}</div>
+    html = `<div class="n-kick">${esc(E.anaName())}</div><div class="n-ttl">Solve it from the clues</div>
       <p class="n-story">${G.grand
-        ? T("This is a detective game. Little clues turn up one at a time, like notes pushed under the door. Read them, then answer the questions on the right about what went wrong.", "CLUES ARRIVE ONE BY ONE. READ THEM AND SOLVE THE CASE ON THE RIGHT.")
-        : T(`Clues arrive one at a time in the middle panel, with no names attached. Click a clue to inspect it, then answer the questions on the right: what's going on, and what would fix it.`, "CLUES ARRIVE ONE BY ONE. CLICK TO INSPECT. ANSWER ON THE RIGHT.")}</p>`;
+        ? "This is a detective game. Little clues turn up one at a time, like notes pushed under the door. Read them, then answer the questions on the right about what went wrong."
+        : `Clues arrive one at a time in the middle panel, with no names attached. Click a clue to inspect it, then answer the questions on the right: what's going on, and what would fix it.`}</p>`;
   } else if (S.phase === "overview") {
     const g = gEntry(a), fx = E.fixInfo(a);
     const story = G.grand && g && g.intro ? g.intro : E.intro(a);
-    html = `<div class="n-kick">${T("Before you start", "MISSION BRIEF")}${G.grand ? `<span class="n-badge">👴 ${T("Grandad mode", "GRANDAD")}</span>` : ""}</div>
+    html = `<div class="n-kick">Before you start${G.grand ? `<span class="n-badge">👴 Grandad mode</span>` : ""}</div>
       <div class="n-ttl">${esc(a.name)}</div>
       <p class="n-story${G.grand ? " grand" : ""}">${esc(story)}</p>
       ${fx ? `<div class="n-note good"><b>${fx.icon} ${esc(fx.label)}</b>${esc(fx.text)}</div>` : ""}
       ${G.grand ? moreHTML(a, E.intro(a), "") : ""}
-      <div class="n-go">${goHTML(`▶ ${T("Start: step 1", "PRESS START")}`, "cont", true)}<span class="n-hint">${G.auto ? T("Auto-play is on: it'll run straight through.", "AUTO-PLAY ON") : T("It pauses after each step so you can read.", "PAUSES AFTER EACH STAGE")}</span></div>`;
+      <div class="n-go">${goHTML(`▶ Start: step 1`, "cont", true)}<span class="n-hint">${G.auto ? "Auto-play is on: it'll run straight through." : "It pauses after each step so you can read."}</span></div>`;
   } else if (S.phase === "step") {
     const i = S.step, s = a.steps[i], n = a.steps.length, blk = E.blocked();
     const plain = E.story(a, i), gs = gStep(a, i);
     let story = G.grand && gs ? gs : plain;
-    if (blk) story = G.grand ? T(`Stopped! ${blk.short} is like a lock on exactly the right door: the crook got this far, but couldn't get past this point, so nothing after it ever happens.`, `${blk.short.toUpperCase()} STOPPED THEM!`) : blk.result;
+    if (blk) story = G.grand ? `Stopped! ${blk.short} is like a lock on exactly the right door: the crook got this far, but couldn't get past this point, so nothing after it ever happens.` : blk.result;
     const notes = blk ? [] : E.notes(a, i);
     const last = i >= n - 1 || !!blk;
     let go;
-    if (!doneStep()) go = S.playing || S.busy ? `<span class="n-wait">${T("Playing", "PLAYING")}</span>` : goHTML(`▶ ${T("Play this step", "PLAY")}`, "cont", true);
-    else if (S.playing) go = `<span class="n-wait">${last ? T("Wrapping up", "FINISHING") : T("Next step coming up", "NEXT STAGE")}</span>${goHTML(`❚❚ ${T("Pause here", "PAUSE")}`, "pause", false)}`;
-    else go = goHTML(blk ? `${T("See the debrief", "CONTINUE")} ▶` : last ? `${T("See how it ends", "FINISH")} ▶` : `${T("Continue to step", "NEXT: STAGE")} ${i + 2} ▶`, "cont", true);
-    html = `<div class="n-kick">${T("Step", "STAGE")} ${i + 1} ${T("of", "/")} ${n}${E.runLabel(a)}${G.grand ? `<span class="n-badge">👴 ${T("Grandad mode", "GRANDAD")}</span>` : ""}</div>
-      <div class="n-ttl">${esc(blk ? T("Stopped by", "BLOCKED BY") + " " + blk.short : s.title)}</div>
+    if (!doneStep()) go = S.playing || S.busy ? `<span class="n-wait">Playing</span>` : goHTML(`▶ Play this step`, "cont", true);
+    else if (S.playing) go = `<span class="n-wait">${last ? "Wrapping up" : "Next step coming up"}</span>${goHTML(`❚❚ Pause here`, "pause", false)}`;
+    else go = goHTML(blk ? `See the debrief ▶` : last ? `See how it ends ▶` : `Continue to step ${i + 2} ▶`, "cont", true);
+    html = `<div class="n-kick">Step ${i + 1} of ${n}${E.runLabel(a)}${G.grand ? `<span class="n-badge">👴 Grandad mode</span>` : ""}</div>
+      <div class="n-ttl">${esc(blk ? "Stopped by" + " " + blk.short : s.title)}</div>
       <p class="n-story${G.grand ? " grand" : ""}" aria-live="polite">${esc(story)}</p>
-      ${blk && !G.grand ? `<div class="n-note bad"><b>${T("Without it", "WITHOUT IT")}</b>${esc(plain)}</div>` : ""}
-      ${!blk && !G.grand && exStep(a, i) ? `<div class="n-why"><b>💡 ${T("Why it matters", "WHY IT MATTERS")}</b><p>${esc(exStep(a, i))}</p></div>` : ""}
+      ${blk && !G.grand ? `<div class="n-note bad"><b>Without it</b>${esc(plain)}</div>` : ""}
+      ${!blk && !G.grand && exStep(a, i) ? `<div class="n-why"><b>💡 Why it matters</b><p>${esc(exStep(a, i))}</p></div>` : ""}
       ${msgsHTML(a)}
       ${notes.map(noteHTML).join("")}
       ${moreHTML(a, blk ? plain : plain, blk ? "" : E.more(a, i))}
       <div class="n-go">${go}</div>`;
   } else {
     const o = E.outcome(a);
-    html = `<div class="n-kick">${T("The end", "GAME OVER")}${G.grand ? `<span class="n-badge">👴 ${T("Grandad mode", "GRANDAD")}</span>` : ""}</div>
+    html = `<div class="n-kick">The end${G.grand ? `<span class="n-badge">👴 Grandad mode</span>` : ""}</div>
       <div class="n-ttl">${esc(o.title)}</div>
       <p class="n-story${G.grand ? " grand" : ""}">${esc(G.grand ? o.grand : o.text)}</p>
       <p class="n-story" style="margin-top:8px;font-size:13.5px;color:var(--muted)">${esc(o.next)}</p>
-      <div class="n-go">${goHTML(`↺ ${T("Replay", "RETRY")}`, "replay", false)}</div>`;
+      <div class="n-go">${goHTML(`↺ Replay`, "replay", false)}</div>`;
   }
   const key = [S.mode, a.id, S.phase, S.step, G.grand].join("|");
   if (key !== G.key) { G.key = key; body.scrollTop = 0; }

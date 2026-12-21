@@ -29,7 +29,7 @@ function fail(what) {
 if (!SCH || !TM || !Array.isArray(SCH.cases) || !SCH.cases.length) { fail("This week's case didn't load."); return; }
 if (!CASES.length) { fail("The cases didn't load."); return; }
 const AREAS = SCH.areas, MAXN = SCH.cases.length;
-const THEMES = [["dark", "Simple · dark", "#0a1020"], ["light", "Simple · light", "#eef2f8"], ["pixel", "Pixel arcade", "#ff3ea5"]];
+const THEMES = [["dark", "Dark", "#0a1020"], ["light", "Light", "#eef2f8"]];  // pixel arcade retired in December 2026 (an old pixel save shows dark)
 const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -83,8 +83,6 @@ const S = {theme: store.get(K.theme, "dark"), data: store.get(K.data, null), cur
 if (!THEMES.some(t => t[0] === S.theme)) S.theme = "dark";
 if (!S.data || typeof S.data !== "object" || Array.isArray(S.data) || !S.data.cases || typeof S.data.cases !== "object" || Array.isArray(S.data.cases)) S.data = {v: 1, cases: {}};
 const save = () => store.set(K.data, S.data);
-const isPixel = () => S.theme === "pixel";
-const T = (simple, pixel) => isPixel() ? pixel : simple;
 
 /* ============================================================
    RELEASES
@@ -133,7 +131,7 @@ function state(n) {
 /* you may open at most two of the three locked clues. Each one you open still costs you a rank. */
 const MAXCLUES = 2;
 const RANKS = [["Head of IT", "HEAD OF IT"], ["Senior engineer", "SENIOR ENGINEER"], ["Second line hero", "2ND LINE HERO"], ["First line legend", "1ST LINE LEGEND"], ["Solid start", "SOLID START"], ["Made it, just", "MADE IT. JUST."]];
-function rankOf(st) { if (!st.won) return T("Case gone cold", "GAME OVER"); const r = RANKS[Math.min(RANKS.length - 1, st.clues + st.wrongs)]; return T(r[0], r[1]); }
+function rankOf(st) { if (!st.won) return "Case gone cold"; const r = RANKS[Math.min(RANKS.length - 1, st.clues + st.wrongs)]; return r[0]; }
 
 /* the spoiler-free result to share */
 function shareText(n) {
@@ -185,18 +183,18 @@ function bodyHTML(ev, marks) {
   return out + (open ? "</mark>" : "");
 }
 function evCard(n, ev, opts) {
-  const head = `<div class="ev-h"><span class="ev-ic">${icon(opts.locked ? "lock" : ev.kind)}</span><div class="ev-t"><b>${esc(ev.title)}</b><small>${esc(ev.src)}</small></div>${opts.best ? `<span class="tagok">${T("Best clue", "BEST")}</span>` : ""}<span class="ev-k">${esc(T(KIND[ev.kind], KIND[ev.kind].toUpperCase()))}</span></div>`;
+  const head = `<div class="ev-h"><span class="ev-ic">${icon(opts.locked ? "lock" : ev.kind)}</span><div class="ev-t"><b>${esc(ev.title)}</b><small>${esc(ev.src)}</small></div>${opts.best ? `<span class="tagok">Best clue</span>` : ""}<span class="ev-k">${esc(KIND[ev.kind])}</span></div>`;
   if (opts.locked) {
     const left = MAXCLUES - opts.cluesUsed;
     const act = left > 0
-      ? `<button class="btn sm" data-open="${ev.id}">${T(`Open · uses 1 clue (${left} left)`, `OPEN · 1 CLUE (${left} LEFT)`)}</button>`
-      : `<span class="spent">${T("Out of clues: this one stays locked until the case is closed.", "NO CLUES LEFT")}</span>`;
+      ? `<button class="btn sm" data-open="${ev.id}">Open · uses 1 clue (${left} left)</button>`
+      : `<span class="spent">Out of clues: this one stays locked until the case is closed.</span>`;
     return `<article class="ev locked${left > 0 ? "" : " spent"}" id="ev-${ev.id}" aria-label="Locked evidence: ${esc(ev.title)}">${head}
       <div class="lockrow"><div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div>${act}</div></article>`;
   }
   return `<article class="ev${opts.just ? " just" : ""}" id="ev-${ev.id}" tabindex="-1" aria-label="Evidence: ${esc(ev.title)}">${head}
     <pre class="body" tabindex="0" aria-label="${esc(ev.title)}">${bodyHTML(ev, opts.marks)}</pre>
-    ${opts.note ? `<p class="ev-note"><b>${T("What this tells you", "CLUE")}</b>${esc(ev.note)}</p>` : ""}</article>`;
+    ${opts.note ? `<p class="ev-note"><b>What this tells you</b>${esc(ev.note)}</p>` : ""}</article>`;
 }
 function briefHTML(c, typing) {
   const b = c.brief;
@@ -204,8 +202,8 @@ function briefHTML(c, typing) {
   const text = typing
     ? `<span class="sr">${esc(b.text)}</span><span class="tw" aria-hidden="true"><span class="g">${esc(b.text)}</span><span class="ty" id="typer" data-text="${esc(b.text)}"></span></span>`
     : esc(b.text);
-  return `<section class="panel brief${typing ? " typing" : ""}" aria-labelledby="briefH"><div class="ph"><h2 id="briefH">${T("The brief", "MISSION")}</h2><span class="sp"></span><span class="ev-k">${esc(b.ref)}</span></div>
-    <p class="meta"><span>${T("From", "FROM")}: <b>${esc(b.from)}</b></span><span>${esc(b.role)}</span><span>${T("Via", "VIA")}: ${esc(b.via)}</span></p>
+  return `<section class="panel brief${typing ? " typing" : ""}" aria-labelledby="briefH"><div class="ph"><h2 id="briefH">The brief</h2><span class="sp"></span><span class="ev-k">${esc(b.ref)}</span></div>
+    <p class="meta"><span>From: <b>${esc(b.from)}</b></span><span>${esc(b.role)}</span><span>Via: ${esc(b.via)}</span></p>
     <blockquote${typing ? ' title="Tap to skip"' : ""}>${text}</blockquote></section>`;
 }
 function typeIt() {
@@ -229,18 +227,18 @@ function askHTML(n, st) {
   const c = caseOf(n), a = c.ask; if (!a) return "";
   const order = TM.order(n, "ask", a.options.length), asked = st.asked, all = st.done;
   const who = esc(a.who), Who = esc(a.who.charAt(0).toUpperCase() + a.who.slice(1));
-  const sub = all ? T("Case closed: here's what each question would have told you.", "ALL ANSWERS")
-    : asked >= 0 ? T("One question per case. Their answer stays here.", "1 QUESTION PER CASE")
-    : T(`Free, but only one, so pick the one that tells you most.`, "FREE · PICK 1");
+  const sub = all ? "Case closed: here's what each question would have told you."
+    : asked >= 0 ? "One question per case. Their answer stays here."
+    : `Free, but only one, so pick the one that tells you most.`;
   const rows = order.map((oi, pos) => {
     const o = a.options[oi], mine = oi === asked, show = mine || all;
-    const tag = all && o.best ? `<span class="tagok">${T("Best question", "BEST")}</span>` : "";
+    const tag = all && o.best ? `<span class="tagok">Best question</span>` : "";
     const q = asked < 0 && !all
       ? `<button class="aq" data-ask="${oi}" id="ask-${pos}"><span class="k" aria-hidden="true">?</span><span>${esc(o.q)}</span></button>`
       : `<div class="aq done${mine ? " mine" : ""}"><span class="k" aria-hidden="true">${mine ? "✓" : "?"}</span><span>${esc(o.q)}${mine ? `<span class="sr"> (you asked this)</span>` : ""}${tag}</span></div>`;
     return q + (show ? `<p class="ans${mine ? " mine" : ""}" id="ans-${oi}" tabindex="-1"><b>${Who}</b>${esc(o.a)}</p>` : "");
   }).join("");
-  return `<section class="panel ask" aria-labelledby="askH"><div class="ph"><h2 id="askH">${T(`Ask ${who} one question`, "ASK 1 QUESTION")}</h2><span class="sp"></span><span class="ev-k">${T("Free", "FREE")}</span></div>
+  return `<section class="panel ask" aria-labelledby="askH"><div class="ph"><h2 id="askH">Ask ${who} one question</h2><span class="sp"></span><span class="ev-k">Free</span></div>
     <p class="asub">${sub}</p><div class="aqs">${rows}</div></section>`;
 }
 
@@ -259,16 +257,16 @@ let wiOpen = false;
 function wiCard(area) {
   const url = SCH.walkingIT || "";
   const tiles = WALKS.map(([a, name, line], i) => {
-    const inner = `<b class="wm">${name}<i>WALK</i></b><span>${esc(line)}</span>${a === area ? `<em>${T("Same topic as this case", "THIS TOPIC")}</em>` : ""}`;
+    const inner = `<b class="wm">${name}<i>WALK</i></b><span>${esc(line)}</span>${a === area ? `<em>Same topic as this case</em>` : ""}`;
     return url ? `<a class="wt" style="--i:${i}" href="${esc(url + AREAS[a].walk + "/")}">${inner}</a>` : `<div class="wt" style="--i:${i}">${inner}</div>`;
   }).join("");
   const foot = url
-    ? `<a class="btn pri sm" href="${esc(url)}">${T("Start walking", "START")} <span aria-hidden="true">›</span></a>`
-    : `<p>${T("Opening soon. Follow", "OPENING SOON. FOLLOW")} <a href="https://x.com/WalkingITuk" target="_blank" rel="noopener">@WalkingITuk</a> ${T("on X to hear when it does.", "ON X FOR LAUNCH DAY.")}</p>`;
+    ? `<a class="btn pri sm" href="${esc(url)}">Start walking <span aria-hidden="true">›</span></a>`
+    : `<p>Opening soon. Follow <a href="https://x.com/WalkingITuk" target="_blank" rel="noopener">@WalkingITuk</a> on X to hear when it does.</p>`;
   return `<div class="wi${wiOpen ? " open" : ""}">
     <button class="wi-face" data-act="wi" aria-expanded="${wiOpen}" aria-controls="wiPeek">
-      <img class="wi-logo" src="brand/walkingit-${T("lens-128.webp", "lens-px19.png")}" alt="" width="34" height="34">
-      <span class="wi-txt"><small>${T("Enjoyed that?", "ENJOYED THAT?")}</small><b>${T("Meet", "MEET")} Walking <i class="itr">IT</i></b><span>${T("Four interactive walks through real IT, by the same maker. Tap for a peek.", "4 WALKS THROUGH REAL IT. TAP TO PEEK.")}</span></span>
+      <img class="wi-logo" src="brand/walkingit-lens-128.webp" alt="" width="34" height="34">
+      <span class="wi-txt"><small>Enjoyed that?</small><b>Meet Walking <i class="itr">IT</i></b><span>Four interactive walks through real IT, by the same maker. Tap for a peek.</span></span>
       <svg class="wi-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
     </button>
     <div class="wi-peek" id="wiPeek"${wiOpen ? "" : " hidden"}><div class="wi-grid">${tiles}</div><div class="wi-foot">${foot}</div></div>
@@ -283,35 +281,35 @@ function toggleWi(btn) {
 }
 
 /* ============================================================
-   CELEBRATIONS: confetti (or coins in pixel mode) when you crack it, snow when it goes cold
+   CELEBRATIONS: confetti when you crack it, snow when it goes cold
    ============================================================ */
 function burst(kind) {
   if (RM) return;
   const fx = document.getElementById("fx"); if (!fx) return;
-  const px = isPixel(), win = kind === "win";
+  const win = kind === "win";
   let h = "";
   if (win) {
-    /* confetti (coins in pixel mode) bursts out of the "Cracked it" stamp, then falls with a bit of gravity */
+    /* confetti bursts out of the "Cracked it" stamp, then falls with a bit of gravity */
     const big = document.querySelector("#result .big"), r = big ? big.getBoundingClientRect() : null;
     const ox = r && r.bottom > 0 && r.top < innerHeight ? r.left + r.width / 2 : innerWidth / 2;
     /* never burst from right at the top of the screen, or the confetti flies out of sight */
     const oy = Math.max(r && r.bottom > 0 && r.top < innerHeight ? r.top + r.height / 2 : innerHeight * .35, Math.min(220, innerHeight * .3));
     const room = oy - 30;
-    const cols = px ? ["#ffe14a", "#ffe14a", "#ffe14a", "#7dff3a", "#29e7ff"] : ["#ff5a6e", "#6ea8ff", "#3ddc97", "#ffb547", "#a98bff", "#52d6ff"];
-    const count = px ? 46 : 96, spread = Math.min(innerWidth * .45, 460);
+    const cols = ["#ff5a6e", "#6ea8ff", "#3ddc97", "#ffb547", "#a98bff", "#52d6ff"];
+    const count = 96, spread = Math.min(innerWidth * .45, 460);
     for (let i = 0; i < count; i++) {
       const ang = Math.random() * Math.PI, power = .45 + Math.random() * .55;
       const dx = Math.round(Math.cos(ang) * spread * power), up = -Math.round(Math.min(room, (90 + Math.sin(ang) * 260) * power));
       const d = (1.9 + Math.random() * 1.1).toFixed(2), del = (Math.random() * .12).toFixed(2), rot = Math.round((Math.random() * 2 - 1) * 1080);
-      const sz = px ? 12 : 7 + Math.round(Math.random() * 6);
-      h += `<i class="cf${px ? " px" : ""}" style="left:${ox.toFixed(0)}px;top:${oy.toFixed(0)}px;--dx:${dx}px;--up:${up}px;--fall:${Math.round(innerHeight - oy + 80)}px;--d:${d}s;--del:${del}s;--r:${rot}deg;--s:${sz}px;--c:${cols[i % cols.length]}"></i>`;
+      const sz = (7 + Math.round(Math.random() * 6));
+      h += `<i class="cf" style="left:${ox.toFixed(0)}px;top:${oy.toFixed(0)}px;--dx:${dx}px;--up:${up}px;--fall:${Math.round(innerHeight - oy + 80)}px;--d:${d}s;--del:${del}s;--r:${rot}deg;--s:${sz}px;--c:${cols[i % cols.length]}"></i>`;
     }
   } else {
     /* snow drifts down when a case goes cold */
     for (let i = 0; i < 28; i++) {
       const x = (Math.random() * 100).toFixed(1), d = (3.6 + Math.random() * 2.6).toFixed(2), del = (Math.random() * 1.4).toFixed(2);
-      const dx = Math.round((Math.random() * 2 - 1) * 70), rot = Math.round((Math.random() * 2 - 1) * 240), sz = px ? 8 : 12 + Math.round(Math.random() * 10);
-      h += `<i class="sn${px ? " px" : ""}" style="left:${x}vw;--d:${d}s;--del:${del}s;--dx:${dx}px;--r:${rot}deg;--s:${sz}px"></i>`;
+      const dx = Math.round((Math.random() * 2 - 1) * 70), rot = Math.round((Math.random() * 2 - 1) * 240), sz = (12 + Math.round(Math.random() * 10));
+      h += `<i class="sn" style="left:${x}vw;--d:${d}s;--del:${del}s;--dx:${dx}px;--r:${rot}deg;--s:${sz}px"></i>`;
     }
   }
   fx.innerHTML = h;
@@ -324,12 +322,12 @@ function burst(kind) {
    ============================================================ */
 function header(o) {
   const tabs = PREVIEW || DEMO ? "" : `<nav class="tabs" aria-label="Hump Day Hack">
-      <a class="tab" href="#" ${o.tab === "week" ? 'aria-current="page"' : ""}>${T("This week", "THIS WEEK")}</a>
-      <a class="tab" href="#archive" ${o.tab === "archive" ? 'aria-current="page"' : ""}>${T("Case archive", "ARCHIVE")}</a></nav>`;
-  const prev = PREVIEW ? `<div class="preview" role="note"><span>${T("Preview mode: every case is unlocked and nothing counts towards real stats. Players don't see this.", "PREVIEW MODE: ALL CASES UNLOCKED")}</span><button data-act="endPreview">${T("Leave preview", "EXIT")}</button></div>` : "";
-  const demo = DEMO ? `<div class="preview" role="note"><span>${T(`Demo link: you're playing case #${DEMO} before it goes live. Please keep this link to yourself.`, `DEMO: CASE #${DEMO} EARLY ACCESS`)}</span></div>` : "";
+      <a class="tab" href="#" ${o.tab === "week" ? 'aria-current="page"' : ""}>This week</a>
+      <a class="tab" href="#archive" ${o.tab === "archive" ? 'aria-current="page"' : ""}>Case archive</a></nav>`;
+  const prev = PREVIEW ? `<div class="preview" role="note"><span>Preview mode: every case is unlocked and nothing counts towards real stats. Players don't see this.</span><button data-act="endPreview">Leave preview</button></div>` : "";
+  const demo = DEMO ? `<div class="preview" role="note"><span>Demo link: you're playing case #${DEMO} before it goes live. Please keep this link to yourself.</span></div>` : "";
   return `${prev}${demo}<div class="hd">
-    <div class="kick"><span class="hdh">HUMP DAY <i>HACK</i></span><span>${esc(T("A new case every Wednesday, " + nice7(), "NEW CASE EVERY WEDNESDAY"))}</span></div>
+    <div class="kick"><span class="hdh">HUMP DAY <i>HACK</i></span><span>${esc("A new case every Wednesday, " + nice7())}</span></div>
     <h1 id="pageH" tabindex="-1">${o.h1}</h1>
     ${o.status ? `<p class="status" id="status">${o.status}</p>` : ""}
   </div>${tabs}`;
@@ -337,9 +335,9 @@ function header(o) {
 function nice7() { const [h, mi] = SCH.releaseTime.split(":").map(Number); return `${h % 12 || 12}${mi ? ":" + String(mi).padStart(2, "0") : ""}${h < 12 ? "am" : "pm"}`; }
 
 function statusFor(n) {
-  if (PREVIEW || (n === DEMO && !TM.isOut(n, now()))) return `${DEMO ? T("Demo", "DEMO") + " · " : ""}${esc(areaName(metaOf(n).area))} · ${T(DEMO ? "Goes live for everyone" : "Goes live", "LIVE")} ${esc(TM.niceRelease(n))}`;
-  if (isLive(n)) return `${T("Live now", "LIVE NOW")} · ${esc(areaName(metaOf(n).area))} · ${T("Walkthrough unlocks", "WALKTHROUGH IN")} <b>${esc(T(TM.niceRelease(n + 1), TM.until(TM.releaseMs(n + 1), now()).toUpperCase()))}</b>${isPixel() ? "" : ` (in <span id="cd">${esc(TM.until(TM.releaseMs(n + 1), now()))}</span>)`}`;
-  return `${esc(areaName(metaOf(n).area))} · ${T("From", "FROM")} ${esc(TM.niceRelease(n))} · ${T("Played after its week, so it doesn't count towards your streak", "BONUS LEVEL: NO STREAK")}`;
+  if (PREVIEW || (n === DEMO && !TM.isOut(n, now()))) return `${DEMO ? "Demo" + " · " : ""}${esc(areaName(metaOf(n).area))} · ${DEMO ? "Goes live for everyone" : "Goes live"} ${esc(TM.niceRelease(n))}`;
+  if (isLive(n)) return `Live now · ${esc(areaName(metaOf(n).area))} · Walkthrough unlocks <b>${esc(TM.niceRelease(n + 1))}</b> (in <span id="cd">${esc(TM.until(TM.releaseMs(n + 1), now()))}</span>)`;
+  return `${esc(areaName(metaOf(n).area))} · From ${esc(TM.niceRelease(n))} · Played after its week, so it doesn't count towards your streak`;
 }
 
 function viewCase(n, justOpened) {
@@ -356,7 +354,7 @@ function viewCase(n, justOpened) {
     <div class="col">
       ${briefHTML(c, typing)}
       ${askHTML(n, st)}
-      <div class="sec"><h2>${T("Evidence locker", "EVIDENCE")}</h2><span>${st.done ? T("Case closed: everything's unlocked.", "ALL UNLOCKED") : st.clues >= MAXCLUES ? T("You've used both clues. The last locked item stays shut.", "NO CLUES LEFT") : T("Two items are open. You can unlock two of the other three, and each one costs a clue.", "2 OPEN · UNLOCK 2 OF 3")}</span></div>
+      <div class="sec"><h2>Evidence locker</h2><span>${st.done ? "Case closed: everything's unlocked." : st.clues >= MAXCLUES ? "You've used both clues. The last locked item stays shut." : "Two items are open. You can unlock two of the other three, and each one costs a clue."}</span></div>
       ${evid}
     </div>
     <aside class="col"><div class="panel verdict" id="verdict" role="region" aria-labelledby="verdictH">${verdictHTML(n)}</div></aside>
@@ -372,11 +370,11 @@ function stageHTML(n, which, st) {
     const cls = picked ? (o.ok ? " good" : " bad") : (st.done && o.ok ? " good" : (!active ? " dim" : ""));
     const disabled = !active || picked;
     /* every wrong answer you pick keeps its explanation right underneath it, for the rest of the case */
-    const why = picked && !o.ok ? `<div class="fb bad" id="why-${which}-${oi}" tabindex="-1"><b>${T("Not that", "MISS!")}</b>${esc(o.why)}</div>` : "";
+    const why = picked && !o.ok ? `<div class="fb bad" id="why-${which}-${oi}" tabindex="-1"><b>Not that</b>${esc(o.why)}</div>` : "";
     return `<button class="opt${cls}" data-pick="${which}:${oi}" ${disabled ? 'aria-disabled="true"' : ""} id="opt-${which}-${pos}"><span class="k">${pos + 1}</span><span>${esc(o.t)}${picked ? `<span class="sr"> (${o.ok ? "right" : "wrong"})</span>` : ""}</span></button>${why}`;
   }).join("");
   let fb = "";
-  if (solved) fb = `<div class="fb good" id="fb-${which}" tabindex="-1"><b>${T("Spot on", "CORRECT!")}</b>${esc(q.options[okI].why)}</div>`;
+  if (solved) fb = `<div class="fb good" id="fb-${which}" tabindex="-1"><b>Spot on</b>${esc(q.options[okI].why)}</div>`;
   const num = which === "cause" ? 1 : 2;
   return `<div class="stage"><h3><small>${num} of 2</small>${esc(q.q)}</h3><div class="opts" role="group" aria-label="${esc(q.q)}">${btns}</div>${fb}</div>`;
 }
@@ -386,40 +384,40 @@ function instinctHTML(n, st) {
   const a = caseOf(n).ask; if (!a) return "";
   const bestQ = a.options.findIndex(o => o.best);
   const openedLocked = st.r.opened.filter(id => !caseOf(n).evidence.find(e => e.id === id).open);
-  const q = st.asked < 0 ? T("You didn't ask a question. It's free next time!", "NO QUESTION ASKED")
-    : st.asked === bestQ ? T("You asked the most useful question.", "BEST QUESTION!") : T("Good to ask, but another question would have told you more.", "OK QUESTION");
-  const e = openedLocked.length === 0 ? T("No clues opened. Proper detective work.", "ZERO CLUES!")
-    : openedLocked.length === 2 && a.best.every(id => openedLocked.includes(id)) ? T("You opened the two most useful clues.", "BEST CLUES!")
-    : T("The walkthrough shows which clues cracked it fastest.", "SEE WALKTHROUGH");
-  return `<ul class="inst" aria-label="${T("How you investigated", "INVESTIGATION")}"><li>${q}</li><li>${e}</li></ul>`;
+  const q = st.asked < 0 ? "You didn't ask a question. It's free next time!"
+    : st.asked === bestQ ? "You asked the most useful question." : "Good to ask, but another question would have told you more.";
+  const e = openedLocked.length === 0 ? "No clues opened. Proper detective work."
+    : openedLocked.length === 2 && a.best.every(id => openedLocked.includes(id)) ? "You opened the two most useful clues."
+    : "The walkthrough shows which clues cracked it fastest.";
+  return `<ul class="inst" aria-label="How you investigated"><li>${q}</li><li>${e}</li></ul>`;
 }
 
 function verdictHTML(n) {
   const st = state(n), c = caseOf(n), m = metaOf(n);
-  const meters = `<div class="meters"><span>${T("Clues used", "CLUES")} ${pips(st.clues, MAXCLUES, "on")}<span class="sr">${st.clues} of ${MAXCLUES}</span></span><span>${T("Wrong turns", "LIVES LOST")} ${pips(st.wrongs, 3, "x")}<span class="sr">${st.wrongs} of 3</span></span></div>`;
+  const meters = `<div class="meters"><span>Clues used ${pips(st.clues, MAXCLUES, "on")}<span class="sr">${st.clues} of ${MAXCLUES}</span></span><span>Wrong turns ${pips(st.wrongs, 3, "x")}<span class="sr">${st.wrongs} of 3</span></span></div>`;
   let top = "";
   if (st.done) {
     const ok = w => c[w].options.find(o => o.ok);
     const live = isLive(n);
     const next = live
-      ? `<p class="next">${T("The full walkthrough unlocks", "WALKTHROUGH UNLOCKS")} ${esc(TM.niceRelease(n + 1))}${n < MAXN ? T(", when Case #" + (n + 1) + " drops.", ".") : "."}</p>`
-      : `<div class="row"><a class="btn pri" href="#case-${n}/walkthrough">${T("Read the full walkthrough", "WALKTHROUGH")} <span aria-hidden="true">›</span></a></div>`;
+      ? `<p class="next">The full walkthrough unlocks ${esc(TM.niceRelease(n + 1))}${n < MAXN ? ", when Case #" + (n + 1) + " drops." : "."}</p>`
+      : `<div class="row"><a class="btn pri" href="#case-${n}/walkthrough">Read the full walkthrough <span aria-hidden="true">›</span></a></div>`;
     top = `<div class="result ${st.won ? "won" : "lost"}${S.just === n ? " just" : ""}" id="result" tabindex="-1">
-      <div class="ph" style="justify-content:center"><h2 id="verdictH">${T("Case closed", "GAME OVER")}</h2></div>
-      <div class="big">${st.won ? T("Cracked it", "CRACKED!") : T("Case gone cold", "CASE COLD")}</div>
-      <div class="rank">${esc(st.won ? rankOf(st) : T("Out of wrong turns", "NO LIVES LEFT"))}</div>
+      <div class="ph" style="justify-content:center"><h2 id="verdictH">Case closed</h2></div>
+      <div class="big">${st.won ? "Cracked it" : "Case gone cold"}</div>
+      <div class="rank">${esc(st.won ? rankOf(st) : "Out of wrong turns")}</div>
       <pre class="share" aria-label="Your result, ready to share">${esc(shareText(n))}</pre>
-      <p class="nudge">${T("Post your score. The answer stays secret, your rank doesn't.", "BRAG ABOUT IT. NO SPOILERS.")}</p>
-      <div class="row sharerow"><button class="btn pri" data-act="sharex">${T("Post on X", "POST ON X")}</button><button class="btn pri" data-act="sharein">${T("Share on LinkedIn", "LINKEDIN")}</button>${nativeShare() ? `<button class="btn" data-act="share">${T("More…", "MORE")}</button>` : ""}<button class="btn" data-act="copy">${T("Copy", "COPY")}</button></div>
+      <p class="nudge">Post your score. The answer stays secret, your rank doesn't.</p>
+      <div class="row sharerow"><button class="btn pri" data-act="sharex">Post on X</button><button class="btn pri" data-act="sharein">Share on LinkedIn</button>${nativeShare() ? `<button class="btn" data-act="share">More…</button>` : ""}<button class="btn" data-act="copy">Copy</button></div>
       ${instinctHTML(n, st)}
-      <div class="answers"><p><b>${T("What was wrong", "CAUSE")}</b>${esc(ok("cause").t)}</p><p><b>${T("The fix", "FIX")}</b>${esc(ok("fix").t)}</p></div>
+      <div class="answers"><p><b>What was wrong</b>${esc(ok("cause").t)}</p><p><b>The fix</b>${esc(ok("fix").t)}</p></div>
       ${next}
     </div>`;
   } else {
-    top = `<div class="ph"><h2 id="verdictH">${T("Your verdict", "YOUR MOVE")}</h2></div>${meters}`;
+    top = `<div class="ph"><h2 id="verdictH">Your verdict</h2></div>${meters}`;
   }
   const fixPart = st.causeDone || st.done ? stageHTML(n, "fix", st)
-    : `<div class="stage"><h3><small>2 of 2</small>${esc(c.fix.q)}</h3><p class="waiting">${T("Crack the cause first, then pick the fix. Three wrong turns and the case goes cold.", "BEAT STAGE 1 TO UNLOCK. 3 MISSES = GAME OVER.")}</p></div>`;
+    : `<div class="stage"><h3><small>2 of 2</small>${esc(c.fix.q)}</h3><p class="waiting">Crack the cause first, then pick the fix. Three wrong turns and the case goes cold.</p></div>`;
   return top + stageHTML(n, "cause", st) + fixPart + (st.done ? meters.replace('class="meters"', 'class="meters" style="justify-content:center;margin-top:14px"') + wiCard(m.area) : "");
 }
 
@@ -427,86 +425,86 @@ function viewWalkthrough(n) {
   const c = caseOf(n), m = metaOf(n), st = state(n);
   const qa = which => {
     const q = c[which], order = TM.order(n, which, q.options.length);
-    return `<div class="qa">${order.map(i => { const o = q.options[i]; return `<div class="o${o.ok ? " ok" : ""}"><b>${esc(o.t)}${o.ok ? `<span class="tagok">${T("Right answer", "CORRECT")}</span>` : ""}</b><span>${esc(o.why)}</span></div>`; }).join("")}</div>`;
+    return `<div class="qa">${order.map(i => { const o = q.options[i]; return `<div class="o${o.ok ? " ok" : ""}"><b>${esc(o.t)}${o.ok ? `<span class="tagok">Right answer</span>` : ""}</b><span>${esc(o.why)}</span></div>`; }).join("")}</div>`;
   };
-  return header({h1: `<span class="no">#${n}</span>${esc(m.title)}`, status: `${T("Walkthrough", "WALKTHROUGH")} · ${esc(areaName(m.area))} · ${T("From", "FROM")} ${esc(TM.niceRelease(n))}`, tab: "archive"}) + `
-  <section class="panel" style="margin-top:20px" aria-labelledby="whatH"><div class="ph"><h2 id="whatH">${T("What happened", "THE STORY")}</h2></div><p class="wt-what">${esc(c.debrief.what)}</p></section>
+  return header({h1: `<span class="no">#${n}</span>${esc(m.title)}`, status: `Walkthrough · ${esc(areaName(m.area))} · From ${esc(TM.niceRelease(n))}`, tab: "archive"}) + `
+  <section class="panel" style="margin-top:20px" aria-labelledby="whatH"><div class="ph"><h2 id="whatH">What happened</h2></div><p class="wt-what">${esc(c.debrief.what)}</p></section>
   <div class="case">
     <div class="col">
       ${briefHTML(c)}
-      ${c.ask ? `<section class="panel ask" aria-labelledby="askWH"><div class="ph"><h2 id="askWH">${T("The question to ask", "BEST QUESTION")}</h2></div>
-        <div class="aqs">${c.ask.options.map(o => `<div class="aq done${o.best ? " mine" : ""}"><span class="k" aria-hidden="true">${o.best ? "✓" : "?"}</span><span>${esc(o.q)}${o.best ? `<span class="tagok">${T("Best question", "BEST")}</span>` : ""}</span></div><p class="ans${o.best ? " mine" : ""}"><b>${esc(c.ask.who.charAt(0).toUpperCase() + c.ask.who.slice(1))}</b>${esc(o.a)}</p>`).join("")}</div>
-        <p class="ev-note atip"><b>${T("Why that one", "WHY")}</b>${esc(c.ask.tip)}</p></section>` : ""}
-      <div class="sec"><h2>${T("The evidence, explained", "EVIDENCE")}</h2><span>${T("The lines that matter are highlighted.", "KEY LINES HIGHLIGHTED")}${c.ask ? T(" Best two clues to unlock are marked.", " BEST 2 CLUES MARKED.") : ""}</span></div>
+      ${c.ask ? `<section class="panel ask" aria-labelledby="askWH"><div class="ph"><h2 id="askWH">The question to ask</h2></div>
+        <div class="aqs">${c.ask.options.map(o => `<div class="aq done${o.best ? " mine" : ""}"><span class="k" aria-hidden="true">${o.best ? "✓" : "?"}</span><span>${esc(o.q)}${o.best ? `<span class="tagok">Best question</span>` : ""}</span></div><p class="ans${o.best ? " mine" : ""}"><b>${esc(c.ask.who.charAt(0).toUpperCase() + c.ask.who.slice(1))}</b>${esc(o.a)}</p>`).join("")}</div>
+        <p class="ev-note atip"><b>Why that one</b>${esc(c.ask.tip)}</p></section>` : ""}
+      <div class="sec"><h2>The evidence, explained</h2><span>The lines that matter are highlighted.${c.ask ? " Best two clues to unlock are marked." : ""}</span></div>
       ${c.evidence.map(ev => evCard(n, ev, {marks: true, note: true, best: c.ask && c.ask.best.includes(ev.id)})).join("")}
     </div>
     <aside class="col">
-      <section class="panel" aria-labelledby="qH"><div class="ph"><h2 id="qH">${T("Every answer, explained", "ANSWERS")}</h2></div>
+      <section class="panel" aria-labelledby="qH"><div class="ph"><h2 id="qH">Every answer, explained</h2></div>
         <div class="stage"><h3><small>1 of 2</small>${esc(c.cause.q)}</h3>${qa("cause")}</div>
         <div class="stage"><h3><small>2 of 2</small>${esc(c.fix.q)}</h3>${qa("fix")}</div>
       </section>
-      <section class="panel" style="margin-top:16px" aria-labelledby="spotH"><div class="ph"><h2 id="spotH">${T("How you'd spot it next time", "TIPS")}</h2></div><ul class="lst">${c.debrief.spot.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>
-      <section class="panel" style="margin-top:16px" aria-labelledby="prevH"><div class="ph"><h2 id="prevH">${T("Stop it happening again", "PREVENT IT")}</h2></div><p style="margin:0">${esc(c.debrief.prevent)}</p></section>
+      <section class="panel" style="margin-top:16px" aria-labelledby="spotH"><div class="ph"><h2 id="spotH">How you'd spot it next time</h2></div><ul class="lst">${c.debrief.spot.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>
+      <section class="panel" style="margin-top:16px" aria-labelledby="prevH"><div class="ph"><h2 id="prevH">Stop it happening again</h2></div><p style="margin:0">${esc(c.debrief.prevent)}</p></section>
     </aside>
   </div>
-  <div class="sec"><h2>${T("Words to know", "WORDS")}</h2></div>
+  <div class="sec"><h2>Words to know</h2></div>
   <div class="words">${c.debrief.words.map(([w, d]) => `<div><b>${esc(w)}</b>${esc(d)}</div>`).join("")}</div>
   <div class="row" style="justify-content:flex-start;margin-top:20px">
-    ${st.done ? "" : `<a class="btn" href="#case-${n}">${T("Play this case", "PLAY")}</a>`}
-    <a class="btn" href="#archive">${T("Back to the archive", "ARCHIVE")}</a>
+    ${st.done ? "" : `<a class="btn" href="#case-${n}">Play this case</a>`}
+    <a class="btn" href="#archive">Back to the archive</a>
   </div>
   <div class="wi-solo">${wiCard(m.area)}</div>`;
 }
 
 function statusChip(n) {
   const st = state(n);
-  if (isLive(n) && !st.done) return `<span class="st none">${st.started ? T("In progress", "IN PROGRESS") : T("Not played yet", "NEW")}</span>`;
-  if (st.done) return st.won ? `<span class="st won">${T("Cracked", "CRACKED")} · ${esc(rankOf(st))}</span>` : `<span class="st lost">${T("Gone cold", "COLD")}</span>`;
-  return `<span class="st none">${st.started ? T("In progress", "IN PROGRESS") : T("Not played", "NOT PLAYED")}</span>`;
+  if (isLive(n) && !st.done) return `<span class="st none">${st.started ? "In progress" : "Not played yet"}</span>`;
+  if (st.done) return st.won ? `<span class="st won">Cracked · ${esc(rankOf(st))}</span>` : `<span class="st lost">Gone cold</span>`;
+  return `<span class="st none">${st.started ? "In progress" : "Not played"}</span>`;
 }
 function archiveRows() {
   const top = currentN(), rows = [];
   for (let n = top; n >= 1; n--) {
     if (!released(n)) continue;
     const m = metaOf(n), live = isLive(n), st = state(n);
-    const play = `<a class="btn sm${live ? " pri" : ""}" href="#case-${n}">${st.done ? T("Review", "REVIEW") : st.started ? T("Carry on", "CONTINUE") : T("Play", "PLAY")}</a>`;
-    const wt = live ? "" : `<a class="btn sm" href="#case-${n}/walkthrough">${T("Walkthrough", "GUIDE")}</a>`;
-    rows.push(`<div class="panel ar"><span class="n">#${n}</span><div><b>${esc(m.title)}</b><small>${esc(areaName(m.area))} · ${esc(TM.niceRelease(n).split(",")[0])}${live ? ` · <span class="chip live">${T("Live", "LIVE")}</span>` : ""}</small><div>${statusChip(n)}</div></div><div class="acts">${play}${wt}</div></div>`);
+    const play = `<a class="btn sm${live ? " pri" : ""}" href="#case-${n}">${st.done ? "Review" : st.started ? "Carry on" : "Play"}</a>`;
+    const wt = live ? "" : `<a class="btn sm" href="#case-${n}/walkthrough">Walkthrough</a>`;
+    rows.push(`<div class="panel ar"><span class="n">#${n}</span><div><b>${esc(m.title)}</b><small>${esc(areaName(m.area))} · ${esc(TM.niceRelease(n).split(",")[0])}${live ? ` · <span class="chip live">Live</span>` : ""}</small><div>${statusChip(n)}</div></div><div class="acts">${play}${wt}</div></div>`);
   }
   if (!PREVIEW) {
     const nx = TM.current(now()) + 1;
-    if (nx <= MAXN) rows.unshift(`<div class="panel ar soon"><span class="n">#${nx}</span><div><b>${T("Coming up: a " + areaName(metaOf(nx).area) + " case", "NEXT: " + areaName(metaOf(nx).area).toUpperCase())}</b><small>${esc(TM.niceRelease(nx))}</small></div><div class="acts"></div></div>`);
+    if (nx <= MAXN) rows.unshift(`<div class="panel ar soon"><span class="n">#${nx}</span><div><b>${"Coming up: a " + areaName(metaOf(nx).area) + " case"}</b><small>${esc(TM.niceRelease(nx))}</small></div><div class="acts"></div></div>`);
   }
   return rows.join("");
 }
 function viewArchive() {
   const any = Array.from({length: MAXN}, (_, i) => i + 1).some(released);
-  return header({h1: T("Case archive", "ARCHIVE"), status: PREVIEW ? T(`All ${MAXN} cases, newest first.`, "ALL CASES") : T("Every case so far, newest first. Past cases come with a full walkthrough.", "PAST CASES + WALKTHROUGHS"), tab: "archive"}) +
-    (any ? `<div class="arch">${archiveRows()}</div>` : `<div class="panel splash"><p>${T("Nothing here yet. The first case drops", "FIRST CASE DROPS")} ${esc(TM.niceRelease(1))}.</p></div>`) +
+  return header({h1: "Case archive", status: PREVIEW ? `All ${MAXN} cases, newest first.` : "Every case so far, newest first. Past cases come with a full walkthrough.", tab: "archive"}) +
+    (any ? `<div class="arch">${archiveRows()}</div>` : `<div class="panel splash"><p>Nothing here yet. The first case drops ${esc(TM.niceRelease(1))}.</p></div>`) +
     (any && !PREVIEW ? `<div class="wi-solo">${wiCard("")}</div>` : "");
 }
 
 function howCols() {
   return `<div class="how">
-    <div style="--c:var(--cyan)"><b>${T("1 · Read the brief", "1 · THE MISSION")}</b><p>${T("A real-world ticket or alert lands on your desk.", "A TICKET OR ALERT LANDS.")}</p></div>
-    <div style="--c:var(--amber)"><b>${T("2 · Ask, then dig in", "2 · FIND CLUES")}</b><p>${T("Ask the caller one free question. Two clues are open, and you can unlock two more.", "1 FREE QUESTION. UNLOCK 2 OF 3 CLUES.")}</p></div>
-    <div style="--c:var(--green)"><b>${T("3 · Name the cause, pick the fix", "3 · CRACK IT")}</b><p>${T("Three wrong turns and the case goes cold.", "3 MISSES = GAME OVER.")}</p></div>
-    <div style="--c:var(--red)"><b>${T("4 · Share, then learn", "4 · SHARE")}</b><p>${T("Post your result. The walkthrough unlocks next Wednesday.", "WALKTHROUGH NEXT WEEK.")}</p></div>
+    <div style="--c:var(--cyan)"><b>1 · Read the brief</b><p>A real-world ticket or alert lands on your desk.</p></div>
+    <div style="--c:var(--amber)"><b>2 · Ask, then dig in</b><p>Ask the caller one free question. Two clues are open, and you can unlock two more.</p></div>
+    <div style="--c:var(--green)"><b>3 · Name the cause, pick the fix</b><p>Three wrong turns and the case goes cold.</p></div>
+    <div style="--c:var(--red)"><b>4 · Share, then learn</b><p>Post your result. The walkthrough unlocks next Wednesday.</p></div>
   </div>`;
 }
 function viewHome() {
   if (PREVIEW) return viewArchive();
   const cur = TM.current(now());
   if (cur === 0) {
-    return header({h1: T("A new IT case to crack, every Wednesday", "CRACK A CASE EVERY WEDNESDAY"), status: "", tab: "week"}) +
-      `<div class="panel splash"><div class="chip">${T("Case #1", "CASE #1")} · ${esc(areaName(metaOf(1).area))}</div>
+    return header({h1: "A new IT case to crack, every Wednesday", status: "", tab: "week"}) +
+      `<div class="panel splash"><div class="chip">Case #1 · ${esc(areaName(metaOf(1).area))}</div>
         <div class="count" id="cd">${esc(TM.until(TM.releaseMs(1), now()))}</div>
-        <p>${T("The first case drops", "FIRST CASE DROPS")} <b>${esc(TM.niceRelease(1))}</b>. ${T("Read the ticket, open the evidence, find the real cause and pick the fix. Helpdesk, networking, Microsoft 365 and security, in rotation.", "")}</p></div>
-      <div class="sec"><h2>${T("How it works", "HOW TO PLAY")}</h2></div>${howCols()}`;
+        <p>The first case drops <b>${esc(TM.niceRelease(1))}</b>. Read the ticket, open the evidence, find the real cause and pick the fix. Helpdesk, networking, Microsoft 365 and security, in rotation.</p></div>
+      <div class="sec"><h2>How it works</h2></div>${howCols()}`;
   }
   const ln = liveN();
   if (ln) return viewCase(ln);
-  return header({h1: T("Season 1 is a wrap", "SEASON 1 CLEAR!"), status: T(`All ${MAXN} cases are in the archive with full walkthroughs. New cases are on the way.`, `ALL ${MAXN} CASES IN THE ARCHIVE.`), tab: "week"}) +
+  return header({h1: "Season 1 is a wrap", status: `All ${MAXN} cases are in the archive with full walkthroughs. New cases are on the way.`, tab: "week"}) +
     `<div class="arch">${archiveRows()}</div><div class="wi-solo">${wiCard("")}</div>`;
 }
 
@@ -560,10 +558,10 @@ function render(justOpened) {
 }
 function renderChrome() {
   document.body.setAttribute("data-theme", S.theme);
-  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", S.theme === "light" ? "#eef2f8" : S.theme === "pixel" ? "#0d0620" : "#0a1020");
-  $("#howLbl").textContent = T("How to play", "HOW TO PLAY");
-  $("#statsLbl").textContent = T("Stats", "STATS");
-  $("#themeLbl").textContent = T("Theme", "THEME");
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", S.theme === "light" ? "#eef2f8" : "#0a1020");
+  $("#howLbl").textContent = "How to play";
+  $("#statsLbl").textContent = "Stats";
+  $("#themeLbl").textContent = "Theme";
 }
 
 /* ============================================================
@@ -600,7 +598,6 @@ function pick(n, which, oi) {
   if (after.done) {
     S.focus = "result";
     announce(after.won ? `Cracked it. ${rankOf(after)}.` : "Case gone cold. Out of wrong turns.");
-    if (after.won && isPixel()) toast("LEVEL CLEAR!");
     S.just = n;
     setTimeout(() => burst(after.won ? "win" : "cold"), 120);
   } else if (o.ok) {
@@ -626,13 +623,13 @@ async function shareTo(n, where) {
   if (where === "x") return void window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url), "_blank", "noopener");
   const copied = await copyText(shareText(n));
   window.open("https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url), "_blank", "noopener");
-  toast(copied ? T("Score copied. Paste it into your LinkedIn post.", "COPIED! PASTE IT IN.") : T("Opening LinkedIn. Copy your score from the box above.", "COPY THE SCORE ABOVE"));
+  toast(copied ? "Score copied. Paste it into your LinkedIn post." : "Opening LinkedIn. Copy your score from the box above.");
 }
 async function share(n, forceCopy) {
   const text = shareText(n);
   const touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
   if (!forceCopy && touch && navigator.share) { try { await navigator.share({text}); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-  toast((await copyText(text)) ? T("Copied. Paste it anywhere.", "COPIED!") : T("Couldn't copy. Select the result text instead.", "SELECT TEXT TO COPY"));
+  toast((await copyText(text)) ? "Copied. Paste it anywhere." : "Couldn't copy. Select the result text instead.");
 }
 
 /* stats: live cases only (the real weekly game), so the archive can be enjoyed without gaming the streak */
@@ -655,26 +652,26 @@ let modalReturn = null;
 function openStats() {
   modalReturn = $("#statsBtn");
   const s = stats();
-  openModal(T("Your stats", "STATS"), `<div class="stats">
-      <div><b>${s.played}</b><span>${T("Played", "PLAYED")}</span></div>
-      <div><b>${s.played ? Math.round(100 * s.cracked / s.played) : 0}%</b><span>${T("Cracked", "CRACKED")}</span></div>
-      <div><b>${s.cur}</b><span>${T("Week streak", "STREAK")}</span></div>
-      <div><b>${s.best}</b><span>${T("Best streak", "BEST")}</span></div></div>
-    <p class="small" style="color:var(--muted);margin-top:14px">${T("Your streak counts cases cracked in the week they went live. Archive cases count towards Played and Cracked, not the streak. Everything is stored in this browser only.", "STREAK = CASES CRACKED IN THEIR WEEK. SAVED IN THIS BROWSER ONLY.")}${PREVIEW ? T(" (Preview mode has its own separate stats.)", "") : ""}</p>
-    <div class="row" style="justify-content:flex-start"><button class="btn pri" data-act="close">${T("Done", "OK!")}</button></div>`);
+  openModal("Your stats", `<div class="stats">
+      <div><b>${s.played}</b><span>Played</span></div>
+      <div><b>${s.played ? Math.round(100 * s.cracked / s.played) : 0}%</b><span>Cracked</span></div>
+      <div><b>${s.cur}</b><span>Week streak</span></div>
+      <div><b>${s.best}</b><span>Best streak</span></div></div>
+    <p class="small" style="color:var(--muted);margin-top:14px">Your streak counts cases cracked in the week they went live. Archive cases count towards Played and Cracked, not the streak. Everything is stored in this browser only.${PREVIEW ? " (Preview mode has its own separate stats.)" : ""}</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn pri" data-act="close">Done</button></div>`);
 }
 function openHow() {
   modalReturn = $("#howBtn");
-  openModal(T("How to play", "HOW TO PLAY"), `<ol>
-      <li>${T("Every Wednesday at " + nice7() + " UK time a new case goes live: a ticket or alert, like the ones that land on a real service desk or security team.", "NEW CASE EVERY WEDNESDAY, " + nice7().toUpperCase() + " UK TIME.")}</li>
-      <li>${T("Ask the caller one question. It's free, but you only get one, so choose well.", "ASK 1 FREE QUESTION.")}</li>
-      <li>${T("Two pieces of evidence are open. Of the three locked ones you can unlock two, and each costs a clue. Use as few as you dare.", "2 CLUES FREE. UNLOCK 2 OF 3. EACH COSTS YOU.")}</li>
-      <li>${T("First name what's actually wrong, then pick the fix. A wrong answer is a wrong turn, and you get three across the whole case.", "NAME THE CAUSE, THEN THE FIX. 3 MISSES = GAME OVER.")}</li>
-      <li>${T("Fewer clues and wrong turns means a better rank, from \"Made it, just\" up to Head of IT. Share your result: it never gives away the answer.", "FEWER CLUES = HIGHER RANK.")}</li>
-      <li>${T("When the next case drops, last week's moves to the archive with a full walkthrough: every clue explained and every wrong answer too.", "LAST WEEK'S CASE GETS A WALKTHROUGH.")}</li>
+  openModal("How to play", `<ol>
+      <li>${"Every Wednesday at " + nice7() + " UK time a new case goes live: a ticket or alert, like the ones that land on a real service desk or security team."}</li>
+      <li>Ask the caller one question. It's free, but you only get one, so choose well.</li>
+      <li>Two pieces of evidence are open. Of the three locked ones you can unlock two, and each costs a clue. Use as few as you dare.</li>
+      <li>First name what's actually wrong, then pick the fix. A wrong answer is a wrong turn, and you get three across the whole case.</li>
+      <li>Fewer clues and wrong turns means a better rank, from "Made it, just" up to Head of IT. Share your result: it never gives away the answer.</li>
+      <li>When the next case drops, last week's moves to the archive with a full walkthrough: every clue explained and every wrong answer too.</li>
     </ol>
-    <p style="color:var(--muted)">${T("Keyboard: press 1 to 4 to choose an answer, T to change the theme.", "KEYS: 1-4 TO ANSWER, T FOR THEME.")}</p>
-    <div class="row" style="justify-content:flex-start"><button class="btn pri" data-act="close">${T("Let's go", "START")}</button></div>`);
+    <p style="color:var(--muted)">Keyboard: press 1 to 4 to choose an answer, T to change the theme.</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn pri" data-act="close">Let's go</button></div>`);
 }
 function closeModal() { if (!$("#modal").innerHTML) return; $("#modal").innerHTML = ""; if (modalReturn) modalReturn.focus(); modalReturn = null; }
 function closeMenus() { if ($("#themeMenu").innerHTML) { $("#themeMenu").innerHTML = ""; $("#themeBtn").setAttribute("aria-expanded", "false"); } }
@@ -686,7 +683,6 @@ function themeMenu() {
 }
 function setTheme(k) {
   S.theme = k; store.set(K.theme, k); closeMenus(); renderChrome(); render();
-  if (k === "pixel") toast("INSERT COIN · PIXEL MODE");
   $("#themeBtn").focus();
 }
 
