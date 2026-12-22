@@ -804,25 +804,54 @@ function go(place, instant){
 const DV = cam(40, 30, .16, .52, .82), DU = cam(40, 262, .16, .52, .82); // the desk top, and the floor underneath it
 // where each socket sits on screen, and which way a cable comes into it (up: from above; out: hangs down from a port on a face)
 const SK = {
-  m3:[DV.C(182, 386, 12), 'up'], m4:[DV.C(237, 386, 12), 'up'],
+  m3:[DV.C(200, 386, 12), 'up'], m4:[DV.C(248, 386, 12), 'up'],
   f2:[DU.C(162, 300, 10), 'up'], a12:[DU.C(235, 300, 10), 'up'], a13:[DU.C(285, 300, 10), 'up'],
   tb:[DV.C(625, 330, 9), 'out'], uc:[DV.C(652, 330, 9), 'out'], lua:[DV.C(684, 330, 9), 'out'],
-  d1:[DV.C(494, 356, 14), 'out'], d2:[DV.C(518, 356, 14), 'out'], du1:[DV.C(544, 356, 14), 'out'], du2:[DV.C(566, 356, 14), 'out'],
+  d1:[DV.C(462, 356, 14), 'out'], d2:[DV.C(488, 356, 14), 'out'], du1:[DV.C(515, 356, 14), 'out'], du2:[DV.C(537, 356, 14), 'out'],
   u1:[DU.C(490, 360, 180), 'out'], u2:[DU.C(490, 360, 156), 'out'], u3:[DU.C(514, 360, 180), 'out'], u4:[DU.C(514, 360, 156), 'out'],
   mdp:[DU.C(592, 360, 180), 'out'], mh:[DU.C(592, 360, 156), 'out'],
   g1:[DU.C(498, 360, 99), 'out'], g2:[DU.C(526, 360, 99), 'out'], g3:[DU.C(554, 360, 99), 'out'], gh:[DU.C(588, 360, 99), 'out']
 };
 // where each cable is fixed, and where its loose end lies when it isn't plugged in
+const HS = [367, 183]; // where the headset's lead leaves its right ear cup
 const CB = s => ({
-  brick:{a:DV.C(392, 392, 8), rest:DV.C(334, 404, 0), col:'#1b2030', w:5},
-  host:{a:DV.C(592, 356, 14), rest:DV.C(566, 396, 0), col:'#2a2f3d', w:4.5},
-  pwr:{a:DU.C(574, 360, 34), rest:DU.C(420, 388, 0), col:'#1b2030', w:5.5},
-  dpA:{a:DV.C(170, 134, 45), rest:DV.C(205, 176, 0), col:'#2a2f3d', w:4.5},
-  dpB:{a:DV.C(480, 134, 45), rest:DV.C(505, 176, 0), col:'#2a2f3d', w:4.5},
-  lan:{a:s.dev === 'desktop' ? DU.C(548, 360, 167) : DV.C(470, 356, 14), rest:DU.C(380, 336, 0), col:'#3a7bf0', w:4},
-  rx:{a:DV.C(300, 206, 12), rest:DV.C(300, 206, 12), col:null, w:0},
-  hs:{a:DV.C(338, 292, 4), rest:DV.C(388, 302, 0), col:'#1b2030', w:3}
+  brick:{a:DV.C(320, 392, 8), rest:[290, 196], col:'#1b2030', w:4.6},
+  host:{a:DV.C(582, 356, 14), rest:DV.C(592, 386, 0), col:'#2a2f3d', w:4.2},
+  pwr:{a:DU.C(574, 360, 34), rest:DU.C(420, 388, 0), col:'#1b2030', w:5},
+  dpA:{a:DV.C(170, 134, 45), rest:DV.C(250, 188, 0), col:'#2a2f3d', w:4},
+  dpB:{a:DV.C(480, 134, 45), rest:DV.C(515, 192, 0), col:'#2a2f3d', w:4},
+  lan:{a:s.dev === 'desktop' ? DU.C(548, 360, 167) : DV.C(564, 356, 14), rest:DU.C(380, 336, 0), col:'#3a7bf0', w:4},
+  rx:{a:DV.C(250, 240, 12), rest:DV.C(250, 240, 12), col:null, w:0},
+  hs:{a:HS, rest:[354, 203], col:'#1b2030', w:2.8}
 });
+// cables are led round things, not over them: each one follows its own path, with rounded corners
+function route(p, r = 16){
+  let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+  for (let i = 1; i < p.length - 1; i++) {
+    const [a, b, c] = [p[i - 1], p[i], p[i + 1]], la = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, lc = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1, ra = Math.min(r, la / 2), rc = Math.min(r, lc / 2);
+    d += ` L${(b[0] + (a[0] - b[0]) * ra / la).toFixed(1)} ${(b[1] + (a[1] - b[1]) * ra / la).toFixed(1)} Q${b[0].toFixed(1)} ${b[1].toFixed(1)} ${(b[0] + (c[0] - b[0]) * rc / lc).toFixed(1)} ${(b[1] + (c[1] - b[1]) * rc / lc).toFixed(1)}`;
+  }
+  const e = p[p.length - 1]; return d + ` L${e[0].toFixed(1)} ${e[1].toFixed(1)}`;
+}
+function cablePath(s, c, a, k, p){ // k: the socket it's in, or null when its end p is lying loose
+  const x = p[0], y = p[1], desk = s.dev === 'desktop', A = c === 'dpA';
+  if (c === 'brick' || c === 'pwr') {
+    const out = c === 'brick' ? [a, [284, 224]] : [a, [a[0], 447], [410, 447]];
+    if (!k) return c === 'brick' ? [a, [282, 224], [272, 208], [x - 12, y]] : [a, [a[0], 447], [a[0] - 60, 463], [x + 12, y]];
+    if (k === 'f2') return c === 'brick' ? [a, [288, 236], [288, 322], [x, 322], p] : [...out, [410, 370], [x, 370], p];
+    return c === 'brick' ? [...out, [284, 197], [x, 197], p] : [...out, [410, 197], [x, 197], p];
+  }
+  if (c === 'host') return k ? [a, [a[0], 228], [x, 228], p] : [a, [a[0] - 3, 224], [x - 12, y]];
+  if (c === 'lan') {
+    const down = desk ? [a, [a[0], 343], [432, 347]] : [a, [a[0], 330]];
+    return k ? [...down, [desk ? 405 : 500, 384], [x, 384], p] : [...down, [desk ? 432 : a[0], y], [x + 8, y]];
+  }
+  if (c === 'hs') return !k ? [a, [370, 196], [x + 9, y]] : desk ? [a, [369, 199], [447, 201], [447, y + 11], [x, y + 11], p] : [a, [370, 232], [x, 232], p];
+  // the monitors' DisplayPort leads
+  if (!k) return [a, [a[0] - 6, y], [x - 9, y]];
+  if (desk) { const v = A ? 424 : 437, b = k === 'mdp' ? 344 : A ? 381 : 385; return [a, A ? [180, 127] : [a[0] - 2, 150], [v, A ? 127 : 150], [v, b], [x, b], p]; }
+  return A ? [a, [180, 127], [392, 127], [379, 223], [x, 223], p] : [a, [a[0] - 6, 157], [411, 157], [390, 228], [x, 228], p];
+}
 const fits = (c, k) => { const C = CABLES[c], K = SOCKETS[k]; if (!C || !K) return false; return (!K.dev || K.dev === C.dev || !C.dev) && (C.kind === K.kind); };
 function socketArt(k, p, sel){
   const K = SOCKETS[k] || {kind:k}, x = p[0], y = p[1], st = `stroke="${sel ? '#6aa6ff' : '#5b6680'}" stroke-width="${sel ? 2.4 : 1.1}"`;
@@ -835,9 +864,9 @@ function socketArt(k, p, sel){
 }
 function plugArt(c, p, way){ // the plug on the end of a cable
   const k = CABLES[c].kind, x = p[0], y = p[1], col = k === 'lan' ? '#3a7bf0' : '#20263a';
-  if (k === 'power') return `<rect x="${x - 14}" y="${y - 13}" width="28" height="20" rx="4" fill="#20263a" stroke="#0b0f18"/><rect x="${x - 9}" y="${y - 10}" width="18" height="4" rx="2" fill="#3a4358"/>`;
-  if (way === 'up') return `<rect x="${x - 7}" y="${y - 14}" width="14" height="16" rx="2" fill="${col}" stroke="#0b0f18"/>`;
-  return `<rect x="${x - 8}" y="${y - 5}" width="16" height="12" rx="2.5" fill="${col}" stroke="#0b0f18"/>`;
+  if (k === 'power') return `<rect x="${x - 14}" y="${y - 13}" width="28" height="20" rx="4" fill="#20263a" stroke="#0b0f18"/><rect x="${x - 9}" y="${y - 10}" width="18" height="4" rx="2" fill="#3a4358"/><path d="M${x - 5} ${y + 2}h10" stroke="#0b0f18" stroke-width="1.4"/><circle cx="${x}" cy="${y - 2}" r="1.6" fill="#0b0f18"/>`;
+  if (way === 'up') return `<rect x="${x - 7}" y="${y - 14}" width="14" height="16" rx="2" fill="${col}" stroke="#0b0f18"/>${k === 'lan' ? `<rect x="${x - 3}" y="${y - 6}" width="6" height="7" rx="1" fill="#cfe0ff" fill-opacity=".7"/><path d="M${x - 5} ${y - 11}h10M${x - 5} ${y - 9}h10" stroke="#1d4fae" stroke-width="1"/>` : ''}`;
+  return `<rect x="${x - 8}" y="${y - 5}" width="16" height="12" rx="2.5" fill="${col}" stroke="#0b0f18"/><path d="M${x - 4} ${y + 1}h8M${x - 4} ${y + 3.5}h8" stroke="#48536e" stroke-width="1"/>`;
 }
 function restArt(c, p){ // a loose cable end lying on the desk or floor
   const k = CABLES[c].kind, x = p[0], y = p[1];
@@ -845,12 +874,11 @@ function restArt(c, p){ // a loose cable end lying on the desk or floor
   if (k === 'power') return `<rect x="${x - 15}" y="${y - 9}" width="30" height="18" rx="4" fill="#20263a" stroke="#0b0f18"/><path d="M${x - 6} ${y - 3}h3M${x + 3} ${y - 3}h3M${x - 1.5} ${y + 3}h3" stroke="#d6b04a" stroke-width="2.4"/>`;
   return `<rect x="${x - 11}" y="${y - 5}" width="22" height="10" rx="3" fill="${k === 'lan' ? '#3a7bf0' : '#20263a'}" stroke="#0b0f18"/><rect x="${x + 7}" y="${y - 3}" width="7" height="6" rx="1" fill="#9aa5b8"/>`;
 }
-function cableRun(a, b, way, col, w){
-  if (!col) return '';
-  const drop = Math.max(40, Math.abs(b[1] - a[1]) * .45);
-  const c1 = [a[0], a[1] + drop], c2 = way === 'up' ? [b[0], b[1] - drop] : way === 'out' ? [b[0], b[1] + drop * .8] : [b[0] + (a[0] < b[0] ? -30 : 30), b[1] + 6];
-  return tube(curve(a, c1, c2, b), col, w);
-}
+const screw = p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.1" fill="#8d98ab" stroke="#3a4358" stroke-width=".7"/><path d="M${(p[0] - 1.2).toFixed(1)} ${(p[1] - .8).toFixed(1)}l2.4 1.6" stroke="#2a3142" stroke-width=".8"/>`;
+// a label on the front edge of the desk, out of the way of the cables
+const lip = (x, t) => { const p = DV.C(x, 420, -18); return `<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" class="lbl m" font-size="10.5" text-anchor="middle">${t}</text>`; };
+// the label style sets one size for every label; close-ups need each label's own size
+const sized = o => o.replace(/class="lbl m" font-size="([\d.]+)"/g, 'class="lbl m" style="font-size:$1px"');
 function deskView(s){
   const {C, top, front, side, box, T} = DV, U = DU, lap = s.dev === 'laptop', desk = s.dev === 'desktop';
   let o = `<rect x="-800" width="2400" height="500" fill="url(#cWall)"/>`;
@@ -858,48 +886,71 @@ function deskView(s){
   const edge = C(0, 420, -26)[1];
   o += `<rect x="-800" y="${(edge - 2).toFixed(1)}" width="2400" height="${(502 - edge).toFixed(1)}" fill="url(#cUnder)"/>`;
   o += U.top(-700, 40, 2200, 30, 0, 'rgba(0,0,0,.35)');
+  // carpet tiles, and the desk's steel legs
+  const seam = 'stroke="light-dark(#5d677b,#2a3550)" stroke-opacity=".55" stroke-width="1"';
+  for (const y of [130, 270, 410, 550]) o += U.line([-900, y, 0], [1900, y, 0], seam);
+  for (let x = -760; x < 1700; x += 170) o += U.line([x, 40, 0], [x, 700, 0], seam);
+  for (const x of [-22, 716]) o += U.box(x, 60, 0, 60, 14, 5, {t:'#6b768d', f:'#4a5268', r:'#3a4358'}) + U.box(x + 20, 60, 5, 18, 12, 190, {t:'#6b768d', f:'light-dark(#59637a,#343d52)', r:'#262d3f'}) + U.front(x + 23, 72.2, 4, 5, 185, 'rgba(255,255,255,.08)');
   // the floor box: two power sockets and two data ports, with its lid flipped up
   o += U.top(56, 258, 284, 112, .2, 'rgba(0,0,0,.35)', 'filter="url(#cSoft2)"');
   o += U.box(50, 250, 0, 280, 110, 10, {t:'#c9d1dd', f:'#9aa5b8', r:'#7d889c', s:'rgba(30,40,60,.4)'});
   o += U.front(50, 250, 280, 10, 72, '#b9c2cf', 'stroke="#7d889c" stroke-width="1"') + U.front(60, 250.2, 260, 16, 60, '#aab4c3');
-  o += U.front(170, 250.4, 120, 50, 18, '#f4f6fa', 'stroke="#d8b021" stroke-width="1.4"') + U.T(230, 250.5, 55, 'DESK 14 → A12', 'font-size="11" font-weight="700" fill="#1b2235" text-anchor="middle" class="mono"');
-  o += U.top(60, 262, 260, 90, 10.1, '#dde3ec');
+  o += U.front(170, 250.4, 120, 50, 18, '#f4f6fa', 'stroke="#d8b021" stroke-width="1.4"') + [[66, 23], [304, 23], [66, 70], [304, 70]].map(([x, z]) => screw(U.C(x, 250.3, z))).join('') + U.T(114, 250.5, 55, 'FLOOR BOX 14', 'font-size="8.5" font-weight="700" fill="#56617a" text-anchor="middle" class="mono"') + U.T(114, 250.5, 38, '230 V + DATA', 'font-size="7.5" fill="#56617a" text-anchor="middle" class="mono"') + U.T(230, 250.5, 55, 'DESK 14 → A12', 'font-size="11" font-weight="700" fill="#1b2235" text-anchor="middle" class="mono"');
+  o += U.top(60, 262, 260, 90, 10.1, '#dde3ec', 'stroke="#aab4c3" stroke-width="1"') + U.line([199, 266, 10.2], [199, 350, 10.2], 'stroke="#aab4c3" stroke-width="1.6"') + [[66, 268], [314, 268], [66, 347], [314, 347]].map(([x, y]) => screw(U.C(x, y, 10.2))).join('');
+  o += U.front(140, 360.1, 100, 2, 6, '#5b6680') + U.line([143, 360.2, 5], [237, 360.2, 5], 'stroke="#232a39" stroke-width="3" stroke-dasharray="1.6 1.4"'); // the brush strip cables leave by
   o += socketArt('m3', U.C(97, 300, 10), false) + U.T(97, 344, 10, 'F1', 'class="lbl m" font-size="11" text-anchor="middle"');
   o += U.T(162, 344, 10, 'F2', 'class="lbl m" font-size="11" text-anchor="middle"') + U.T(235, 344, 10, 'A12', 'class="lbl m" font-size="11" text-anchor="middle"') + U.T(285, 344, 10, 'A13', 'class="lbl m" font-size="11" text-anchor="middle"');
   if (desk) o += towerArt(s);
   // the desk top and its edge
   o += top(-700, -100, 2200, 520, 0, 'url(#cWood)');
   o += [40, 120, 210, 300, 380].map((y, i) => DV.line([-700, y, 0], [1500, y + (i % 2 ? 6 : -4), 0], `stroke="#7a5428" stroke-opacity=".12" stroke-width="${i % 3 ? 1 : 2}"`)).join('');
+  o += [[95, 150, 40], [430, 330, 46], [660, 180, 34], [250, 340, 30]].map(([x, y, w]) => { const p = C(x, y, 0); return `<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${w}" ry="5" fill="none" stroke="#7a5428" stroke-opacity=".13" stroke-width="1.4"/><ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${w * .55}" ry="2.4" fill="none" stroke="#7a5428" stroke-opacity=".13" stroke-width="1.2"/>`; }).join('');
   o += front(-700, 420, 2200, -26, 26, '#9c7442') + DV.line([-700, 420, 0], [1500, 420, 0], 'stroke="#e9c993" stroke-width="2"');
   // the monitors' backs, rising out of view, with their stands
   for (const [k, x] of [['dpA', 20], ['dpB', 330]]) {
     o += box(x + 112, 78, 0, 56, 40, 4, {t:'#3d4559', f:'#2a3142', r:'#232a39'}) + box(x + 132, 104, 0, 16, 14, 40, {t:'#3d4559', f:'#2a3142', r:'#232a39'});
     o += box(x, 118, 30, 280, 16, 170, {t:'#3a4256', f:'url(#cBlack)', r:'#141926', s:'rgba(0,0,0,.45)'});
     o += front(x + 20, 134.1, 240, 120, 60, 'rgba(255,255,255,.03)') + front(x + 120, 134.1, 40, 140, 30, '#232a3b');
+    // cooling slots, the moulded edge, the rating label, an asset tag and a screw in each corner
+    o += Array.from({length:13}, (_, i) => front(x + 22 + i * 7, 134.2, 3.4, 78, 16, '#0f131d')).join('') + front(x + 6, 134.15, 268, 34, 1.4, 'rgba(255,255,255,.1)');
+    o += front(x + 20, 134.2, 78, 42, 28, '#d5dbe4') + [50, 55, 60].map((z, i) => front(x + 24, 134.3, [40, 30, 36][i], z + 4, 1.6, '#7d889c')).join('') + Array.from({length:12}, (_, i) => front(x + 68 + i * 2.2, 134.3, i % 3 ? 1 : 1.5, 47, 16, '#1b2030')).join('');
+    o += front(x + 206, 134.2, 54, 82, 15, '#f4f6fa', 'stroke="#b9c2d0" stroke-width=".8"') + T(x + 233, 134.3, 86, k === 'dpA' ? 'IT-0448' : 'IT-0449', 'font-size="8" font-weight="700" fill="#1b2235" text-anchor="middle" class="mono"');
+    o += screw(C(x + 12, 134.2, 40)) + screw(C(x + 268, 134.2, 40));
     o += front(x + 132, 134.2, 116, 34, 30, '#141926', 'stroke="#2f374b" stroke-width="1"');
-    o += socketArt('dp', C(x + 150, 134, 45), false) + T(x + 150, 134, 58, 'DP IN', 'class="lbl m" font-size="9" text-anchor="middle"');
-    o += socketArt('hdmi', C(x + 196, 134, 45), false) + T(x + 196, 134, 58, 'HDMI', 'class="lbl m" font-size="9" text-anchor="middle" fill-opacity=".7"');
-    o += `<rect x="${(C(x + 232, 134, 45)[0] - 9).toFixed(1)}" y="${(C(x + 232, 134, 45)[1] - 6).toFixed(1)}" width="18" height="12" rx="2" fill="#20263a" stroke="#0b0f18"/>` + T(x + 232, 134, 58, 'POWER', 'class="lbl m" font-size="9" text-anchor="middle" fill-opacity=".7"');
+    o += socketArt('dp', C(x + 150, 134, 45), false) + T(x + 150, 134, 58, 'DP IN', 'class="lbl m" font-size="10" text-anchor="middle"');
+    o += socketArt('hdmi', C(x + 196, 134, 45), false) + T(x + 194, 134, 58, 'HDMI', 'class="lbl m" font-size="10" text-anchor="middle" fill-opacity=".7"');
+    o += `<rect x="${(C(x + 232, 134, 45)[0] - 9).toFixed(1)}" y="${(C(x + 232, 134, 45)[1] - 6).toFixed(1)}" width="18" height="12" rx="2" fill="#20263a" stroke="#0b0f18"/>` + T(x + 234, 134, 58, 'POWER', 'class="lbl m" font-size="10" text-anchor="middle" fill-opacity=".7"');
     o += T(x + 140, 134, 104, k === 'dpA' ? 'MONITOR A' : 'MONITOR B', 'class="lbl m" font-size="13" text-anchor="middle"');
   }
+  // odds and ends: a tea, a notebook and pen, a paper clip
+  if (lap || !s.dev) { const m = C(735, 132, 0), r = `${m[0].toFixed(1)}`, y = m[1];
+    o += `<ellipse cx="${m[0] + 5}" cy="${y + 3}" rx="19" ry="8" fill="#000" opacity=".22" filter="url(#cSoft2)"/><ellipse cx="${r}" cy="${y}" rx="22" ry="9" fill="#2f66cf"/><ellipse cx="${r}" cy="${y - 1.5}" rx="22" ry="9" fill="#5b93f2"/><path d="M${m[0] + 13} ${y - 22}q13 0 11 9t-13 7" fill="none" stroke="#dbe2ec" stroke-width="4"/><path d="M${m[0] - 14} ${y - 28}v22a14 6 0 0 0 28 0v-22z" fill="#eef1f6"/><path d="M${m[0] + 5} ${y - 24}v24a14 6 0 0 0 9 -6v-22z" fill="#000" opacity=".08"/><ellipse cx="${r}" cy="${y - 28}" rx="14" ry="6" fill="#f8fafd" stroke="#c3cbd8"/><ellipse cx="${r}" cy="${y - 27}" rx="11.5" ry="4.4" fill="#9a5f33"/><text x="${m[0] - 1}" y="${y - 9}" font-size="9" font-weight="700" fill="#d4213a" text-anchor="middle" class="mono">IT</text>`; }
+  { const c = C(556, 222, 0); o += `<path d="M${c[0]} ${c[1]}l9 -3a2.6 2.6 0 0 1 2 5l-12 4a4 4 0 0 1 -3 -7l10 -3.6" fill="none" stroke="#aab5c6" stroke-width="1.4"/>`; }
   // the keyboard and mouse box, with the receiver sitting on top
-  o += top(272, 182, 112, 62, .1, 'rgba(0,0,0,.3)', 'filter="url(#cSoft2)"') + box(268, 176, 0, 112, 60, 12, {t:'#f4f6fa', f:'#d8dde5', r:'#c5ccd6', s:'rgba(30,40,60,.3)'});
-  o += T(330, 230, 12, 'KEYBOARD + MOUSE', 'font-size="8.5" font-weight="700" fill="#3a4560" text-anchor="middle" class="mono"');
-  // the headset, lying on the desk
-  { const h = C(330, 284, 4);
-    o += `<path d="M${(h[0] - 30).toFixed(1)} ${(h[1] + 4).toFixed(1)} a30 22 0 0 1 60 0" stroke="#1b2030" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="${(h[0] - 30).toFixed(1)}" cy="${(h[1] + 8).toFixed(1)}" rx="11" ry="8" fill="#2a3142" stroke="#0b0f18"/><ellipse cx="${(h[0] + 30).toFixed(1)}" cy="${(h[1] + 8).toFixed(1)}" rx="11" ry="8" fill="#2a3142" stroke="#0b0f18"/><path d="M${(h[0] - 36).toFixed(1)} ${(h[1] + 12).toFixed(1)} q-6 14 10 18" stroke="#1b2030" stroke-width="2.4" fill="none"/><circle cx="${(h[0] - 25).toFixed(1)}" cy="${(h[1] + 30).toFixed(1)}" r="3" fill="#1b2030"/>`;
-    o += T(330, 346, 0, 'HEADSET', 'class="lbl m" font-size="10" text-anchor="middle"'); }
-  // the desk power module: monitors already in sockets 1 and 2, sockets 3 and 4 free, fed from the floor box
-  o += top(34, 374, 252, 40, .1, 'rgba(0,0,0,.3)', 'filter="url(#cSoft2)"') + box(30, 368, 0, 250, 40, 12, {t:'#3a4256', f:'#232a39', r:'#1b2030', s:'rgba(0,0,0,.4)'});
-  o += socketArt('m3', C(72, 386, 12), false) + socketArt('m3', C(127, 386, 12), false);
-  o += glowDot(C(270, 388, 12), true, '#ff7a3d', 2);
-  ['1', '2', '3', '4'].forEach((n, i) => { o += T(72 + i * 55, 408, 2, n, 'class="lbl m" font-size="9" text-anchor="middle"'); });
-  o += T(150, 414, 0, 'DESK POWER', 'class="lbl m" font-size="10" text-anchor="middle" fill-opacity=".75"').replace('font-size="10"', 'font-size="10" dy="14"');
+  o += top(194, 232, 110, 58, .1, 'rgba(0,0,0,.3)', 'filter="url(#cSoft2)"') + box(190, 226, 0, 110, 58, 14, {t:'#f4f6fa', f:'#d8dde5', r:'#c5ccd6', s:'rgba(30,40,60,.3)'});
+  o += top(200, 252, 66, 24, 14.1, '#2a3142') + [0, 1, 2].map(r => Array.from({length:9}, (_, i) => top(203 + i * 6.8, 254.5 + r * 7, 5, 4.6, 14.2, '#56617a')).join('')).join('');
+  { const m = C(281, 264, 14.2); o += `<ellipse cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" rx="6" ry="6.5" fill="#2a3142"/><path d="M${m[0].toFixed(1)} ${(m[1] - 6).toFixed(1)}v5" stroke="#7a86a0" stroke-width="1.2"/>`; }
+  o += front(190, 284.1, 110, 1.5, 2.2, '#2f66cf') + T(245, 284.2, 5.4, 'KEYBOARD + MOUSE', 'font-size="7.2" font-weight="700" fill="#2a3350" text-anchor="middle" class="mono"');
+  // the headset, lying on the desk: padded band, ear cups with cushions, the boom and its microphone
+  { const x = 337, y = 166;
+    o += `<path d="M${x - 30} ${y + 12}a30 24 0 0 1 60 0" stroke="#000" stroke-opacity=".28" stroke-width="8" fill="none" filter="url(#cSoft2)" transform="translate(3,5)"/><path d="M${x - 30} ${y + 6}a30 24 0 0 1 60 0" stroke="#1b2030" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M${x - 17} ${y - 13.5}a30 24 0 0 1 34 0" stroke="#48536e" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    for (const k of [-1, 1]) o += `<path d="M${x + k * 30} ${y + 1}v7" stroke="#7a86a0" stroke-width="3"/><ellipse cx="${x + k * 28}" cy="${y + 10}" rx="9" ry="9.5" fill="#0f131d"/><ellipse cx="${x + k * 32}" cy="${y + 10}" rx="7.5" ry="9" fill="#323b50" stroke="#0b0f18"/><ellipse cx="${x + k * 33}" cy="${y + 9}" rx="3.6" ry="4.6" fill="none" stroke="#6aa6ff" stroke-opacity=".7" stroke-width="1.2"/>`;
+    o += `<path d="M${x - 33} ${y + 17}q2 11 21 9" stroke="#1b2030" stroke-width="2.4" fill="none"/><rect x="${x - 14}" y="${y + 22.5}" width="10" height="6" rx="3" fill="#0f131d"/>`;
+    o += `<text x="${x + 2}" y="${y - 24}" class="lbl m" font-size="10.5" text-anchor="middle">HEADSET</text>`; }
+  // the desk power module: monitors already in sockets 1 and 2, sockets 3 and 4 free, fed from the floor box through a hole in the desk
+  { const g = C(50, 380, 0); o += `<ellipse cx="${g[0].toFixed(1)}" cy="${g[1].toFixed(1)}" rx="13" ry="7" fill="#3a4256" stroke="#1b2030"/><ellipse cx="${g[0].toFixed(1)}" cy="${(g[1] + .6).toFixed(1)}" rx="9" ry="4.6" fill="#05070c"/>` + tube(route([C(84, 392, 7), [40, 236], [g[0] + 1, g[1] + 9], [g[0], g[1] + 1]], 9), '#20263a', 4); }
+  o += top(84, 374, 222, 40, .1, 'rgba(0,0,0,.3)', 'filter="url(#cSoft2)"') + box(80, 368, 0, 222, 40, 12, {t:'#3a4256', f:'#232a39', r:'#1b2030', s:'rgba(0,0,0,.4)'});
+  o += top(80, 368, 222, 3, 12.1, 'rgba(255,255,255,.12)') + socketArt('m3', C(104, 386, 12), false) + socketArt('m3', C(152, 386, 12), false);
+  o += glowDot(C(287, 384, 12), true, '#ff7a3d', 2.2) + screw(C(88, 402, 12)) + screw(C(294, 402, 12));
+  ['1', '2', '3', '4'].forEach((n, i) => { o += T(104 + i * 48, 408, 2, n, 'class="lbl m" font-size="10" text-anchor="middle"'); });
+  { const q = C(272, 408, 2); o += `<rect x="${(q[0] - 4).toFixed(1)}" y="${(q[1] - 7.5).toFixed(1)}" width="24" height="8" rx="1" fill="#2f9e6b"/><text x="${(q[0] + 8).toFixed(1)}" y="${(q[1] - 1.4).toFixed(1)}" font-size="5.6" font-weight="700" fill="#fff" text-anchor="middle" class="mono">TESTED</text>`; }
+  o += lip(190, 'DESK POWER');
   if (lap) o += dockArt(s) + laptopArt(s);
-  if (!s.dev) o += top(560, 210, 200, 150, .1, 'rgba(0,0,0,.3)', 'filter="url(#cSoft2)"') + box(556, 200, 0, 200, 150, 40, {t:'#c9995c', f:'#b0824a', r:'#94693a', s:'rgba(60,35,10,.4)'}) + T(656, 350, 18, 'YOUR NEW COMPUTER', 'font-size="11" font-weight="700" fill="#3a2410" text-anchor="middle" class="mono"');
-  // pre-plugged cables: the monitors' power, the power module's feed
-  o += `<g opacity=".85" pointer-events="none">${cableRun(C(252, 134, 45), C(72, 386, 12), 'up', '#20263a', 3.5)}${cableRun(C(562, 134, 45), C(127, 386, 12), 'up', '#20263a', 3.5)}${cableRun(C(30, 392, 6), U.C(97, 300, 10), 'up', '#20263a', 4)}</g>`;
-  o += plugArt('pwr', C(72, 386, 12), 'up') + plugArt('pwr', C(127, 386, 12), 'up') + plugArt('pwr', U.C(97, 300, 10), 'up');
+  if (!s.dev) o += top(560, 210, 200, 150, .1, 'rgba(0,0,0,.3)', 'filter="url(#cSoft2)"') + box(556, 200, 0, 200, 150, 40, {t:'#c9995c', f:'#b0824a', r:'#94693a', s:'rgba(60,35,10,.4)'}) + top(644, 200, 24, 150, 40.1, 'rgba(255,240,205,.5)') + front(644, 350.1, 24, 22, 18, 'rgba(255,240,205,.5)') + front(700, 350.1, 46, 5, 26, '#f4f6fa') + Array.from({length:10}, (_, i) => front(704 + i * 4, 350.2, i % 3 ? 1.4 : 2.4, 13, 14, '#1b2030')).join('') + T(723, 350.2, 7, 'DESK 14', 'font-size="6.5" font-weight="700" fill="#1b2235" text-anchor="middle" class="mono"') + (u => `<path d="M${u[0]} ${u[1]}v-9m-3 3l3 -3l3 3M${u[0] + 11} ${u[1]}v-9m-3 3l3 -3l3 3M${u[0] - 5} ${u[1] + 2.5}h21" fill="none" stroke="#5c3a16" stroke-width="1.6"/>`)(C(566, 350.1, 12)) + T(612, 350.2, 27, 'YOUR NEW COMPUTER', 'font-size="9" font-weight="700" fill="#3a2410" text-anchor="middle" class="mono"');
+  // pre-plugged cables: the monitors' power, and the power module's feed coming down from the hole in the desk
+  { const a = C(252, 134, 45), b = C(562, 134, 45), p1 = C(104, 386, 12), p2 = C(152, 386, 12), f = U.C(97, 300, 10);
+    o += `<g pointer-events="none">${tube(route([a, [a[0] - 3, 107], [p1[0] + 14, 107], [p1[0], 150], p1]), '#20263a', 3.4)}${tube(route([b, [b[0] - 3, 115], [p2[0] + 14, 115], [p2[0], 156], p2]), '#20263a', 3.4)}${tube(route([[34, edge - 1], [34, 340], [f[0], 372], f], 26), '#20263a', 4)}</g>`;
+    o += plugArt('pwr', p1, 'up') + plugArt('pwr', p2, 'up') + plugArt('pwr', f, 'up'); }
   // the sockets you can use, then the cables
   const live = Object.keys(SOCKETS).filter(k => SK[k] && (!SOCKETS[k].dev || SOCKETS[k].dev === s.dev));
   for (const k of live) {
@@ -914,9 +965,9 @@ function deskView(s){
   let cables = '', ends = '';
   for (const c of devCables(s)) {
     const k = s.plug[c], q = cb[c];
-    if (k) { const [p, way] = SK[k]; cables += cableRun(q.a, p, way, q.col, q.w); const kd = SOCKETS[k].kind, r = kd === 'power' ? [16, 14] : kd === 'lan' ? [12, 12] : [11, 10]; ends += hit('sock:' + k, `${CABLES[c].short} is plugged into ${SOCKETS[k].name}. Select to unplug it`, plugArt(c, p, way), false, box2(p, r[0], r[1])); }
+    if (k) { const [p, way] = SK[k]; if (q.col) cables += tube(route(cablePath(s, c, q.a, k, p)), q.col, q.w); const kd = SOCKETS[k].kind, r = kd === 'power' ? [16, 14] : kd === 'lan' ? [12, 12] : [11, 10]; ends += hit('sock:' + k, `${CABLES[c].short} is plugged into ${SOCKETS[k].name}. Select to unplug it`, plugArt(c, p, way), false, box2(p, r[0], r[1])); }
     else {
-      cables += c === 'rx' ? '' : cableRun(q.a, q.rest, 'lie', q.col, q.w);
+      if (q.col) cables += tube(route(cablePath(s, c, q.a, null, q.rest)), q.col, q.w);
       const sel = pick === c;
       ends += `<g class="${sel ? 'held' : ''}">${hit('cab:' + c, `${CABLES[c].short}: the loose end of ${CABLES[c].name}${sel ? ', picked up. Now select where it goes' : '. Select to pick it up'}`, restArt(c, q.rest) + (sel ? `<circle cx="${q.rest[0].toFixed(1)}" cy="${q.rest[1].toFixed(1)}" r="16" fill="none" stroke="#6aa6ff" stroke-width="2.5"/>` : ''), !pick, box2(q.rest, 16, 11), box2(q.rest, 18, 13))}</g>`;
     }
@@ -925,18 +976,24 @@ function deskView(s){
   if (desk) o += psuSwitch(s);
   o += linkLights(s);
   if (pick) o += note(400, 12, 520, [`Holding ${CABLES[pick].short.toLowerCase()}`, 'Select a socket that takes it, or select it again to put it down']);
-  return `<svg class="cz" viewBox="0 0 800 500" role="group" aria-label="The back of your desk: cables, sockets and the floor box">${cdefs}<defs><linearGradient id="cUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="light-dark(#4b5466,#05080f)"/><stop offset="1" stop-color="light-dark(#7d8798,#121a2b)"/></linearGradient></defs>${o}${overlays}</svg>`;
+  return `<svg class="cz" viewBox="0 0 800 500" role="group" aria-label="The back of your desk: cables, sockets and the floor box">${cdefs}<defs><linearGradient id="cUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="light-dark(#4b5466,#05080f)"/><stop offset="1" stop-color="light-dark(#7d8798,#121a2b)"/></linearGradient></defs>${sized(o)}${overlays}</svg>`;
 }
 function dockArt(s){
   const {C, top, front, box, T} = DV;
-  let o = top(436, 306, 172, 56, .1, 'rgba(0,0,0,.35)', 'filter="url(#cSoft2)"') + box(430, 300, 0, 172, 56, 28, {t:'#4a5570', f:'url(#cBlack)', r:'#1a2030', s:'rgba(0,0,0,.4)'});
-  o += T(516, 330, 28, 'DOCK', 'font-size="10" font-weight="700" fill="#c6d1e5" text-anchor="middle" class="mono"') + glowDot(C(588, 312, 28), dockOn(s), '#43d69a', 2);
-  o += `<circle cx="${C(446, 356, 15)[0].toFixed(1)}" cy="${C(446, 356, 15)[1].toFixed(1)}" r="4.5" fill="#05070c" stroke="#7a86a0"/>`;
-  o += socketArt('lan', C(470, 356, 14), false).replace(/#f4f6fa/, '#20263a').replace(/#b9c2d0/, '#3d4863');
-  o += [[446, 'DC'], [470, 'LAN'], [494, 'DP1'], [518, 'DP2'], [555, 'USB']].map(([x, t]) => T(x, 356, 0, t, 'class="lbl m" font-size="8.5" text-anchor="middle" dy="10"')).join('');
+  let o = top(426, 306, 170, 56, .1, 'rgba(0,0,0,.35)', 'filter="url(#cSoft2)"') + box(420, 300, 0, 170, 56, 28, {t:'#4a5570', f:'url(#cBlack)', r:'#1a2030', s:'rgba(0,0,0,.4)'});
+  o += top(424, 303, 162, 2, 28.1, 'rgba(255,255,255,.16)') + Array.from({length:9}, (_, i) => top(430 + i * 6, 309, 3, 14, 28.1, '#2a3142')).join('');
+  o += T(520, 322, 28, 'DOCK', 'font-size="10.5" font-weight="700" fill="#dbe4f5" text-anchor="middle" class="mono"') + glowDot(C(578, 312, 28), dockOn(s), '#43d69a', 2.4);
+  o += front(422, 356.1, 166, 1.5, 1.2, 'rgba(255,255,255,.12)');
+  const dc = C(436, 356, 14), end = C(582, 356, 14);
+  o += `<circle cx="${dc[0].toFixed(1)}" cy="${dc[1].toFixed(1)}" r="4.5" fill="#05070c" stroke="#7a86a0"/><circle cx="${end[0].toFixed(1)}" cy="${end[1].toFixed(1)}" r="4" fill="#1b2030" stroke="#5b6680"/>`;
+  o += socketArt('lan', C(564, 356, 14), false).replace(/#f4f6fa/, '#20263a').replace(/#b9c2d0/, '#3d4863');
+  // what each port is, printed along the top edge where the cables don't cover it
+  o += [[436, 'DC'], [462, 'DP1'], [488, 'DP2'], [526, 'USB'], [564, 'LAN']].map(([x, t]) => T(x, 351, 28, t, 'font-size="9" font-weight="700" fill="#f2f6ff" text-anchor="middle" class="mono"')).join('');
   // the power adapter brick, its lead already in the dock
-  o += top(398, 382, 80, 34, .1, 'rgba(0,0,0,.3)', 'filter="url(#cSoft2)"') + box(392, 376, 0, 80, 34, 16, {t:'#2a3142', f:'#1b2030', r:'#141926'}) + T(432, 400, 16, 'ADAPTER', 'font-size="7.5" font-weight="700" fill="#93a3bf" text-anchor="middle" class="mono"');
-  o += cableRun(C(472, 392, 8), C(446, 356, 15), 'out', '#1b2030', 3.4) + plugArt('host', C(446, 356, 15), 'out');
+  o += top(324, 382, 72, 32, .1, 'rgba(0,0,0,.3)', 'filter="url(#cSoft2)"') + box(320, 376, 0, 70, 32, 16, {t:'#2a3142', f:'#1b2030', r:'#141926', s:'rgba(0,0,0,.4)'});
+  o += top(325, 380, 60, 24, 16.1, '#323b50') + T(355, 395, 16.2, 'ADAPTER', 'font-size="8" font-weight="700" fill="#c6d1e5" text-anchor="middle" class="mono"') + glowDot(C(383, 402, 16.2), dockOn(s), '#43d69a', 1.6);
+  o += front(328, 408.1, 34, 4, 8, '#c5ccd6') + [6, 9].map(z => front(331, 408.2, z === 6 ? 24 : 28, z, 1.2, '#56617a')).join('');
+  o += tube(route([C(390, 392, 8), [dc[0], 237], dc], 12), '#1b2030', 3.2) + plugArt('host', dc, 'out');
   return o;
 }
 function laptopArt(s){
@@ -944,6 +1001,7 @@ function laptopArt(s){
   let o = top(606, 216, 180, 120, .1, 'rgba(0,0,0,.35)', 'filter="url(#cSoft)"');
   o += box(600, 210, 0, 180, 120, 18, {t:'#aeb8c8', f:'url(#cSteelF)', r:'#7a8599', s:'rgba(30,40,60,.35)'});
   o += front(600, 330.2, 180, 18, 125, 'url(#cSteelT)', 'stroke="rgba(30,40,60,.35)" stroke-width="1"');
+  o += front(604, 330.25, 172, 138, 1.4, 'rgba(255,255,255,.55)') + Array.from({length:7}, (_, i) => front(734 + i * 5.4, 330.3, 3, 5, 8, '#39435a')).join('');
   const lg = C(690, 330.3, 88);
   o += `<circle cx="${lg[0].toFixed(1)}" cy="${lg[1].toFixed(1)}" r="13" fill="${on ? '#e8f0ff' : '#c3cbd8'}" ${on ? 'style="filter:drop-shadow(0 0 8px rgba(106,166,255,.9))"' : ''}/><path d="M${(lg[0] + 5).toFixed(1)} ${(lg[1] - 5).toFixed(1)} a7 7 0 1 0 0 10" stroke="${on ? '#1f63d6' : '#8d98ab'}" stroke-width="2.6" fill="none"/>`;
   o += front(722, 330.3, 44, 30, 14, '#f4f6fa') + T(744, 330.4, 34, 'IT-0451', 'font-size="7" font-weight="700" fill="#1b2235" text-anchor="middle" class="mono"');
@@ -952,38 +1010,41 @@ function laptopArt(s){
   o += `<path d="M${(t[0] - 7).toFixed(1)} ${(t[1] - 1).toFixed(1)} l3 -5 h-2 l2 -4" stroke="#1b2235" stroke-width="1.4" fill="none"/><rect x="${(t[0] + .5).toFixed(1)}" y="${(t[1] - 9).toFixed(1)}" width="7" height="5" rx=".8" fill="none" stroke="#1b2235" stroke-width="1.2"/>`;
   o += T(684, 330.3, 18.5, 'USB', 'font-size="6.5" font-weight="700" fill="#1b2235" text-anchor="middle" class="mono"');
   o += `<circle cx="${C(714, 330, 9)[0].toFixed(1)}" cy="${C(714, 330, 9)[1].toFixed(1)}" r="3" fill="#05070c" stroke="#5b6680"/>`;
-  o += T(690, 330, 0, 'LAPTOP · PORTS ON THE BACK', 'class="lbl m" font-size="10" text-anchor="middle" dy="14"');
+  o += `<path d="M${(C(714, 330.3, 21)[0] - 3.5).toFixed(1)} ${(C(714, 330.3, 21)[1] - 2).toFixed(1)}a3.5 3.5 0 0 1 7 0" fill="none" stroke="#1b2235" stroke-width="1.2"/>` + lip(728, 'LAPTOP · PORTS ON THE BACK');
   return o;
 }
 function towerArt(s){
   const U = DU, {C, top, front, box, T} = U, standby = !!s.plug.pwr && s.psu, F = 360.1;
   let o = top(476, 226, 186, 142, .2, 'rgba(0,0,0,.4)', 'filter="url(#cSoft)"');
   o += box(470, 220, 0, 180, 140, 190, {t:'#2a3246', f:'url(#cBlack)', r:'#161c2b', s:'rgba(0,0,0,.45)'});
-  // motherboard ports at the top
+  // case edge, thumbscrews, the honeycomb vent and a label
+  o += front(472, F, 176, 187, 1.4, 'rgba(255,255,255,.18)') + [[473.5, 60], [473.5, 128], [646, 60], [646, 128]].map(([x, z]) => screw(C(x, F + .2, z))).join('');
+  o += front(476, F, 100, 116, 17, '#1b2030') + Array.from({length:16}, (_, i) => front(479 + i * 6, F + .1, 3.4, 119, 11, '#05070c')).join('');
+  o += front(584, F, 58, 117, 15, '#f4f6fa', 'stroke="#b9c2d0" stroke-width=".8"') + T(613, F + .1, 121, 'IT-0452', 'font-size="8" font-weight="700" fill="#1b2235" text-anchor="middle" class="mono"');
   o += front(476, F, 168, 136, 56, '#8d98ab', 'stroke="#5b6680" stroke-width="1"');
   o += `<circle cx="${C(628, F, 178)[0].toFixed(1)}" cy="${C(628, F, 178)[1].toFixed(1)}" r="3.4" fill="#43d69a" stroke="#0b0f18"/><circle cx="${C(628, F, 158)[0].toFixed(1)}" cy="${C(628, F, 158)[1].toFixed(1)}" r="3.4" fill="#ff5ea8" stroke="#0b0f18"/>`;
   o += socketArt('lan', C(548, F + .1, 167), false).replace(/#f4f6fa/, '#c9d1dd');
-  o += T(502, F, 139, 'USB', 'class="lbl m" font-size="9.5" text-anchor="middle"') + T(548, F, 139, 'LAN', 'class="lbl m" font-size="9.5" text-anchor="middle"') + T(592, F, 139, 'VIDEO', 'class="lbl m" font-size="9.5" text-anchor="middle"');
+  o += T(502, F, 139, 'USB', 'class="lbl m" font-size="9.5" text-anchor="middle"') + T(567, F, 139, 'LAN', 'class="lbl m" font-size="9.5" text-anchor="middle"') + T(598, F, 139, 'VIDEO', 'class="lbl m" font-size="9.5" text-anchor="middle"');
   o += T(560, F, 196, 'MOTHERBOARD', 'class="lbl m" font-size="10" text-anchor="middle"');
   // the graphics card's bracket across the middle
   o += front(476, F, 168, 86, 28, '#9aa5b8', 'stroke="#5b6680" stroke-width="1"') + front(476, F + .05, 168, 82, 3, '#5b6680');
-  o += T(560, F, 70, 'GRAPHICS CARD', 'class="lbl m" font-size="10" text-anchor="middle"');
+  o += T(560, F, 63, 'GRAPHICS CARD', 'class="lbl m" font-size="9.5" text-anchor="middle"');
   // the power supply at the bottom: fan, power inlet and its switch
   o += front(476, F, 168, 6, 50, '#232a3b', 'stroke="#3d4863" stroke-width="1"');
   const f = C(512, F + .1, 31);
   o += `<g transform="translate(${f[0].toFixed(1)},${f[1].toFixed(1)})"><circle r="18" fill="#0b0f18" stroke="#56627c" stroke-width="1.2"/><g class="${s.on ? 'spin' : ''}"><path d="M-16 0H16M0 -16V16M-11 -11L11 11M11 -11L-11 11" stroke="#56627c" stroke-width="1.1"/></g></g>`;
   o += `<rect x="${(C(574, F + .1, 34)[0] - 11).toFixed(1)}" y="${(C(574, F + .1, 34)[1] - 8).toFixed(1)}" width="22" height="16" rx="2" fill="#05070c" stroke="#7a86a0"/>`;
-  o += T(560, F, 9, 'POWER SUPPLY', 'class="lbl m" font-size="9.5" text-anchor="middle"');
+  o += T(596, F, 49, 'POWER SUPPLY', 'class="lbl m" font-size="9" text-anchor="middle"');
   o += glowDot(C(546, F + .1, 46), standby, '#43d69a', 1.8);
   return o;
 }
 function psuSwitch(s){
   const p = DU.C(614, 360.2, 34), x = p[0], y = p[1];
   const art = `<rect x="${x - 9}" y="${y - 11}" width="18" height="22" rx="2" fill="#05070c" stroke="#7a86a0"/><rect x="${x - 6}" y="${s.psu ? y - 9 : y}" width="12" height="9" rx="1.5" fill="${s.psu ? '#d4213a' : '#3a4358'}"/><text x="${x}" y="${s.psu ? y - 2 : y + 7}" font-size="7" font-weight="700" text-anchor="middle" fill="#fff" class="mono">${s.psu ? 'I' : 'O'}</text>`;
-  return tap('psu', `Power supply switch: ${s.psu ? 'on (I). Select to switch it off' : 'off (O). Select to switch it on'}`, art, box2(p, 12, 14), s.psu, box2(p, 18, 18)) + DU.T(634, 360, 22, s.psu ? 'ON' : 'OFF', 'class="lbl m" font-size="9" text-anchor="start"');
+  return tap('psu', `Power supply switch: ${s.psu ? 'on (I). Select to switch it off' : 'off (O). Select to switch it on'}`, art, box2(p, 12, 14), s.psu, box2(p, 18, 18)) + DU.T(629, 360, 33, s.psu ? 'ON' : 'OFF', 'class="lbl m" font-size="9" text-anchor="start"');
 }
 function linkLights(s){ // a network port's lights: green when there's a link, flickering amber when data's moving
-  const at = s.dev === 'desktop' ? DU.C(548, 360.3, 167) : s.dev === 'laptop' ? DV.C(470, 356.1, 14) : null;
+  const at = s.dev === 'desktop' ? DU.C(548, 360.3, 167) : s.dev === 'laptop' ? DV.C(564, 356.1, 14) : null;
   if (!at) return '';
   const powered = s.dev === 'desktop' ? !!s.plug.pwr && s.psu : dockOn(s), link = powered && s.plug.lan === 'a12', busy = link && s.on;
   return glowDot([at[0] - 9, at[1] - 9], link, '#43d69a', 2.2) + (busy ? blinkDot([at[0] + 9, at[1] - 9], true, '#ffb547', 2.2, 3) : glowDot([at[0] + 9, at[1] - 9], false, '#ffb547', 2.2));
@@ -1346,6 +1407,8 @@ let prnPage = false;
 function shiftAction(a){
   const p = a.split(':'), s = S;
   if (a === 'shift:start') { if (s.shift || !signedIn(s)) return; return act('shift', 'Started your first shift on the service desk', x => { x.shift = newShift(x); x.t = Math.max(x.t, 8 * 60 + 55); x.shift.start = x.t; x.win = 'phone'; }, false, 0); }
+  if (!s.shift && a === 'prn:cfg') { prnPage = true; msg = 'It prints a configuration page.'; return render(); }
+  if (!s.shift && a === 'prn:restart') { msg = 'It restarts and comes back to Ready.'; return render(); }
   if (!s.shift) return;
   if (['call', 'tk', 'wait', 'hs'].includes(p[0]) && !(p[0] === 'tk' && p[1] === 'sel') && !(s.on && signedIn(s) && !s.locked)) return;
   if (['call', 'tk'].includes(p[0]) && p[1] !== 'sel' && !netOk(s)) { msg = 'You\u2019re offline: nothing on the network answers. Check the network cable at the back of your desk.'; return render(); }
@@ -1416,35 +1479,108 @@ function shiftAction(a){
 function printerView(s){
   const t = s.shift && s.shift.tk.printer, need = !!(t && t.needs), open = !!(s.shift && inQueue(s, 'printer') && !t.closed);
   const ip = t && t.fixed ? '10.20.10.40' : '10.20.10.163';
-  const V = cam(150, 250, .2, .45, .62), {C, top, front, box, T} = V;
+  const V = cam(176, 296, .18, .42, .74), {C, top, front, side, box, T, line} = V, B = {t:'#f3f5f9', f:'#dfe4ec', r:'#bcc5d2', s:'#96a2b5'}, dot = (p, r, f, x = '') => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${f}" ${x}/>`;
+  const pr = 'font-weight="700" text-anchor="middle" class="mono"', busy = need || open;
   let o = `<rect width="800" height="420" fill="url(#cWall)"/>`;
-  o += top(-100, 330, 1000, 300, 0, 'light-dark(#c2cad7,#19223a)');
-  o += top(150, 300, 470, 140, .1, 'rgba(0,0,0,.35)', 'filter="url(#cSoft)"');
-  o += box(140, 280, 0, 460, 120, 170, {t:'#5d6880', f:'#4a5268', r:'#3a4358', s:'rgba(0,0,0,.35)'});
-  o += box(150, 250, 170, 440, 130, 170, {t:'#eef1f6', f:'#d9dfe8', r:'#c4ccd8', s:'#9aa6b8'});
-  o += front(170, 380.1, 400, 200, 22, '#2a3142');
-  o += box(170, 260, 340, 400, 100, 34, {t:'#eef1f6', f:'#e2e7ee', r:'#c4ccd8', s:'#9aa6b8'});
-  const pc = [C(380, 382, 330), C(570, 382, 330), C(580, 412, 300), C(370, 412, 300)];
-  o += `<polygon points="${pts(pc)}" fill="#2a3142" stroke="#141926"/>`;
-  const sc = [C(392, 386, 326), C(500, 386, 326), C(504, 404, 308), C(388, 404, 308)];
-  o += `<polygon points="${pts(sc)}" fill="#5fa8ff"/>`;
-  o += `<text x="${(sc[0][0] + 8).toFixed(1)}" y="${(sc[0][1] + 13).toFixed(1)}" font-size="11" font-weight="700" fill="#0b1a36" class="mono">Ready</text><text x="${(sc[0][0] + 8).toFixed(1)}" y="${(sc[0][1] + 25).toFixed(1)}" font-size="9" fill="#0b1a36" class="mono">IP ${ip}</text>`;
-  o += glowDot(C(545, 395, 318), true, '#43d69a', 4);
-  for (const z of [40, 110]) o += front(190, 380.2, 160, z, 60, '#c4ccd8', 'stroke="#9aa6b8" stroke-width="1"') + front(240, 380.3, 60, z + 52, 6, '#7d889c');
-  o += front(380, 380.2, 160, 120, 14, '#f4f6fa') + T(460, 380.3, 123, 'FL2-MONO · PRN-FL2-01', 'font-size="10" font-weight="700" fill="#1b2235" text-anchor="middle" class="mono"');
-  if (prnPage) o += box(214, 316, 192, 190, 50, 2, {t:'#ffffff', f:'#e9edf3', r:'#d8dde5'}) + T(309, 350, 194, 'CONFIGURATION PAGE', 'font-size="9" font-weight="700" fill="#3a4560" text-anchor="middle" class="mono"');
-  o += `<rect width="800" height="420" fill="url(#cLight)" pointer-events="none"/><rect width="800" height="420" fill="url(#cVig)" pointer-events="none"/>`;
+  // the wall: panel joints, skirting, sockets, a poster and the printer's sign
+  for (const x of [-60, 150, 360, 570]) o += line([x, 0, 0], [x, 0, 420], 'stroke="light-dark(#b8c3d2,#0b1328)" stroke-opacity=".6" stroke-width="1.4"');
+  o += top(-300, 0, 1400, 400, 0, 'light-dark(#aeb8c7,#19223a)');
+  for (const y of [60, 130, 200, 270]) o += line([-300, y, 0], [1100, y, 0], 'stroke="light-dark(#98a4b6,#26314f)" stroke-width="1"');
+  for (let x = -260; x < 1000; x += 110) o += line([x, 0, 0], [x, 330, 0], 'stroke="light-dark(#98a4b6,#26314f)" stroke-width="1"');
+  o += front(-300, 0, 1400, 0, 18, 'light-dark(#f1f4f8,#2b3654)') + line([-300, 0, 18], [1100, 0, 18], 'stroke="light-dark(#b8c3d2,#40507a)" stroke-width="1.4"');
+  // the printer's name, on the wall where people look for it
+  o += front(92, .1, 196, 330, 54, '#f7f9fc', 'stroke="#96a2b5" stroke-width="1.4"') + front(92, .2, 196, 372, 12, '#2f66cf') + T(190, .3, 375, 'FLOOR 2 PRINTER', `font-size="8" fill="#fff" ${pr}`) + T(190, .3, 347, 'FL2-Mono', `font-size="19" fill="#1b2235" ${pr}`) + T(190, .3, 335, 'A4 + A3 · black and white', 'font-size="8" fill="#56617a" text-anchor="middle" class="mono"');
+  // think before you print
+  o += front(462, .1, 92, 258, 122, '#1f7a55', 'stroke="#145239" stroke-width="1.4"') + T(508, .2, 358, 'DO YOU', `font-size="10" fill="#d5f5e6" ${pr}`) + T(508, .2, 344, 'REALLY', `font-size="13" fill="#fff" ${pr}`) + T(508, .2, 330, 'NEED IT', `font-size="10" fill="#d5f5e6" ${pr}`) + T(508, .2, 317, 'ON PAPER?', `font-size="10" fill="#d5f5e6" ${pr}`);
+  { const l = C(508, .2, 286); o += `<path d="M${l[0] - 13} ${l[1] + 12}q-6 -24 26 -28q4 30 -20 30M${l[0] - 14} ${l[1] + 17}q6 -18 20 -26" fill="#7fe0b2" stroke="#145239" stroke-width="1.6" stroke-linecap="round"/>`; }
+  // wall sockets: mains and the network port, both in use
+  o += front(470, .1, 44, 62, 28, '#f4f6fa', 'stroke="#96a2b5"') + front(524, .1, 32, 62, 28, '#f4f6fa', 'stroke="#96a2b5"') + T(540, .2, 52, 'B07', 'font-size="8" font-weight="700" fill="light-dark(#3a4560,#c6d1e5)" text-anchor="middle" class="mono"') + front(533, .2, 14, 70, 11, '#0b0f18') + dot(C(530, .2, 86), 1.8, '#43d69a') + dot(C(550, .2, 86), 1.8, '#ffb547', 'class="blink" style="--bd:.7s"');
+  { const a = C(492, .2, 74), b = C(540, .2, 74); o += tube(`M${a[0]} ${a[1]}C${a[0]} ${a[1] + 46} ${a[0] - 20} ${a[1] + 50} ${a[0] - 74} ${a[1] + 40}`, '#1b2030', 4) + tube(`M${b[0]} ${b[1]}C${b[0]} ${b[1] + 58} ${b[0] - 40} ${b[1] + 62} ${b[0] - 122} ${b[1] + 48}`, '#3a7bf0', 3.4) + `<rect x="${a[0] - 12}" y="${a[1] - 9}" width="24" height="17" rx="3.5" fill="#20263a" stroke="#0b0f18"/><rect x="${b[0] - 5}" y="${b[1] - 6}" width="10" height="13" rx="2" fill="#3a7bf0" stroke="#1d4fae"/>`; }
+  // boxes of paper on the left, and the shredding bin on the right
+  o += top(-104, 66, 150, 92, .1, 'rgba(0,0,0,.35)', 'filter="url(#cSoft)"');
+  const ream = (x, y, z, open) => box(x, y, z, 118, 78, 52, {t:'#d2a468', f:'#bd8d52', r:'#9d7340', s:'rgba(60,35,10,.45)'}) + (open ? top(x + 7, y + 6, 104, 66, z + 52.1, '#7a5428') + box(x + 11, y + 9, z + 38, 96, 60, 15, {t:'#fbfcfe', f:'#e8edf4', r:'#d8dde5'}) : top(x + 50, y, 16, 78, z + 52.1, 'rgba(255,240,205,.45)')) + front(x + 14, y + 78.1, 90, z + 12, 28, '#f4f6fa') + front(x + 14, y + 78.2, 90, z + 32, 8, '#2f66cf') + T(x + 59, y + 78.3, z + 17, 'A4 · 80 gsm', `font-size="9" fill="#1b2235" ${pr}`);
+  o += ream(-104, 64, 0) + ream(-98, 68, 52, true);
+  o += top(496, 72, 104, 84, .1, 'rgba(0,0,0,.35)', 'filter="url(#cSoft)"') + box(490, 66, 0, 94, 74, 138, {t:'#3d4761', f:'#2f3850', r:'#222a3d', s:'rgba(0,0,0,.4)'}) + box(486, 62, 138, 102, 82, 10, {t:'#56617a', f:'#3d4761', r:'#2a3142', s:'rgba(0,0,0,.4)'});
+  o += top(506, 98, 62, 7, 148.1, '#05070c') + front(502, 140.1, 70, 58, 52, '#f4f6fa', 'stroke="#96a2b5" stroke-width=".8"') + T(537, 140.2, 94, 'CONFIDENTIAL', `font-size="8" fill="#d4213a" ${pr}`) + T(537, 140.2, 80, 'shredding only', 'font-size="7" fill="#1b2235" text-anchor="middle" class="mono"') + Array.from({length:9}, (_, i) => front(518 + i * 4.4, 140.2, 2, 62, 9 + (i * 5) % 6, '#7d889c')).join('');
+  { const k = C(537, 144.2, 143); o += dot(k, 3.4, '#c3cbd8', 'stroke="#141926"') + `<path d="M${k[0]} ${k[1] - 1.6}v3.2" stroke="#141926" stroke-width="1.2"/>`; }
+  // the printer: castors, then the paper drawers
+  o += top(112, 58, 318, 134, .1, 'rgba(0,0,0,.5)', 'filter="url(#cSoft)"');
+  for (const [x, y] of [[126, 160], [388, 160]]) { const c = C(x + 8, y, 7); o += `<ellipse cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="9" ry="8" fill="#0f131d"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="3" fill="#7a86a0"/>`; }
+  o += box(108, 44, 14, 304, 120, 128, {t:'#cfd6e0', f:'#c5cdd9', r:'#a3aebd', s:'#7f8b9f'});
+  [['1', 'A4', 100, .8], ['2', 'A4', 59, .45], ['3', 'A3', 18, 1]].forEach(([n, size, z, lvl]) => {
+    o += front(114, 164.1, 292, z, 37, 'url(#pDrawer)', 'stroke="#8a96aa" stroke-width="1.1"') + front(114, 164.15, 292, z + 35.6, 1.4, 'rgba(255,255,255,.75)');
+    o += front(208, 164.2, 104, z + 19, 11, '#5b6680') + front(208, 164.25, 104, z + 27, 3, '#2a3142') + front(208, 164.25, 104, z + 18, 1.4, 'rgba(255,255,255,.6)');
+    o += T(132, 164.2, z + 12, n, `font-size="14" fill="#56617a" ${pr}`) + front(146, 164.2, 26, z + 11, 15, '#2f66cf') + T(159, 164.3, z + 15, size, `font-size="9.5" fill="#fff" ${pr}`);
+    o += front(376, 164.2, 9, z + 7, 23, '#1b2030') + front(377.6, 164.25, 5.8, z + 8.4, 20 * lvl, lvl < .5 ? '#ffb547' : '#43d69a') + T(394, 164.2, z + 9, 'E', 'font-size="6.5" fill="#56617a" class="mono" text-anchor="middle"') + T(394, 164.2, z + 24, 'F', 'font-size="6.5" fill="#56617a" class="mono" text-anchor="middle"');
+  });
+  // the engine: a dark front door, the toner hatch, side vents and the hand-feed tray
+  o += box(100, 40, 142, 320, 126, 62, B) + side(420, 40, 126, 142, 62, 'rgba(0,0,0,.03)');
+  for (let i = 0; i < 7; i++) o += V.poly([C(420.1, 66 + i * 10, 192), C(420.1, 71 + i * 10, 192), C(420.1, 71 + i * 10, 160), C(420.1, 66 + i * 10, 160)], '#7f8b9f');
+  o += front(106, 166.1, 214, 146, 54, '#e9edf3', 'stroke="#aab5c6" stroke-width="1.1"') + front(186, 166.2, 54, 190, 5, '#8a96aa') + front(326, 166.1, 88, 146, 54, '#d3dae4', 'stroke="#aab5c6" stroke-width="1.1"');
+  o += T(370, 166.2, 184, 'TONER', `font-size="8" fill="#56617a" ${pr}`) + front(338, 166.2, 64, 170, 8, '#1b2030') + front(339.5, 166.25, 42, 171.5, 5, '#c6d1e5') + T(370, 166.2, 157, 'black · 66%', 'font-size="7.5" fill="#56617a" text-anchor="middle" class="mono"');
+  o += front(116, 166.2, 150, 158, 17, '#f8fafd', 'stroke="#aab5c6" stroke-width=".8"') + T(191, 166.3, 163, 'FL2-MONO · PRN-FL2-01', `font-size="10" fill="#1b2235" ${pr}`);
+  o += front(276, 166.2, 36, 151, 24, '#ffe08a') + ['Jam?', 'Open', 'here'].map((x, i) => T(294, 166.3, 168 - i * 7.4, x, `font-size="${i ? 6.4 : 7}" fill="#5c4708" ${pr}`)).join('');
+  // the output bay between the engine and the scanner: dark inside, with paper waiting in it
+  o += box(100, 40, 204, 320, 126, 1, {t:'#aab5c6', f:'#96a2b5', r:'#7f8b9f'}) + front(118, 60, 284, 205, 50, '#0c111c') + side(402, 60, 104, 205, 50, '#1b2233') + box(100, 40, 205, 18, 126, 50, B);
+  o += top(118, 60, 284, 106, 205.1, '#39435a') + top(150, 74, 214, 84, 205.4, '#465270');
+  if (!prnPage) o += box(196, 84, 205.5, 128, 62, 3, {t:'#eef2f8', f:'#c9d1dd', r:'#b9c2d0'}) + [0, 1, 2, 3].map(i => top(208, 94 + i * 10, [92, 80, 98, 60][i], 2.4, 208.7, '#a3aebd')).join('');
+  else o += box(188, 80, 205.5, 146, 82, 4, {t:'#ffffff', f:'#d8dde5', r:'#c9d1dd', s:'#96a2b5'}) + T(256, 150, 209.7, 'CONFIGURATION PAGE', `font-size="9" fill="#1b2235" ${pr}`) + [0, 1, 2, 3].map(i => top(204, 106 + i * 9, [104, 86, 112, 70][i], 2.6, 209.7, '#8a96aa')).join('');
+  o += front(118, 60.1, 284, 250, 4, busy || prnPage ? '#6aa6ff' : '#2b3a5e') + box(402, 40, 205, 18, 126, 50, B);
+  // the scanner, and the document feeder on top with a few pages in it
+  o += box(94, 36, 255, 332, 134, 26, B) + front(98, 170.1, 324, 257, 1.6, 'rgba(255,255,255,.8)') + front(94, 170.1, 332, 277, 4, '#7f8b9f');
+  o += box(104, 40, 281, 312, 118, 14, {t:'#e6eaf1', f:'#cfd6e0', r:'#a9b4c4', s:'#96a2b5'}) + front(230, 158.1, 60, 282, 5, '#7f8b9f') + box(104, 46, 295, 104, 104, 24, {t:'#f3f5f9', f:'#dfe4ec', r:'#aeb8c7', s:'#96a2b5'}) + line([118, 60, 319.2], [194, 60, 319.2], 'stroke="#96a2b5" stroke-width="1.2"') + front(116, 150.1, 80, 301, 9, '#c5cdd9') + T(156, 150.2, 303, 'FEEDER', `font-size="7" fill="#56617a" ${pr}`);
+  o += V.poly([C(208, 56, 300), C(384, 56, 322), C(384, 140, 322), C(208, 140, 300)], '#d3dae4', 'stroke="#96a2b5"') + V.poly([C(208, 140, 300), C(384, 140, 322), C(384, 140, 317), C(208, 140, 295)], '#aab5c6');
+  o += V.poly([C(208, 70, 303), C(352, 70, 321), C(352, 126, 321), C(208, 126, 303)], '#fdfeff', 'stroke="#c3cbd8"') + V.poly([C(208, 126, 303), C(352, 126, 321), C(352, 126, 318), C(208, 126, 300)], '#d8dde5') + [0, 1, 2].map(i => line([232, 82 + i * 12, 306.4], [330 - i * 18, 82 + i * 12, 318.6 - i * 2.2], 'stroke="#aab5c6" stroke-width="1.6"')).join('');
+  for (const y of [64, 132]) o += line([240, y, 308], [330, y, 319], 'stroke="#56617a" stroke-width="4" stroke-linecap="round"');
+  // the control panel, on its own arm at the front: screen, app tiles, keypad, power button and lights
+  const at = (u, v) => [360 + u * 1.0 - v * .06 + 98, 118 + v]; // a flat panel facing you
+  const R = (u, v, w, h, f, x = '') => { const [a, b] = at(u, v); return `<rect x="${a.toFixed(1)}" y="${b.toFixed(1)}" width="${w}" height="${h}" fill="${f}" ${x}/>`; };
+  const X = (u, v, t, x) => { const [a, b] = at(u, v); return `<text x="${a.toFixed(1)}" y="${b.toFixed(1)}" ${x}>${t}</text>`; };
+  o += `<path d="M${at(20, 74)[0]} ${at(20, 74)[1]}h50l-8 22h-34z" fill="#39435a" stroke="#141926"/>` + R(4, 5, 186, 82, 'rgba(0,0,0,.4)', 'rx="10" filter="url(#cSoft2)"') + R(0, 0, 186, 80, '#2a3142', 'rx="9" stroke="#0f131d" stroke-width="1.5"') + R(2, 1.5, 182, 2, 'rgba(255,255,255,.18)', 'rx="1"');
+  o += R(9, 9, 122, 62, '#0b1a36', 'rx="4" stroke="#05070c" stroke-width="1.5"') + R(11, 11, 118, 15, '#2f66cf', 'rx="2"') + X(16, 22, 'Ready', 'font-size="11" font-weight="700" fill="#fff" class="mono"') + X(125, 21.6, hhmm(s.t), 'font-size="8.5" fill="#dbe7ff" text-anchor="end" class="mono"');
+  o += [['Copy', '#3f8fe8', 'M-5 -5h7v8h-7zM-2 -2h7v8h-7z'], ['Scan', '#2f9e6b', 'M-6 -4h12v7h-12zM-6 0h12'], ['Print', '#8b5cf6', 'M-6 -2h12v6h-12zM-3 -6h6v4h-6z']].map(([t, c, d], i) => R(14 + i * 38, 29, 35, 25, c, 'rx="3"') + `<path transform="translate(${at(31.5 + i * 38, 38)})" d="${d}" fill="none" stroke="#fff" stroke-width="1.3"/>` + X(31.5 + i * 38, 51.5, t, 'font-size="7" font-weight="700" fill="#fff" text-anchor="middle"')).join('');
+  o += X(16, 66.5, `IP ${ip}`, 'font-size="10" font-weight="700" fill="#cfe0ff" class="mono"');
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) o += R(139 + c * 9.4, 27 + r * 9, 7.4, 6.6, '#56617a', 'rx="1.6"') + X(142.7 + c * 9.4, 32.2 + r * 9, '123456789*0#'[r * 3 + c], 'font-size="5.2" font-weight="700" fill="#fff" text-anchor="middle" class="mono"');
+  { const pw = at(152, 16), g = at(175, 34), am = at(175, 52); o += dot(pw, 6.5, '#1b2030', 'stroke="#7a86a0"') + `<path d="M${pw[0]} ${pw[1] - 4}v4M${pw[0] - 2.6} ${pw[1] - 2.2}a3.6 3.6 0 1 0 5.2 0" fill="none" stroke="#6ee7a8" stroke-width="1.3"/>` + glowDot(g, true, '#43d69a', 3) + glowDot(am, false, '#ffb547', 3) + X(175, 45, 'ON', 'font-size="5.4" fill="#aab5c6" text-anchor="middle" class="mono"') + X(175, 63, 'ERR', 'font-size="5.4" fill="#aab5c6" text-anchor="middle" class="mono"') + R(160, 70, 12, 4, '#05070c', 'rx="1" stroke="#7a86a0" stroke-width=".7"'); }
+  o += `<rect width="800" height="420" fill="url(#cLight)" pointer-events="none"/><rect width="800" height="420" fill="url(#cVig)" pointer-events="none"/><defs><linearGradient id="pDrawer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset="1" stop-color="#cdd5e0"/></linearGradient></defs>`;
   const svg = `<svg class="cz" viewBox="0 0 800 420" role="img" aria-label="The Floor 2 printer, FL2-Mono. Its screen says Ready, IP address ${ip}.">${cdefs}${o}</svg>`;
   const page = prnPage ? rec('FL2-Mono', 'Configuration page', CFG(t && t.cfgAt || s.t)) : '';
   return `${svg}<div class="cpad ctl"><p style="margin:0 0 10px">${open ? (need ? 'The reservation\u2019s in. Restart the printer so it asks DHCP for an address again.' : 'Chris says it\u2019s on, it has paper and the screen looks normal. She\u2019s right: it says Ready.') : 'FL2-Mono, the printer everyone on Floor 2 uses.'}</p><div class="btnrow" style="margin-top:0"><button class="btn" type="button" data-a="prn:cfg">Print a configuration page</button><button class="btn${need ? ' primary' : ''}" type="button" data-a="prn:restart">Restart the printer</button></div>${page}</div>`;
 }
 /* ---------- the walk-up spot, close up ---------- */
 function walkupView(s){
-  const w = whoWaiting(s), V = cam(150, 130, .2, .55, .85), {top, front, T} = V;
-  let o = `<rect width="800" height="360" fill="url(#cWall)"/>` + top(-100, 360, 1000, 300, 0, 'light-dark(#c2cad7,#19223a)');
-  o += front(470, 360.1, 200, 0, 300, '#56617a') + front(482, 360.2, 176, 0, 288, 'light-dark(#b9a27e,#4a3f30)') + front(540, 360.3, 60, 170, 80, 'light-dark(#c7d8ee,#4f6a90)');
-  o += front(120, 360.1, 140, 120, 160, '#d4213a') + T(190, 360.2, 232, 'IT', 'font-size="44" font-weight="700" fill="#fff" text-anchor="middle"') + T(190, 360.2, 186, 'HELP', 'font-size="22" font-weight="700" fill="#fff" text-anchor="middle"');
-  if (w) o += `<g transform="translate(372,352) scale(3.3)">${standing(0, 0, Object.assign({}, w.look, w.fu === 'disk' ? {hold:'<rect x="-15" y="-38" width="30" height="20" rx="2" fill="#aeb8c8" stroke="#7a8599"/><circle cx="0" cy="-28" r="3.5" fill="#e8f0ff" stroke="#8d98ab"/>'} : {})).replace(/^<g transform="translate\([^)]*\)"/, '<g')}</g>`;
+  const w = whoWaiting(s), V = cam(60, 290, .2, .5, .82), {C, top, front, box, T, line} = V, pr = 'font-weight="700" text-anchor="middle"';
+  let o = `<rect width="800" height="360" fill="url(#cWall)"/>`;
+  for (const x of [-60, 150, 420, 720]) o += line([x, 0, 0], [x, 0, 380], 'stroke="light-dark(#b8c3d2,#0b1328)" stroke-opacity=".6" stroke-width="1.4"');
+  o += top(-300, 0, 1500, 300, 0, 'light-dark(#aeb8c7,#19223a)');
+  for (const y of [45, 100]) o += line([-300, y, 0], [1200, y, 0], 'stroke="light-dark(#98a4b6,#26314f)" stroke-width="1"');
+  for (let x = -260; x < 1100; x += 110) o += line([x, 0, 0], [x, 200, 0], 'stroke="light-dark(#98a4b6,#26314f)" stroke-width="1"');
+  o += front(-300, 0, 1500, 0, 16, 'light-dark(#f1f4f8,#2b3654)') + line([-300, 0, 16], [1200, 0, 16], 'stroke="light-dark(#b8c3d2,#40507a)" stroke-width="1.4"');
+  // the IT HELP sign, hanging from the ceiling on two wires
+  for (const x of [72, 208]) o += line([x, .1, 312], [x, .1, 380], 'stroke="light-dark(#7d889c,#7a86a0)" stroke-width="1.6"');
+  o += front(56, .1, 168, 228, 86, 'rgba(0,0,0,.3)', 'filter="url(#cSoft2)" transform="translate(4,6)"') + front(56, .1, 168, 228, 86, '#d4213a', 'stroke="#8f1024" stroke-width="1.6"') + front(56, .2, 168, 311, 3, 'rgba(255,255,255,.35)') + T(140, .3, 268, 'IT HELP', `font-size="33" fill="#fff" ${pr}`) + T(140, .3, 246, 'Stuck? Come and ask.', 'font-size="13" fill="#ffe1e6" text-anchor="middle"');
+  // a noticeboard between the sign and the door
+  o += front(352, .1, 128, 148, 148, '#8a6a3f', 'stroke="#5c4526" stroke-width="1.4"') + front(359, .2, 114, 155, 134, '#c79a5c');
+  o += front(366, .3, 46, 226, 56, '#f7f9fc') + front(366, .4, 46, 270, 12, '#2f66cf') + T(389, .5, 273, 'LOCK IT', `font-size="8" fill="#fff" ${pr}`) + T(389, .5, 252, 'Win + L', `font-size="9" fill="#1b2235" class="mono" ${pr}`) + T(389, .5, 238, 'or it\u2019s cakes', 'font-size="6.6" fill="#56617a" text-anchor="middle"');
+  o += front(420, .3, 46, 236, 46, '#ffe08a') + ['Lost', 'property:', '1 x mouse'].map((x, i) => T(443, .5, 268 - i * 11, x, `font-size="8" fill="#5c4708" ${pr}`)).join('');
+  o += front(368, .3, 98, 163, 54, '#f7f9fc') + front(368, .4, 98, 204, 13, '#1f7a55') + T(417, .5, 207, 'SERVICE DESK', `font-size="8.4" fill="#fff" ${pr}`) + T(417, .5, 190, 'Opens 08:55', `font-size="9.5" fill="#1b2235" class="mono" ${pr}`) + T(417, .5, 173, 'Log a ticket first', 'font-size="8" fill="#56617a" text-anchor="middle"');
+  for (const [x, z, c] of [[389, 284, '#d4213a'], [443, 284, '#2f66cf'], [417, 219, '#ffb547']]) { const p = C(x, .5, z); o += `<circle cx="${(p[0] + 1.4).toFixed(1)}" cy="${(p[1] + 2).toFixed(1)}" r="3.2" fill="#000" opacity=".3"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2" fill="${c}"/>`; }
+  // the door: frame, glass, handle, kick plate, closer and the badge reader, with the exit sign above
+  o += front(532, .1, 168, 0, 284, '#56617a', 'stroke="#2a3142" stroke-width="1.4"') + front(542, .2, 148, 0, 274, 'light-dark(#c3a77b,#5b4a34)') + front(550, .3, 132, 34, 234, 'none', 'stroke="#000" stroke-opacity=".14" stroke-width="1.4"');
+  o += front(592, .4, 50, 138, 110, '#2a3142') + front(596, .5, 42, 142, 102, 'light-dark(#c7d8ee,#4f6a90)') + V.poly([C(596, .6, 200), C(620, .6, 244), C(632, .6, 244), C(596, .6, 178)], 'rgba(255,255,255,.28)') + V.poly([C(604, .6, 142), C(638, .6, 204), C(638, .6, 190), C(612, .6, 142)], 'rgba(255,255,255,.16)');
+  o += front(546, .4, 140, 5, 26, 'url(#cSteelT)', 'stroke="#7d889c" stroke-width=".8"') + front(552, .4, 9, 104, 40, '#c3cbd8', 'stroke="#56617a" stroke-width=".8"') + front(552, .6, 28, 122, 7, '#e6ebf2', 'stroke="#56617a" stroke-width=".8"') + front(560, .5, 44, 262, 9, '#7d889c', 'stroke="#2a3142" stroke-width=".8"') + [60, 220].map(z => front(686, .5, 7, z, 24, '#c3cbd8', 'stroke="#56617a" stroke-width=".7"')).join('');
+  o += front(502, .1, 20, 116, 38, '#1b2030', 'stroke="#56617a" stroke-width="1"') + glowDot(C(512, .3, 146), true, '#ff5a6e', 2.6) + `<path d="M${C(512, .3, 130)[0] - 4} ${C(512, .3, 130)[1] + 3}a6 6 0 0 1 8 0M${C(512, .3, 130)[0] - 6} ${C(512, .3, 130)[1]}a9 9 0 0 1 12 0" fill="none" stroke="#c6d1e5" stroke-width="1.3"/>`;
+  o += front(570, .1, 92, 294, 28, '#0f7a45', 'stroke="#0a5230" stroke-width="1.2" style="filter:drop-shadow(0 0 8px rgba(67,214,154,.45))"') + T(616, .2, 301, 'EXIT', `font-size="17" fill="#fff" ${pr}`);
+  o += top(536, 12, 160, 62, .1, 'light-dark(#6d7789,#2a3142)', 'stroke="#1b2030"') + Array.from({length:9}, (_, i) => line([540, 17 + i * 6.4, .2], [692, 17 + i * 6.4, .2], 'stroke="#000" stroke-opacity=".2" stroke-width="1.6"')).join('');
+  // the counter: a bell, a sign, the loan box and a tray of leads
+  o += top(18, 26, 222, 60, .1, 'rgba(0,0,0,.42)', 'filter="url(#cSoft)"') + box(16, 24, 0, 206, 52, 104, {t:'#d8b37a', f:'light-dark(#e4e9f1,#39435a)', r:'light-dark(#b9c3d1,#262d3f)', s:'rgba(0,0,0,.35)'}) + box(8, 18, 104, 222, 64, 8, {t:'url(#cWood)', f:'#a9804a', r:'#8a6536', s:'rgba(60,35,10,.4)'});
+  o += [84, 152].map(x => line([x, 76.2, 4], [x, 76.2, 102], 'stroke="#000" stroke-opacity=".2" stroke-width="1.4"')).join('') + front(16, 76.2, 206, 0, 8, '#1b2030') + front(93, 76.3, 50, 40, 34, '#d4213a') + T(118, 76.4, 51, 'IT', `font-size="21" fill="#fff" ${pr}`);
+  o += box(20, 28, 112, 74, 34, 34, {t:'#5b93f2', f:'#2f66cf', r:'#1f4fa8', s:'rgba(0,0,0,.35)'}) + top(26, 32, 62, 26, 146.1, '#14306b') + [0, 1, 2, 3].map(i => `<path d="M${(C(34 + i * 14, 40, 146)[0]).toFixed(1)} ${(C(34 + i * 14, 40, 146)[1]).toFixed(1)}q6 -${12 + i % 2 * 5} 12 1" fill="none" stroke="${['#dbe2ec', '#1b2030', '#ffb547', '#dbe2ec'][i]}" stroke-width="3.4" stroke-linecap="round"/>`).join('') + front(28, 62.1, 58, 119, 16, '#f4f6fa') + T(57, 62.2, 123, 'LEADS', `font-size="10" fill="#1b2235" class="mono" ${pr}`);
+  { const b = C(128, 52, 112); o += `<ellipse cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" rx="15" ry="5" fill="#1b2030"/><path d="M${(b[0] - 12).toFixed(1)} ${(b[1] - 2).toFixed(1)}a12 11 0 0 1 24 0z" fill="#e6c15a" stroke="#8a6a1e" stroke-width="1"/><path d="M${(b[0] - 7).toFixed(1)} ${(b[1] - 6).toFixed(1)}a8 7 0 0 1 6 -5" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" fill="none"/><rect x="${(b[0] - 1.5).toFixed(1)}" y="${(b[1] - 17).toFixed(1)}" width="3" height="5" fill="#8a6a1e"/>`; }
+  o += V.poly([C(158, 46, 112), C(214, 46, 112), C(214, 40, 146), C(158, 40, 146)], '#f7f9fc', 'stroke="#96a2b5" stroke-width="1"') + T(186, 43, 132, 'Ring for', `font-size="8.5" fill="#1b2235" ${pr}`) + T(186, 44, 121, 'attention', `font-size="8.5" fill="#1b2235" ${pr}`);
+  // a chair for the wait
+  o += top(252, 44, 66, 44, .1, 'rgba(0,0,0,.35)', 'filter="url(#cSoft2)"') + [[254, 42], [304, 42], [254, 78], [304, 78]].map(([x, y]) => line([x, y, 0], [x, y, 44], 'stroke="#7a86a0" stroke-width="3.4" stroke-linecap="round"')).join('') + box(250, 36, 44, 58, 6, 60, {t:'#5b93f2', f:'#2f66cf', r:'#1f4fa8', s:'rgba(0,0,0,.3)'}) + box(250, 40, 42, 58, 42, 7, {t:'#5b93f2', f:'#2558b8', r:'#1f4fa8', s:'rgba(0,0,0,.3)'}) + front(256, 42.2, 46, 62, 1.4, 'rgba(255,255,255,.2)');
+  if (w) o += `<g transform="translate(408,346) scale(3.15)">${standing(0, 0, Object.assign({}, w.look, w.fu === 'disk' ? {hold:'<rect x="-15" y="-38" width="30" height="20" rx="2" fill="#aeb8c8" stroke="#7a8599"/><circle cx="0" cy="-28" r="3.5" fill="#e8f0ff" stroke="#8d98ab"/>'} : {})).replace(/^<g transform="translate\([^)]*\)"/, '<g')}</g>`;
   o += `<rect width="800" height="360" fill="url(#cLight)" pointer-events="none"/><rect width="800" height="360" fill="url(#cVig)" pointer-events="none"/>`;
   const svg = `<svg class="cz" viewBox="0 0 800 360" role="img" aria-label="${w ? 'Kim is waiting at the walk-up spot by the door' : 'The walk-up spot by the door. Nobody is here'}">${cdefs}${o}</svg>`;
   let talk = '<p class="muted" style="margin:0">Nobody\u2019s here. People come by when they need IT in person.</p>';
