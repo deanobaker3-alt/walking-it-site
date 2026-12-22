@@ -277,8 +277,8 @@ document.addEventListener("keydown", e => {
   if (tg === "INPUT" || tg === "TEXTAREA" || tg === "SELECT" || t.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return;
   if (!S.keys) return;  // single-key shortcuts switched off in the shortcuts panel
   const k = e.key;
-  if (/^[1-9]$/.test(k) && WALKS[+k - 1]) { location.href = WALKS[+k - 1].url; return; }
-  if (k === "h" || k === "H") { location.href = "hack/"; return; }
+  if (/^[1-9]$/.test(k) && WALKS[+k - 1]) { WIGO.open(WALKS[+k - 1].url); return; }
+  if (k === "h" || k === "H") { WIGO.open("hack/"); return; }
   if (k === "t" || k === "T") { const i = THEMES.findIndex(x => x[0] === S.theme); setTheme(THEMES[(i + 1) % THEMES.length][0]); return; }
   if (k === "?") { e.preventDefault(); keysPanel(); }
 });
