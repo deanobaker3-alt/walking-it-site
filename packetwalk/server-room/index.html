@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<!-- Packetwalk: Server Room by Dean Baker. © 2026 Dean Baker. All rights reserved. -->
 <html lang="en-GB">
 <head>
+<!-- (c) 2026 Dean Baker. All rights reserved. walkingit.com -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Server Room · Packetwalk · Build a rack server step by step</title>
+<link rel="canonical" href="https://walkingit.com/packetwalk/server-room/">
+<meta name="build" content="5846660c2e452c481b6e0335523c316d531f7f48621679662148516f4675146b75605111734e">
 <meta name="description" content="Walk round a server room and build a rack server yourself: fit the memory and disks, rack it, wire the power and network, set up RAID, give it a name and an address, then break it and fix it. Free, explained in plain English.">
 <meta property="og:site_name" content="Walking IT">
 <meta property="og:title" content="Server Room · Packetwalk, part of Walking IT">
@@ -113,8 +115,6 @@ main{max-width:1320px;margin:0 auto;padding:18px max(3vw,16px) 8px;display:grid;
 @keyframes louv{50%{transform:scaleY(1.9)}}
 .ledglow{animation:ledp 3.2s ease-in-out infinite}
 @keyframes ledp{50%{opacity:.7}}
-/* fidgets move inner wrappers only: the legs and arms take their walking swing from a transform attribute, and some browsers
-   (Safari especially) apply a CSS transform-origin to that attribute too, which throws the limb off the body */
 #hero .tapg,#hero .head{transform-box:fill-box}
 #hero .tapg{transform-origin:50% 0}
 #hero .head{transform-origin:50% 100%}
@@ -293,9 +293,6 @@ details ul{padding-left:18px;margin:6px 0}
 footer{padding:26px max(4vw,16px) 30px;color:var(--muted);font-size:14px;max-width:1320px;margin:0 auto}
 footer .itr{color:var(--red);font-style:normal;font-weight:700}
 footer a{color:var(--blue)}
-
-/* ---------- desktop first: the page is laid out for a desktop or laptop screen, then folds down for phones ---------- */
-/* intro: logo, the words, then the how-it-works chips and the numbers, all in one short band */
 .intro{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"art text side";gap:14px 26px;padding:18px 22px;align-items:center}
 .hero-art{grid-area:art;width:104px;height:104px}
 .itext{grid-area:text;min-width:0}
@@ -309,18 +306,15 @@ footer a{color:var(--blue)}
   .iside{grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start}.how{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}}
 @media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "side";padding:18px 16px}
   .iside{grid-template-columns:minmax(0,1fr);justify-items:stretch}.how{gap:6px}.how li{padding:9px 10px}.stats{width:100%}}
-/* nothing jumps while the page starts up: room is kept for the station buttons, empty panels stay hidden */
 .tabs:empty{min-height:62px}
 @media(max-width:620px){.tabs:empty{min-height:122px}}
 .side .card:empty{display:none}
-/* shown in the room's place until the code arrives; render() replaces it */
 .boot{display:grid;place-content:center;justify-items:center;gap:10px;aspect-ratio:760/560;max-height:var(--sceneH,none);padding:20px;text-align:center;color:var(--muted)}
 .boot b{color:var(--ink);font-size:17px}
 .spinr{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--blue);animation:spin .8s linear infinite}
 .boot .slow{opacity:0;animation:slowin .4s 8s forwards}
 @keyframes slowin{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.boot .slow{opacity:1}}
-/* two columns from 901px: a wider page, the side panel stays on screen, and every scene fits the window */
 @media(min-width:901px){
   main{max-width:1600px;grid-template-columns:minmax(0,1fr) clamp(320px,27vw,410px);align-items:start}
   footer{max-width:1600px}
@@ -331,7 +325,6 @@ footer a{color:var(--blue)}
   .stage:has(>svg.room){background:radial-gradient(ellipse at 50% 30%,light-dark(#f4f7fb,#1b2846),light-dark(#dfe5ee,#0a101d))}
   .stage>svg.room{background:none}
 }
-/* the console: monitor, keyboard and power buttons stay put on the left while the setup steps scroll on the right */
 @container (min-width:760px){
   .cwrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start}
   .cleft{position:sticky;top:12px}

@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<!-- Walking IT: IT Office by Dean Baker. © 2026 Dean Baker. All rights reserved. -->
 <html lang="en-GB">
 <head>
+<!-- (c) 2026 Dean Baker. All rights reserved. walkingit.com -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>IT Office · Your first day in IT support · Walking IT</title>
+<link rel="canonical" href="https://walkingit.com/it-office/">
+<meta name="build" content="5846660c2e452c481b6e0335523c316d4a0a314c6104676428">
 <meta name="description" content="You're the new starter. Set up your own laptop or desktop, get through Autopilot, MFA and a PIN, then work your first shift on the service desk: calls, tickets, admin tools and people at the walk-up. Make real mistakes and see them come back. Free, in plain English.">
 <meta property="og:site_name" content="Walking IT">
 <meta property="og:title" content="IT Office · Your first day in IT support">
@@ -114,8 +116,6 @@ main{max-width:1320px;margin:0 auto;padding:18px max(3vw,16px) 8px;display:grid;
 @keyframes louv{50%{transform:scaleY(1.9)}}
 .ledglow{animation:ledp 3.2s ease-in-out infinite}
 @keyframes ledp{50%{opacity:.7}}
-/* fidgets move inner wrappers only: the legs and arms take their walking swing from a transform attribute, and some browsers
-   (Safari especially) apply a CSS transform-origin to that attribute too, which throws the limb off the body */
 #hero .tapg,#hero .head{transform-box:fill-box}
 #hero .tapg{transform-origin:50% 0}
 #hero .head{transform-origin:50% 100%}
@@ -294,8 +294,6 @@ details ul{padding-left:18px;margin:6px 0}
 footer{padding:26px max(4vw,16px) 30px;color:var(--muted);font-size:14px;max-width:1320px;margin:0 auto}
 footer .itr{color:var(--red);font-style:normal;font-weight:700}
 footer a{color:var(--blue)}
-
-/* ---------- IT Office ---------- */
 .wm i.it{font-style:normal}
 .stage.office{--wallL:light-dark(#eceff4,#25314c);--wallR:light-dark(#e0e5ec,#1f2a43);--trim:light-dark(#bcc6d4,#36456c);--fA:light-dark(#c3cbd8,#1c2640);--fB:light-dark(#bcc4d2,#19223a);--edge:light-dark(#98a4b8,#0e1526)}
 .pickdev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -308,7 +306,6 @@ footer a{color:var(--blue)}
 .legend .lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .lg.g{background:#43d69a;box-shadow:0 0 6px #43d69a}.lg.a{background:#ffb547;box-shadow:0 0 6px #ffb547}
 .legend b{color:var(--ink)}
-/* the computer */
 .pcdesk{padding:18px 14px 0;background:linear-gradient(180deg,light-dark(#e4eaf2,#172242),light-dark(#cfd8e5,#0f1830))}
 .pcmon{position:relative;max-width:900px;margin:0 auto;padding:12px 12px 26px;border-radius:16px;background:linear-gradient(180deg,#2e364b,#141924);box-shadow:0 16px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)}
 .pcmon.lap{max-width:640px;padding:10px 10px 18px;background:linear-gradient(180deg,#c3cbd8,#8d98ab)}
@@ -322,7 +319,6 @@ footer a{color:var(--blue)}
 .pcoff p{margin:4px 0}.pcoff .dim{color:#7d8fb0;font-size:14px}
 .nosig .osd{display:grid;gap:2px;margin:0 auto 14px;padding:10px 16px;border:1px solid #3a4560;border-radius:6px;background:#0b1224;color:#c9d5ea;font:500 14px "IBM Plex Mono",monospace}
 .nosig .osd span{color:#93a3bf;font-size:13px}
-/* set-up screens */
 .oobe{color-scheme:dark;min-height:100%;display:grid;place-items:center;padding:22px 16px;background:radial-gradient(120% 80% at 50% 0%,#1d3f86,#0a1630 70%);color:#e8eef8}
 .oobe.obrand{background:radial-gradient(120% 80% at 50% 0%,#24508f,#0b1a36 70%)}
 .obc{width:min(560px,100%)}
@@ -361,7 +357,6 @@ footer a{color:var(--blue)}
 .lockt{font:700 64px/1 "IBM Plex Sans",sans-serif;letter-spacing:-1px}.lockd{font-size:18px;opacity:.9}
 .locku{display:grid;justify-items:center;gap:8px;margin-top:22px}
 .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#e8eef8;color:#173a7a;font-weight:700;font-size:20px}
-/* the desktop */
 .os{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:100%;height:100%}
 @media(max-width:620px){.os{height:auto;min-height:440px}}
 .osd2{overflow:auto;padding:14px;background:linear-gradient(135deg,#1f63d6,#5a3fc0 60%,#b8243f)}
@@ -419,12 +414,10 @@ footer a{color:var(--blue)}
 .st{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px;border-radius:15px;border:1px solid var(--line);background:var(--panel);font-size:13.5px}
 .st.ok{border-color:light-dark(#8fd4b4,#2f8f68);color:light-dark(#0f6b43,#6fe3b0)}.st.no{color:var(--muted)}
 .clogo{flex:none}
-
 .stage svg.clogo{display:inline-block;width:auto;height:auto}
 .cbar .mini{flex:none}
 .czx .hintx{display:none}
 @media(max-width:640px){.czx{overflow-x:auto;overscroll-behavior-x:contain}.czx .cz{width:640px;max-width:none}.czx .hintx{display:block;margin:0;padding:6px 12px;font-size:13px;color:var(--muted);background:var(--panel2);border-bottom:1px solid var(--line)}}
-/* the shift */
 .alerts{display:grid;gap:8px;max-width:760px;margin:0 auto 10px}
 .alert{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;border-radius:12px;background:#fff;color:#0e1728;box-shadow:0 10px 26px rgba(0,0,0,.35);border-left:5px solid #1f63d6}
 .alert>div:first-child{flex:1;display:grid;min-width:200px}.alert span{font-size:14px;color:#55637c}
@@ -469,8 +462,6 @@ footer a{color:var(--blue)}
 @media(max-width:620px){.pcdesk{padding:8px 6px 0}.pcmon{padding:6px 6px 18px;border-radius:12px}.pcmon .pwr{right:12px;bottom:6px}
   .pcs,.pcs.tall{height:auto;min-height:440px;overflow:visible}.os{height:auto}.osd2{overflow:visible;padding:8px}.wb{padding:10px 12px}.wt{padding-left:12px}
   .osbar{position:sticky;bottom:0;gap:2px;padding:6px 4px}.osl{display:none}.osa{min-width:40px;padding:0 8px}.osc{font-size:12.5px;padding:0 4px}}
-
-/* ---------- desktop first: laid out for a desktop or laptop screen, then folds down for phones ---------- */
 .intro{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"art text side";gap:14px 26px;padding:18px 22px;align-items:center}
 .hero-art{grid-area:art;width:104px;height:104px}
 .itext{grid-area:text;min-width:0}
@@ -505,7 +496,6 @@ footer a{color:var(--blue)}
   .pcs{height:clamp(440px,min(52vw,100vh - 250px),620px)}
   .pcs.tall{height:clamp(520px,min(64vw,100vh - 190px),760px)}
 }
-
 </style>
 </head>
 <body>
