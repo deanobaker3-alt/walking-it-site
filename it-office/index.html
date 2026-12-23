@@ -58,6 +58,18 @@ header .sp{flex:1}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);font-weight:500;transition:border-color .15s,background .15s}
 .hb:hover:not(:disabled){border-color:var(--blue)}
+a.hb.pwr{position:relative;isolation:isolate;text-decoration:none;color:var(--ink);border-color:color-mix(in srgb,var(--red) 70%,transparent);background:color-mix(in srgb,var(--red) 15%,var(--panel));font-weight:700;transition:color .45s .3s,border-color .7s}
+a.hb.pwr .ic{color:var(--red);transition:color .4s .5s}
+a.hb.pwr::before,a.hb.pwr::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit}
+a.hb.pwr::before{background:linear-gradient(90deg,#a81c2c,#cf2b3c 33%,#e2485a 38%,rgba(226,72,90,.35) 50%,transparent 66%) 100% 0/300% 100% no-repeat;transition:background-position .95s cubic-bezier(.45,.05,.35,1) .08s}
+a.hb.pwr::after{box-shadow:0 0 6px rgba(255,95,115,.6),0 0 18px 1px rgba(255,75,98,.5),0 0 44px 6px rgba(255,65,90,.32),inset 0 0 14px rgba(255,185,195,.28);opacity:0;transition:opacity .6s ease-out}
+a.hb.pwr:hover,a.hb.pwr:focus-visible,a.hb.pwr:active{color:#fff;border-color:#ff5a6e;transition:color .35s .3s,border-color .7s}
+a.hb.pwr:hover .ic,a.hb.pwr:focus-visible .ic,a.hb.pwr:active .ic{color:#fff;transition:color .3s .12s}
+a.hb.pwr:hover::before,a.hb.pwr:focus-visible::before,a.hb.pwr:active::before{background-position:0 0;transition-delay:0s}
+a.hb.pwr:hover::after,a.hb.pwr:focus-visible::after,a.hb.pwr:active::after{opacity:1;transition:opacity .8s ease-in-out .6s;animation:wiPower 3.6s 1.4s ease-in-out infinite}
+@keyframes wiPower{50%{filter:brightness(1.15);transform:scale(1.035,1.09)}}
+@media(max-width:560px){header .logo{display:none}}
+@media(prefers-reduced-motion:reduce){a.hb.pwr,a.hb.pwr .ic,a.hb.pwr::before,a.hb.pwr::after,a.hb.pwr:hover,a.hb.pwr:focus-visible,a.hb.pwr:active,a.hb.pwr:hover .ic,a.hb.pwr:focus-visible .ic,a.hb.pwr:active .ic,a.hb.pwr:hover::before,a.hb.pwr:focus-visible::before,a.hb.pwr:active::before,a.hb.pwr:hover::after,a.hb.pwr:focus-visible::after,a.hb.pwr:active::after{transition:none;animation:none}}
 .hb:disabled{opacity:.5;cursor:not-allowed}
 .hb[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
 .hb.help{background:linear-gradient(180deg,light-dark(#2a70e6,#82b5ff),var(--blue));border-color:var(--blue);color:light-dark(#fff,#08101f);font-weight:700;box-shadow:0 4px 14px light-dark(rgba(31,99,214,.3),rgba(106,166,255,.3))}
@@ -516,6 +528,7 @@ footer a{color:var(--blue)}
   <span class="tag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M8 9V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V9M5 14h4"/></svg>IT Office</span>
   <span class="sp"></span>
   <div class="hbar">
+    <a class="hb pwr" id="homeBtn" href="../" title="Home: Walking IT"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 11.2 12 4.5l8.2 6.7M6 9.8V19.5h4.5v-5.2h3v5.2H18V9.8"/></svg><span class="l">Home</span></a>
     <button class="hb" id="soundBtn" type="button" aria-pressed="false"><svg class="ic" id="sndIc" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="l" id="sndLbl">Sound: off</span></button>
     <button class="hb" id="undo" type="button" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="l">Undo</span></button>
     <button class="hb help" id="helpBtn" type="button" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17h.01"/></svg><span class="hl">Help</span><span class="badge" id="issueCount" hidden>0</span></button>
