@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<!-- (c) 2026 Dean Baker. All rights reserved. walkingit.com -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Privacy and terms · Walking IT</title>
+<meta name="build" content="5846660c2e452c481b6e0335523c316d530c7555660177">
+<meta name="description" content="What Walking IT saves (your progress, in your own browser), what it doesn't (who you are), and how you can use the site.">
+<meta name="author" content="Dean Baker">
+<meta name="copyright" content="© 2026 Dean Baker. All rights reserved.">
+<link rel="canonical" href="https://walkingit.com/privacy/">
+<meta property="og:title" content="Privacy and terms · Walking IT">
+<meta property="og:description" content="What Walking IT saves, what it doesn't, and how you can use the site.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://walkingit.com/privacy/">
+<meta property="og:image" content="https://walkingit.com/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" type="image/png" href="../shared/brand/walkingit-fav.png">
+<link rel="stylesheet" href="../shared/fonts/fonts.css">
+<style>
+:root,[data-theme="dark"]{--bg:#0a1020;--panel:#0f172b;--line:#1f2c48;--line2:#2a3a5e;--text:#d9e4f5;--muted:#93a3c0;--red:#ff5a6e;--accent:#4f8cff;--accentText:#061226;--cyan:#52d6ff;--grid:rgba(120,150,210,.045);--plus:rgba(147,163,192,.5);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--font:"IBM Plex Sans",system-ui,sans-serif;--head:var(--mono);--r:20px}
+[data-theme="light"]{--bg:#f4f2e9;--panel:#fffdf8;--line:#e0dccd;--line2:#cfc9b6;--text:#1c2830;--muted:#55626a;--red:#c23447;--accent:#1f5fd1;--accentText:#fff;--cyan:#0d6f8f;--grid:rgba(120,110,80,.07);--plus:rgba(85,98,106,.45)}
+*{box-sizing:border-box}
+[data-theme="dark"]{color-scheme:dark}[data-theme="light"]{color-scheme:light}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:17px/1.65 var(--font);-webkit-font-smoothing:antialiased;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+[data-theme="light"] :focus-visible{outline-color:var(--accent)}
+.w{width:min(760px,100%);margin:0 auto;padding:28px 22px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:44px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:inherit}
+.brand img{width:32px;height:32px;border-radius:50%}
+.brand b{font:700 15px var(--head);letter-spacing:3px}
+.brand i,.it{color:var(--red);font-style:italic}.it{padding-right:3px}
+a{color:var(--cyan);text-underline-offset:3px}
+h1{margin:0 0 6px;font:700 clamp(30px,6vw,42px)/1.15 var(--head);letter-spacing:-.5px}
+h2{margin:52px 0 4px;font:700 25px/1.25 var(--head)}
+h3{margin:26px 0 4px;font:600 18px/1.4 var(--font)}
+p{margin:0 0 12px;max-width:66ch}
+.when{color:var(--muted);font-size:15px}
+.lead{font-size:20px;line-height:1.5;margin:18px 0 0}
+.box{margin:26px 0 0;padding:22px 24px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
+.box h2,.box h3{margin-top:0}
+ul{margin:6px 0 12px;padding-left:22px}li{margin:5px 0;max-width:64ch}li::marker{color:var(--red)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:14px}
+.btn{min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--text);font:600 15px var(--font);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent)}.btn:disabled{color:var(--muted);cursor:default}
+.sw{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0;border:0;background:none;color:inherit;font:600 15px var(--font);cursor:pointer;text-align:left}
+.sw span{flex:none;position:relative;width:46px;height:26px;border-radius:13px;border:2px solid var(--muted);transition:background .15s,border-color .15s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+.sw[aria-checked="true"] span{background:var(--accent);border-color:var(--accent)}
+.sw[aria-checked="true"] span::after{transform:translateX(20px);background:var(--accentText)}
+#said{min-height:1.65em;margin:12px 0 0;color:var(--muted);font-size:15px}
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:560px){body{font-size:16px}.top{margin-bottom:30px}.lead{font-size:18px}.box{padding:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sw span,.sw span::after{transition:none}}
+</style>
+</head>
+<body data-theme="dark">
+<script src="../shared/nosave.js"></script>
+<script src="../shared/theme-early.js"></script>
+<div class="w">
+<header class="top"><a class="brand" href="../" aria-label="Walking IT home"><img src="../shared/brand/walkingit-lens-128.webp" alt="" width="32" height="32"><b>WALKING <i>IT</i></b></a><a href="../">Back to the site</a></header>
+<main>
+<h1>Privacy and terms</h1>
+<p class="when">Last updated 23 December 2026</p>
+<p class="lead">We don't know who you are, and we've built the site so we don't need to.</p>
+
+<section class="box" aria-labelledby="short">
+<h2 id="short">The short version</h2>
+<ul>
+<li>No accounts, no cookies, no adverts, no tracking.</li>
+<li>Your progress is saved in your own browser and never sent to us.</li>
+<li>It's free to learn from and to teach with. Please don't copy it or sell it.</li>
+<li>It's training. Check with your own IT team before you change anything real.</li>
+</ul>
+</section>
+
+<h2 id="privacy">Privacy</h2>
+<h3>What we collect</h3>
+<p>Nothing. There are no accounts, no forms to send and no visitor counters. When you ask Powershelly a question, the answer is worked out inside your browser. Your question isn't sent anywhere.</p>
+
+<h3>What's saved in your browser</h3>
+<p>So you don't have to start again every visit, the site saves these on your device:</p>
+<ul>
+<li>your progress, scores and where you left off</li>
+<li>your settings, such as dark or light, sound and playback speed</li>
+<li>which tips you've already seen</li>
+</ul>
+<p>It stays there until you clear it. Nobody else gets it, including us.</p>
+<div class="box">
+<h3>Your saved progress</h3>
+<p id="state">You can clear saved progress in your browser's settings for this site.</p>
+<div id="ctl">
+<div class="ctl"><button class="sw" id="save" type="button" role="switch" aria-checked="true"><span aria-hidden="true"></span>Save my progress and settings</button>
+<button class="btn" id="clear" type="button">Clear my saved progress</button></div>
+<p id="said" role="status"></p>
+</div>
+</div>
+
+<h3>What our web host sees</h3>
+<p>The site runs on GitHub Pages. GitHub records visitors' IP addresses to keep its service secure, whether or not you have a GitHub account. We can't see that record. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a> explains what it does with it.</p>
+
+<h3>If you get in touch</h3>
+<p>If you message us on X or LinkedIn, or buy us a coffee, we'll see your name and whatever you send. We only use it to reply or say thanks. Those sites, and any others we link to, have their own privacy rules.</p>
+
+<h3>Your rights</h3>
+<p>You can ask what we hold about you, or ask us to correct or delete it. Unless you've messaged us, the answer will be "nothing". If you're not happy with how we handle it, you can complain to the <a href="https://ico.org.uk/" target="_blank" rel="noopener">Information Commissioner's Office</a>.</p>
+
+<h2 id="terms">Terms</h2>
+<h3>What you can do</h3>
+<p>Use the site for free to learn, to teach, or to train your staff and students, in a classroom or as part of someone's first weeks.</p>
+<h3>What you can't do without asking</h3>
+<ul>
+<li>copy the site, or any part of it, and put it somewhere else</li>
+<li>change it, or build something else from it</li>
+<li>sell it, charge for access, or put it in a paid course or product</li>
+<li>remove the author's name or the copyright notices</li>
+</ul>
+<p>Got something else in mind? Just ask.</p>
+<h3>It's training, not advice</h3>
+<p>The commands, queries and settings are examples to learn from. Every workplace is set up differently and technology changes, so check with your own IT team and test things safely first.</p>
+<h3>Only test what you're allowed to</h3>
+<p>Breachwalk and Hump Day Hack show how attacks work so you can stop them. Never try any of it on a system unless you own it or have clear permission. Getting into someone else's system without permission is a crime in the UK, under the Computer Misuse Act 1990.</p>
+<h3>It's all made up</h3>
+<p>The companies, people and incidents in our scenarios are invented. We're not connected to Microsoft, CrowdStrike, MITRE or any other company we mention. Their names belong to them.</p>
+<h3>No guarantees</h3>
+<p>We work hard to get things right, but the site is free and comes as it is. It might have mistakes, change, or be offline now and then. Nothing here takes away any rights the law gives you.</p>
+<h3>The small print about the small print</h3>
+<p>If we change this page, we'll change the date at the top. These terms follow the law of England and Wales.</p>
+
+<h2 id="who">Who we are</h2>
+<p>Walking <span class="it">IT</span> is made and run by Dean Baker in the UK. For anything on this page, message <a href="https://x.com/WalkingITuk" target="_blank" rel="noopener">@WalkingITuk on X</a> or <a href="https://www.linkedin.com/company/walkingituk/" target="_blank" rel="noopener">Walking <span class="it">IT</span> on LinkedIn</a>.</p>
+</main>
+<footer class="foot">© 2026 Dean Baker. All rights reserved.</footer>
+</div>
+<script src="app.js"></script>
+<script src="../shared/quirks.js"></script>
+</body>
+</html>
