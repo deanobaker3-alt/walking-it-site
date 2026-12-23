@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<!-- (c) 2026 Dean Baker. All rights reserved. walkingit.com -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sources · Walking IT</title>
+<meta name="build" content="5846660c2e452c481b6e0335523c316d5011695164077d">
+<meta name="description" content="Where the facts on Walking IT come from: the official documents behind every walkthrough, and when they were last checked.">
+<meta name="author" content="Dean Baker">
+<meta name="copyright" content="© 2026 Dean Baker. All rights reserved.">
+<link rel="canonical" href="https://walkingit.com/sources/">
+<meta property="og:title" content="Sources · Walking IT">
+<meta property="og:description" content="The official documents behind every walkthrough, and when they were last checked.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://walkingit.com/sources/">
+<meta property="og:image" content="https://walkingit.com/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" type="image/png" href="../shared/brand/walkingit-fav.png">
+<link rel="stylesheet" href="../shared/fonts/fonts.css">
+<style>
+:root,[data-theme="dark"]{--bg:#0a1020;--panel:#0f172b;--line:#1f2c48;--line2:#2a3a5e;--text:#d9e4f5;--muted:#93a3c0;--red:#ff5a6e;--accent:#4f8cff;--accentText:#061226;--cyan:#52d6ff;--grid:rgba(120,150,210,.045);--plus:rgba(147,163,192,.5);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--font:"IBM Plex Sans",system-ui,sans-serif;--head:var(--mono);--r:20px}
+[data-theme="light"]{--bg:#f4f2e9;--panel:#fffdf8;--line:#e0dccd;--line2:#cfc9b6;--text:#1c2830;--muted:#55626a;--red:#c23447;--accent:#1f5fd1;--accentText:#fff;--cyan:#0d6f8f;--grid:rgba(120,110,80,.07);--plus:rgba(85,98,106,.45)}
+*{box-sizing:border-box}
+[data-theme="dark"]{color-scheme:dark}[data-theme="light"]{color-scheme:light}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:17px/1.65 var(--font);-webkit-font-smoothing:antialiased;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+[data-theme="light"] :focus-visible{outline-color:var(--accent)}
+.w{width:min(760px,100%);margin:0 auto;padding:28px 22px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:44px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:inherit}
+.brand img{width:32px;height:32px;border-radius:50%}
+.brand b{font:700 15px var(--head);letter-spacing:3px}
+.brand i,.it{color:var(--red);font-style:italic}.it{padding-right:3px}
+a{color:var(--cyan);text-underline-offset:3px}
+h1{margin:0 0 6px;font:700 clamp(30px,6vw,42px)/1.15 var(--head);letter-spacing:-.5px}
+h2{margin:52px 0 4px;font:700 25px/1.25 var(--head)}
+h3{margin:26px 0 4px;font:600 18px/1.4 var(--font)}
+p{margin:0 0 12px;max-width:66ch}
+.when{color:var(--muted);font-size:15px}
+.lead{font-size:20px;line-height:1.5;margin:18px 0 0}
+.box{margin:26px 0 0;padding:22px 24px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
+.box h2,.box h3{margin-top:0}
+ul{margin:6px 0 12px;padding-left:22px}li{margin:5px 0;max-width:64ch}li::marker{color:var(--red)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:14px}
+.btn{min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--text);font:600 15px var(--font);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent)}.btn:disabled{color:var(--muted);cursor:default}
+.sw{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0;border:0;background:none;color:inherit;font:600 15px var(--font);cursor:pointer;text-align:left}
+.sw span{flex:none;position:relative;width:46px;height:26px;border-radius:13px;border:2px solid var(--muted);transition:background .15s,border-color .15s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+.sw[aria-checked="true"] span{background:var(--accent);border-color:var(--accent)}
+.sw[aria-checked="true"] span::after{transform:translateX(20px);background:var(--accentText)}
+#said{min-height:1.65em;margin:12px 0 0;color:var(--muted);font-size:15px}
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:560px){body{font-size:16px}.top{margin-bottom:30px}.lead{font-size:18px}.box{padding:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sw span,.sw span::after{transition:none}}
+.sub{margin:0;color:var(--muted)}h3+ul{margin-top:2px}nav.jump{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:22px}nav.jump a,main li a{display:inline-block;padding:4px 0;overflow-wrap:anywhere}nav.jump a{padding:10px 0}
+</style>
+</head>
+<body data-theme="dark">
+<script src="../shared/nosave.js"></script>
+<script src="../shared/theme-early.js"></script>
+<div class="w">
+<header class="top"><a class="brand" href="../" aria-label="Walking IT home"><img src="../shared/brand/walkingit-lens-128.webp" alt="" width="32" height="32"><b>WALKING <i>IT</i></b></a><a href="../">Back to the site</a></header>
+<main>
+<h1>Sources</h1>
+<p class="when">Last checked 23 December 2026</p>
+<p class="lead">Don't take our word for it. Here's where the facts come from.</p>
+
+<section class="box" aria-labelledby="how">
+<h2 id="how">What's real and what isn't</h2>
+<ul>
+<li><b>Made up:</b> the companies, people, tickets and logs.</li>
+<li><b>Real:</b> the error codes, commands, settings and attack techniques. We checked the key facts in all 39 walkthroughs against the documents below.</li>
+<li><b>Common practice:</b> things like P1 to P4 priorities and how to write a good ticket note. There's no official rule for these, so go with how your team does it.</li>
+</ul>
+<p>Microsoft and others change things all the time. If the official page and this site disagree, trust the official page, and <a href="https://x.com/WalkingITuk" target="_blank" rel="noopener">tell us</a> so we can fix it.</p>
+</section>
+<nav class="jump" aria-label="Jump to"><a href="#ticketwalk">Ticketwalk</a><a href="#cloudwalk">Cloudwalk</a><a href="#packetwalk">Packetwalk</a><a href="#breachwalk">Breachwalk</a><a href="#rooms">The rooms</a></nav>
+
+<h2 id="ticketwalk">Ticketwalk</h2>
+<p class="sub">Helpdesk tickets</p>
+<h3>Locked out every morning</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4740" target="_blank" rel="noopener">Microsoft: event 4740, account locked out</a></li><li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-network-policy-server" target="_blank" rel="noopener">Microsoft: Wi-Fi sign-in server (NPS) events</a></li></ul>
+<h3>New phone, no MFA</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass" target="_blank" rel="noopener">Microsoft: Temporary Access Pass</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes" target="_blank" rel="noopener">Microsoft: sign-in error codes</a></li></ul>
+<h3>&quot;It's the CEO&quot;</h3>
+<ul><li><a href="https://www.ncsc.gov.uk/blog-post/incidents-impacting-retailers" target="_blank" rel="noopener">NCSC: incidents impacting retailers</a></li></ul>
+<h3>Shared mailbox not showing</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/outlook/troubleshoot/profiles-and-accounts/full-access-mailbox-not-automapped-outlook-profile" target="_blank" rel="noopener">Microsoft: shared mailboxes and automapping</a></li></ul>
+<h3>Can't send as Sales</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/troubleshoot/exchange/mailflow/cannot-send-email-with-full-access" target="_blank" rel="noopener">Microsoft: Full Access doesn't include sending</a></li><li><a href="https://learn.microsoft.com/en-us/exchange/collaboration-exo/shared-mailboxes" target="_blank" rel="noopener">Microsoft: shared mailboxes</a></li></ul>
+<h3>Mailbox full</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits" target="_blank" rel="noopener">Microsoft: mailbox size limits</a></li><li><a href="https://learn.microsoft.com/en-us/exchange/security-and-compliance/modify-archive-policies" target="_blank" rel="noopener">Microsoft: archive policies</a></li></ul>
+<h3>Printer says offline</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-scopes" target="_blank" rel="noopener">Microsoft: DHCP scopes and reservations</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4reservation" target="_blank" rel="noopener">Microsoft: adding a reservation</a></li></ul>
+<h3>New starter, no email</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/create-user-mailboxes" target="_blank" rel="noopener">Microsoft: how a licence creates a mailbox</a></li></ul>
+
+<h2 id="cloudwalk">Cloudwalk</h2>
+<p class="sub">Microsoft 365 and Entra ID</p>
+<h3>New starter can't sign in</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-configure-filtering" target="_blank" rel="noopener">Microsoft: choosing what Entra Connect syncs</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes" target="_blank" rel="noopener">Microsoft: sign-in error codes</a></li></ul>
+<h3>New phone, no MFA codes</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass" target="_blank" rel="noopener">Microsoft: Temporary Access Pass</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes" target="_blank" rel="noopener">Microsoft: sign-in error codes</a></li></ul>
+<h3>Can't log in from the hotel</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-by-location" target="_blank" rel="noopener">Microsoft: blocking sign-ins by location</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/troubleshoot-conditional-access" target="_blank" rel="noopener">Microsoft: troubleshooting Conditional Access</a></li></ul>
+<h3>Scanner won't send emails</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365" target="_blank" rel="noopener">Microsoft: setting up printers and scanners to send email</a></li><li><a href="https://techcommunity.microsoft.com/blog/exchange/reminder-smtp-auth-basic-authentication-will-be-disabled-by-default-soon/4583078" target="_blank" rel="noopener">Microsoft: SMTP AUTH being switched off</a></li></ul>
+<h3>Outlook says no mailbox</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/create-user-mailboxes" target="_blank" rel="noopener">Microsoft: how a licence creates a mailbox</a></li></ul>
+<h3>Can't open the Finance site</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership" target="_blank" rel="noopener">Microsoft: rules for dynamic groups</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-rule-validation" target="_blank" rel="noopener">Microsoft: checking a rule before you save it</a></li></ul>
+<h3>Teams works on my laptop, not my phone</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant" target="_blank" rel="noopener">Microsoft: requiring a compliant device</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes" target="_blank" rel="noopener">Microsoft: sign-in error codes</a></li></ul>
+<h3>Can't see the shared mailbox</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/outlook/troubleshoot/profiles-and-accounts/full-access-mailbox-not-automapped-outlook-profile" target="_blank" rel="noopener">Microsoft: shared mailboxes and automapping</a></li></ul>
+
+<h2 id="packetwalk">Packetwalk</h2>
+<p class="sub">Networking</p>
+<h3>No address (169.254)</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-server-events" target="_blank" rel="noopener">Microsoft: DHCP server events</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc3927" target="_blank" rel="noopener">RFC 3927: 169.254 addresses</a></li></ul>
+<h3>Ping works, websites don't</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues" target="_blank" rel="noopener">Microsoft: fixing DNS lookups on a PC</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup" target="_blank" rel="noopener">Microsoft: the nslookup command</a></li></ul>
+<h3>Printer works, nothing else</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-addressing-and-subnetting" target="_blank" rel="noopener">Microsoft: addresses, masks and gateways</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping" target="_blank" rel="noopener">Microsoft: the ping command</a></li></ul>
+<h3>Two devices, one address</h3>
+<ul><li><a href="https://datatracker.ietf.org/doc/html/rfc5227" target="_blank" rel="noopener">RFC 5227: spotting two devices on one address</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-scopes" target="_blank" rel="noopener">Microsoft: DHCP scopes and exclusions</a></li></ul>
+<h3>The file server vanished</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-addressing-and-subnetting" target="_blank" rel="noopener">Microsoft: addresses, masks and gateways</a></li></ul>
+<h3>Ping yes, app no</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcp-ip-connectivity-issues-troubleshooting" target="_blank" rel="noopener">Microsoft: fixing TCP connections</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat" target="_blank" rel="noopener">Microsoft: the netstat command</a></li></ul>
+<h3>VPN on, file share off</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues" target="_blank" rel="noopener">Microsoft: fixing DNS lookups on a PC</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup" target="_blank" rel="noopener">Microsoft: the nslookup command</a></li></ul>
+<h3>&quot;Your connection isn't private&quot;</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works" target="_blank" rel="noopener">Microsoft: how Windows keeps time</a></li></ul>
+
+<h2 id="breachwalk">Breachwalk</h2>
+<p class="sub">Cyber attacks</p>
+<h3>Phishing → BEC</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1557/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1557: Adversary-in-the-Middle</a></li><li><a href="https://attack.mitre.org/techniques/T1564/008/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1564.008: Email Hiding Rules</a></li><li><a href="https://learn.microsoft.com/en-us/defender-xdr/alert-grading-playbook-inbox-manipulation-rules" target="_blank" rel="noopener">Microsoft: suspicious inbox rules</a></li></ul>
+<h3>MFA fatigue</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1621/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1621: Multi-Factor Authentication Request Generation</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-number-match" target="_blank" rel="noopener">Microsoft: number matching</a></li><li><a href="https://learn.microsoft.com/en-us/defender-office-365/outbound-spam-policies-external-email-forwarding" target="_blank" rel="noopener">Microsoft: forwarding email outside</a></li></ul>
+<h3>Password spraying</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1110/003/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1110.003: Password Spraying</a></li><li><a href="https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks" target="_blank" rel="noopener">Microsoft: risky sign-in detections</a></li></ul>
+<h3>SQL injection</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1190/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1190: Exploit Public-Facing Application</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP: preventing SQL injection</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP: storing passwords</a></li></ul>
+<h3>Stored XSS</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1539/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1539: Steal Web Session Cookie</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP: preventing cross-site scripting</a></li></ul>
+<h3>ARP poisoning</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1557/002/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1557.002: ARP Cache Poisoning</a></li><li><a href="https://attack.mitre.org/techniques/T1040/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1040: Network Sniffing</a></li></ul>
+<h3>DNS cache poisoning</h3>
+<ul><li><a href="https://kb.cert.org/vuls/id/800113" target="_blank" rel="noopener">CERT: DNS cache poisoning (VU#800113)</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc5452" target="_blank" rel="noopener">RFC 5452: making DNS harder to fool</a></li></ul>
+<h3>Ransomware chain</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1486/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1486: Data Encrypted for Impact</a></li><li><a href="https://attack.mitre.org/techniques/T1490/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1490: Inhibit System Recovery</a></li><li><a href="https://attack.mitre.org/techniques/T1003/001/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1003.001: LSASS Memory</a></li></ul>
+<h3>Credential replay</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1550/002/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1550.002: Pass the Hash</a></li><li><a href="https://attack.mitre.org/techniques/T1003/001/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1003.001: LSASS Memory</a></li></ul>
+<h3>Supply chain compromise</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1195/002/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1195.002: Compromise Software Supply Chain</a></li><li><a href="https://attack.mitre.org/techniques/T1071/004/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1071.004: DNS</a></li></ul>
+<h3>Kerberoasting</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1558/003/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1558.003: Kerberoasting</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos" target="_blank" rel="noopener">Microsoft: finding and removing RC4</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview" target="_blank" rel="noopener">Microsoft: managed service accounts</a></li></ul>
+<h3>OAuth consent phishing</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1528/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1528: Steal Application Access Token</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent" target="_blank" rel="noopener">Microsoft: who can approve apps</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens" target="_blank" rel="noopener">Microsoft: what a password reset does and doesn't end</a></li></ul>
+<h3>QR-code phishing</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1557/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1557: Adversary-in-the-Middle</a></li><li><a href="https://attack.mitre.org/techniques/T1098/005/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1098.005: Device Registration</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-registration-mfa-sspr-combined" target="_blank" rel="noopener">Microsoft: registering MFA methods</a></li></ul>
+<h3>Evil-twin Wi-Fi</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1557/004/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1557.004: Evil Twin</a></li></ul>
+<h3>Insider data theft</h3>
+<ul><li><a href="https://attack.mitre.org/techniques/T1052/001/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1052.001: Exfiltration over USB</a></li><li><a href="https://attack.mitre.org/techniques/T1567/002/" target="_blank" rel="noopener">MITRE ATT&amp;CK T1567.002: Exfiltration to Cloud Storage</a></li></ul>
+
+<h2 id="rooms">The rooms</h2>
+<h3>Server Room</h3>
+<ul><li><a href="https://www.ibm.com/docs/en/P9ESS/p9efr/p9efr_instguidelines.htm" target="_blank" rel="noopener">IBM rack installation guidelines</a></li><li><a href="https://www.manualslib.com/manual/388820/Dell-8.html?page=8" target="_blank" rel="noopener">Dell rack installation guide</a></li><li><a href="https://docs.netapp.com/us-en/ontap-systems/platform-supplemental/42u-1280mm-power-on.html" target="_blank" rel="noopener">NetApp cabinet guide</a></li><li><a href="https://infohub.delltechnologies.com/en-us/l/dell-powerprotect-data-manager-appliance-configuration-best-practices/connect-power-cables-1/" target="_blank" rel="noopener">Dell appliance best practice</a></li><li><a href="https://www.manualslib.com/manual/2680862/Dell-E02b005.html?page=63" target="_blank" rel="noopener">Dell PowerEdge memory guidelines</a></li><li><a href="https://pubs.lenovo.com/sr665/memory_module_install_rules" target="_blank" rel="noopener">Lenovo memory rules</a></li><li><a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/computer-names" target="_blank" rel="noopener">Microsoft: Computer Names</a></li><li><a href="https://www.ncsc.gov.uk/collection/small-business-guide/backing-your-data" target="_blank" rel="noopener">NCSC Small Business Guide, Backing up your data</a></li></ul>
+<h3>IT Office</h3>
+<ul><li><a href="https://learn.microsoft.com/en-us/intune/windows-autopilot-hybrid" target="_blank" rel="noopener">Microsoft: Entra hybrid joined devices with Intune and Autopilot</a></li><li><a href="https://learn.microsoft.com/en-us/autopilot/user-driven" target="_blank" rel="noopener">Microsoft: Autopilot user-driven mode</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler" target="_blank" rel="noopener">Microsoft: Entra Connect Sync scheduler</a></li><li><a href="https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words" target="_blank" rel="noopener">NCSC: Three random words</a></li><li><a href="https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-mfa-policy" target="_blank" rel="noopener">Microsoft: MFA registration policy</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/recommendation-migrate-to-authenticator" target="_blank" rel="noopener">Microsoft: Migrate to Microsoft Authenticator</a></li><li><a href="https://learn.microsoft.com/en-us/archive/blogs/tip_of_the_day/tip-of-the-day-avoiding-common-pin-patterns-in-windows-hello" target="_blank" rel="noopener">Microsoft: Avoiding common PIN patterns in Windows Hello</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices" target="_blank" rel="noopener">Microsoft: Best practices for Microsoft Entra roles</a></li><li><a href="https://learn.microsoft.com/en-us/sharepoint/redirect-known-folders" target="_blank" rel="noopener">Microsoft: Known Folder Move</a></li><li><a href="https://www.intel.com/content/www/us/en/support/articles/000037805/graphics.html" target="_blank" rel="noopener">Intel support</a></li><li><a href="https://learn.microsoft.com/en-us/outlook/troubleshoot/profiles-and-accounts/full-access-mailbox-not-automapped-outlook-profile" target="_blank" rel="noopener">Microsoft: KB 3190323</a></li><li><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4740" target="_blank" rel="noopener">Microsoft: Event 4740</a></li><li><a href="https://www.ncsc.gov.uk/blog-post/incidents-impacting-retailers" target="_blank" rel="noopener">NCSC: Incidents impacting retailers</a></li></ul>
+
+<p class="when" style="margin-top:40px">These links go to other websites, which aren't ours. Being listed here doesn't mean anyone on this page has checked or approved Walking IT.</p>
+</main>
+<footer class="foot"><a href="../privacy/">Privacy and terms</a> · © 2026 Dean Baker. All rights reserved.</footer>
+</div>
+<script src="../shared/quirks.js"></script>
+</body>
+</html>

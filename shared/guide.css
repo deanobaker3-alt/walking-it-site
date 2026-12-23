@@ -2,19 +2,25 @@
    Created by Dean Baker. © 2026 Dean Baker. All rights reserved. */
 
 /* ---------- bottom row: What's happening (left) + Evidence (right) ---------- */
-.bot{grid-area:ev;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-height:0;min-width:0}
-.bot>.ev{grid-area:auto;min-height:0}
-#app.dia .bot{display:none}
-@media (min-width:1051px){
-  #app,#app.nolist{grid-template-rows:auto minmax(0,1fr) 300px}
-}
+.bot{grid-area:ev;display:flex;flex-direction:column;min-height:0;min-width:0;position:relative}
+.bot>.narr,.bot>.ev{flex:1;min-height:0}
+.bot>.ev,.bot.on-ev>.narr{display:none}
+.bot.on-ev>.ev{display:flex}
+#app .bot:not(.on-ev)>.ev{display:none!important}
+.bot>.ev .eh{display:none}
+.tabs{display:flex;gap:2px;align-self:stretch;margin:-9px 0 -10px -4px}
+.tabs button{display:inline-flex;align-items:center;gap:7px;padding:0 12px;min-height:42px;border-bottom:2px solid transparent;font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+.tabs b{min-width:19px;padding:0 5px;border-radius:10px;background:var(--line2);color:var(--text);font:600 11px/18px var(--mono);letter-spacing:0;text-align:center}
+.tabs .new b{background:var(--accent);color:var(--accentText);animation:nIn .35s cubic-bezier(.2,.8,.2,1)}
 .narr{display:flex;flex-direction:column;min-height:0;overflow:visible;position:relative}
-.narr .nh{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.narr .nh .sp{flex:1}
+.bot .nh{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bot .nh .sp{flex:1}
 .narr .nb{flex:1;min-height:0;overflow:auto;padding:12px 14px 12px}
-.narr .nf{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
-.narr .nf .ctrl{margin-left:auto}
-.narr #spdMenu .menu{bottom:calc(100% + 6px);top:auto;z-index:70}
+.bot .nf{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
+.bot .nf .ctrl{margin-left:auto}
+.bot #spdMenu .menu{bottom:calc(100% + 6px);top:auto;z-index:70}
 .sw2{display:inline-flex;align-items:center;gap:7px;font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:3px 2px;border-radius:6px;white-space:nowrap}
 .sw2:hover{color:var(--text)}
 .sw2 .tk{width:30px;height:17px;border-radius:17px;background:var(--line2);position:relative;flex:none;transition:background .25s}
@@ -66,9 +72,7 @@
 @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 
 @media (max-width:1050px){
-  .bot{grid-template-columns:1fr}
-  .narr{min-height:240px}
-  .narr .nf{display:none}
+  .bot .nf .ctrl{display:none}
   .narr .nb{max-height:none}
 }
 
@@ -110,8 +114,7 @@
 @media (prefers-reduced-motion:reduce){.wi-hole,.wi-bub{transition:none}.n-cont.ready{animation:none}}
 
 /* ---------- fixes after first test ---------- */
-.narr .n-go{position:sticky;bottom:-12px;margin:12px -14px -12px;padding:10px 14px 12px;background:var(--panel);border-top:1px solid var(--line);z-index:2}
-[data-theme="dark"] .narr .n-go{background:#0f172b}
+.bot .n-go{margin:0;flex-wrap:nowrap}
 .side .hd{position:relative}
 .side .hd>.wi-q{position:absolute;top:9px;right:10px;margin:0}
 .info .ph>.h{white-space:nowrap}
@@ -129,16 +132,8 @@
    3. the wide, faint glow under each trail is dropped: it cost more than it showed */
 .canvas::before,.canvas::after,#net{will-change:transform}
 .trail.glow{display:none}
-.bot>*{contain:layout}
+.bot>.narr,.bot>.ev{contain:layout}
 
-/* ---------- taller What's happening box + Why it matters ---------- */
-@media (min-width:1051px){
-  #app,#app.nolist{grid-template-rows:auto minmax(0,1fr) clamp(360px,44vh,560px)}
-}
-.n-why{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--violet) 9%,transparent);border:1px solid color-mix(in srgb,var(--violet) 35%,transparent)}
-.n-why b{display:block;font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--violet);margin-bottom:3px}
-.n-why p{margin:0;font-size:14px;line-height:1.6}
-[data-theme="light"] .n-why b{color:#5b3fc4}
 
 /* ---------- everything that moves, made smooth ----------
    Messages and camera pans run on the GPU (see wiFly and camera in each walk's app.js).
@@ -219,10 +214,10 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
 /* on a phone the map only needs the height its drawing uses, and both switches share a line */
 @media (max-width:560px){
   #app,#app.nolist,#app.dia{grid-template-rows:auto min(56vh,430px) auto auto}
-  .narr .nh{gap:6px 8px}
-  .narr .nh .sw2{letter-spacing:.3px;gap:6px}
-  .narr .nh::after{content:"";flex-basis:100%;order:1}
-  .narr .nh .sw2{order:2;margin-left:0;margin-right:10px}
+  .bot .nh{gap:6px 8px}
+  .bot .nh .sw2{letter-spacing:.3px;gap:6px}
+  .bot .nh::after{content:"";flex-basis:100%;order:1}
+  .bot .nh .sw2{order:2;margin-left:0;margin-right:10px}
 }
 
 /* evidence detail: on a phone it's a full-screen sheet, one column, so it reads properly and opens wherever you tapped */
@@ -252,3 +247,103 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
 /* severity badges: text dark enough on the bright dark-theme red, and light enough on the deep light-theme blue */
 [data-theme="dark"] :is(.sev-err,.sev-high) .badge,[data-theme="dark"] .badge:is(.sev-err,.sev-high){color:#1a0508}
 [data-theme="light"] :is(.sev-clue,.sev-low) .badge,[data-theme="light"] .badge:is(.sev-clue,.sev-low){color:#fff}
+
+/* ---------- the Defences / Fixes menu sits on top of the page and scrolls inside itself ---------- */
+#defMenu{position:static}
+#defMenu .menu{position:fixed;z-index:90;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;outline:none}
+#defMenu .menu>.kick{position:sticky;top:-6px;margin:-6px -6px 0;padding:12px 12px 8px!important;background:var(--panel);z-index:1}
+
+/* ---------- playing speed ---------- */
+#spdBtn{white-space:nowrap}
+.bot .nf{container-type:inline-size}
+@container (max-width:444px){.ctrl #spdBtn .sl{display:none}}
+.nh .dd{order:2}
+.nh #spdBtn{min-height:30px;font-size:11px}
+@media (max-width:1050px){.bot{z-index:3}.bot>.ev,.bot>.narr{min-height:0}.bot .nh{flex-wrap:wrap}.tabs{flex-basis:100%;order:-1}.bot .nh #spdMenu .menu{right:auto;left:0}}
+@media (min-width:561px) and (max-width:1050px){.bot .nh #spdMenu .menu{left:auto;right:0}}
+
+@container (max-width:760px){.bot .n-hint{display:none}}
+
+/* ---------- each tile can be dragged to the size you want, or shrunk to a slim bar ---------- */
+.rail,.grip{display:none}
+.slim{width:28px;height:28px;display:none;place-items:center;border:1px solid var(--line2);border-radius:8px;color:var(--muted);flex:none;padding:0}
+.slim:hover{color:var(--text);border-color:var(--accent);background:var(--panel2)}
+.slim .ic,.rail .ic{width:16px;height:16px}
+@media (min-width:1051px){
+  #app{--cl:min(var(--ul,290px),40vw);--cr:min(var(--ur,356px),50vw);--bh:min(var(--ub,clamp(226px,31vh,320px)),calc(100vh - 240px))}
+  #app.nolist{--cl:44px}#app.noinfo{--cr:44px}#app.botmin{--bh:auto}
+  #app,#app.nolist{grid-template-columns:var(--cl) minmax(0,1fr) var(--cr);grid-template-rows:auto minmax(0,1fr) var(--bh);column-gap:10px}
+  .slim{display:inline-grid}
+  .side .hd{position:relative}.side .hd .slim{position:absolute;right:42px;top:7px}
+  .info .ph{padding:9px 10px 9px 12px;gap:6px}.info .ph .h{letter-spacing:.3px;white-space:nowrap}.info .ph .back{padding:5px 7px;letter-spacing:0;white-space:nowrap}
+  .info .ph .slim,.info .ph .wi-q{margin-left:0}
+  #app.nolist .side,#app.noinfo .info{display:none}
+  #app.nolist .rail:not(.rr),#app.noinfo .rail.rr{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0;min-height:0;overflow:hidden;color:var(--muted);cursor:pointer}
+  .rail:not(.rr){grid-area:side}.rail.rr{grid-area:info}
+  .rail span{writing-mode:vertical-rl;font:600 12px var(--mono);letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+  .rail:hover{color:var(--text);border-color:var(--accent)}
+  .rail .ic{flex:none}
+  #app.botmin .bot{flex-direction:row;align-items:center}
+  #app.botmin .bot>.narr,#app.botmin .bot>.ev,#app.botmin .nh .sw2,#app.botmin .nh .wi-q,#app.botmin #narrGo{display:none}
+  #app.botmin .nh{flex:1;border:0}#app.botmin .nf{border:0;container-type:normal}
+  #app.botmin .tabs button{border-color:transparent}
+  .grip{display:block;position:relative;z-index:6;touch-action:none;outline-offset:-2px}
+  .grip::after{content:"";position:absolute;border-radius:3px;background:var(--line2);transition:background .15s,transform .15s}
+  .grip.gl{grid-area:side;justify-self:end;width:14px;margin-right:-12px;cursor:col-resize}
+  .grip.gr{grid-area:info;justify-self:start;width:14px;margin-left:-12px;cursor:col-resize}
+  .grip.gb{grid-area:ev;align-self:start;height:14px;margin-top:-12px;cursor:row-resize}
+  .grip.gl::after,.grip.gr::after{width:4px;height:44px;left:5px;top:calc(50% - 22px)}
+  .grip.gb::after{height:4px;width:64px;top:5px;left:calc(50% - 32px)}
+  .grip:hover::after,.grip:focus-visible::after,.resizing .grip:focus::after{background:var(--accent);transform:scale(1.15)}
+  .rs-x,.rs-x *{cursor:col-resize!important}.rs-y,.rs-y *{cursor:row-resize!important}
+  .resizing body{user-select:none}
+  .bot .nf{padding-right:var(--ps-gap,66px)}
+}
+
+/* phones: the buttons over the map drop onto a second line rather than being cut off */
+.stage-bar{flex-wrap:wrap;row-gap:6px}.stage-bar .seg{flex:none}
+@media (max-width:480px){.stage-bar .wi-q{display:none}}
+
+/* ---------- big map: the map on its own, with the story, evidence and buttons underneath ---------- */
+.bigbtn .ic,.slim .ic,.rail .ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bigbtn .ic{width:14px;height:14px}
+@media (max-width:1240px){html:not(.wi-big) .bigbtn span{display:none}.bigbtn{min-height:30px}}
+.wi-big,.wi-big body{overflow:hidden}
+.wi-big #app.dia{position:fixed;inset:0;z-index:40;height:auto;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--bh,auto);grid-template-areas:"stage" "ev";padding:10px;background:inherit}
+.wi-big #app.dia>.top,.wi-big #app.dia>.side,.wi-big #app.dia>.info,.wi-big .rail,.wi-big .grip:not(.gb){display:none!important}
+@media (max-width:1050px){
+  .wi-big #app.dia{padding:8px;height:100dvh;bottom:auto}
+  .wi-big .narr .nb{max-height:max(92px,13vh);padding-block:8px}
+  .wi-big .narr .n-kick{display:none}
+  .wi-big #gdSw,.wi-big .bot .tabs{display:none}
+  .wi-big .bot .nh,.wi-big .bot .nf{padding-block:5px}
+}
+.wi-big .ps-launch{display:none!important}
+
+/* ---------- less on screen at once: extras are one line each until you open them ---------- */
+.fold{margin:0;border-top:1px solid var(--line)}
+.box+.fold{margin-top:14px}
+.fold>summary,.n-more.n-why>summary{cursor:pointer;list-style:none;display:flex;gap:7px;align-items:center;min-height:38px;font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--violet)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"▸";transition:transform .2s;display:inline-block}
+.fold[open]>summary::before{transform:rotate(90deg)}
+.fold>summary:hover,.n-more>summary:hover{color:var(--text)}
+.fold .cnt{color:var(--muted);font-weight:400}
+.fold-in{padding:2px 0 12px}
+.gl{margin:0}.gl dt{font:600 12px var(--mono);color:var(--text);margin-top:6px}.gl dt:first-child{margin-top:0}.gl dd{margin:1px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.fold+.tech{margin-top:0}
+.n-more{padding-top:0}.n-more>summary{min-height:36px}.n-more p{margin:0 0 10px}.n-more.n-why+.n-more{margin-top:0}
+[data-theme="light"] .fold>summary,[data-theme="light"] .n-more>summary{color:#5b3fc4}
+[data-theme="light"] .fold>summary:hover,[data-theme="light"] .n-more>summary:hover{color:var(--text)}
+/* every row already says High, Medium or Low, so the colour key was saying it twice */
+.ev .legend{display:none}
+/* the story box is right next to it with the same title, so the details panel goes straight to the point */
+@media (min-width:1051px){.ihead.dup{display:none}.ihead.dup+.box{margin-top:0}}
+@media (max-width:1050px){.bot .nh::after,.bot .nh>.wi-q,.bot .nh .sp{display:none}.tabs{margin:-9px 0 0 -4px;border-bottom:1px solid var(--line)}}
+@media (min-width:1051px) and (max-width:1260px){#app.botmin #spdBtn .sl{display:none}#app.botmin .tabs button{padding:0 6px;letter-spacing:0;font-size:11.5px}#app.botmin .nh{padding-right:2px;gap:4px;flex-wrap:nowrap;min-width:0}#app.botmin .nf{padding-left:4px}}
+/* big map on a phone turned sideways: just the map and one row of buttons */
+@media (max-width:1050px) and (max-height:480px){
+  .wi-big .bot{flex-direction:row-reverse;align-items:center}
+  .wi-big .bot>.narr,.wi-big .bot>.ev{display:none!important}
+  .wi-big .bot .nh{border:0;flex:none;flex-wrap:nowrap}.wi-big .bot .nf{border:0;flex:1}
+}

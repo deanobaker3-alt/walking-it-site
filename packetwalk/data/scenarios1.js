@@ -79,15 +79,15 @@ DNS request timed out.
     timeout was 2 seconds.
 DNS request timed out.
     timeout was 2 seconds.
-*** Request to UnKnown timed-out`}]},{title:"But the internet is there",sub:"Ping by address works",ph:4,what:"The engineer pings the website's address directly and gets replies straight away. So the Wi-Fi, the gateway and the internet are all fine. Only names are broken, which points straight at DNS.",check:"Ping by IP works, ping by name fails with 'could not find host'. That split is the classic DNS fingerprint.",tech:"ICMP echo to 203.0.113.80 succeeds (TTL 54 on arrival). 'Ping request could not find host' means name resolution failed before any packet was sent.",msgs:[{from:"lap",to:"web",label:"ping 203.0.113.80",kind:"normal"},{from:"web",to:"lap",label:"Reply",kind:"data"}],cmds:{win:e`ping 203.0.113.80
+*** Request to UnKnown timed-out`}]},{title:"But the internet is there",sub:"Ping by address works",ph:4,what:"The engineer pings the website's address directly and gets replies straight away. So the Wi-Fi, the gateway and the internet are all fine. Only names are broken, which points straight at DNS.",check:"Ping by IP works, ping by name fails with 'could not find host'. That split is the classic DNS fingerprint.",tech:"ICMP echo to 203.0.113.80 succeeds (TTL 61 on arrival: it started at 64 and passed three routers). 'Ping request could not find host' means name resolution failed before any packet was sent.",msgs:[{from:"lap",to:"web",label:"ping 203.0.113.80",kind:"normal"},{from:"web",to:"lap",label:"Reply",kind:"data"}],cmds:{win:e`ping 203.0.113.80
 ping news.example`,nix:e`ping -c 4 203.0.113.80
-ping -c 4 news.example`},evidence:[{t:"10:07:15",src:"LT-SAM · ping",title:"ping 203.0.113.80: 4 replies, 0% loss",sev:"clue",kind:"cmd",fields:[["Replies","4 of 4","The route to the internet works"],["TTL","54","Counts down at each router on the way back"]],raw:e`C:\> ping 203.0.113.80
+ping -c 4 news.example`},evidence:[{t:"10:07:15",src:"LT-SAM · ping",title:"ping 203.0.113.80: 4 replies, 0% loss",sev:"clue",kind:"cmd",fields:[["Replies","4 of 4","The route to the internet works"],["TTL","61","Counts down at each router on the way back"]],raw:e`C:\> ping 203.0.113.80
 
 Pinging 203.0.113.80 with 32 bytes of data:
-Reply from 203.0.113.80: bytes=32 time=13ms TTL=54
-Reply from 203.0.113.80: bytes=32 time=13ms TTL=54
-Reply from 203.0.113.80: bytes=32 time=14ms TTL=54
-Reply from 203.0.113.80: bytes=32 time=13ms TTL=54
+Reply from 203.0.113.80: bytes=32 time=13ms TTL=61
+Reply from 203.0.113.80: bytes=32 time=13ms TTL=61
+Reply from 203.0.113.80: bytes=32 time=14ms TTL=61
+Reply from 203.0.113.80: bytes=32 time=13ms TTL=61
 
 Ping statistics for 203.0.113.80:
     Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),

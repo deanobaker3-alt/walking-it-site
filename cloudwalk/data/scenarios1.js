@@ -59,7 +59,7 @@ Leo Marsh   leo.marsh@contoso.com  True`}]},{title:"Leo signs in",sub:"Password,
 
 Result
 ------
-Success`}},{id:"licence",kind:"herring",name:"Assign him a licence in the admin centre",short:"Assign licence",at:3,desc:"Give Leo a Microsoft 365 E3 licence directly.",result:"You can't licence an account that doesn't exist. The admin centre has no Leo to pick, and Graph says the user doesn't exist.",ev:{t:"09:20:05",src:"Graph PowerShell",title:"Set-MgUserLicense: Resource 'leo.marsh@contoso.com' does not exist",sev:"warn",kind:"cmd",fields:[["Error","Request_ResourceNotFound","There's no user to licence"]],raw:e`PS C:\> Set-MgUserLicense -UserId leo.marsh@contoso.com -AddLicenses @{SkuId = $e3.SkuId} -RemoveLicenses @()
+Success`}},{id:"licence",kind:"herring",name:"Assign him a licence in the admin centre",short:"Assign licence",at:3,desc:"Give Leo a Microsoft 365 E3 licence directly.",result:"You can't license an account that doesn't exist. The admin centre has no Leo to pick, and Graph says the user doesn't exist.",ev:{t:"09:20:05",src:"Graph PowerShell",title:"Set-MgUserLicense: Resource 'leo.marsh@contoso.com' does not exist",sev:"warn",kind:"cmd",fields:[["Error","Request_ResourceNotFound","There's no user to licence"]],raw:e`PS C:\> Set-MgUserLicense -UserId leo.marsh@contoso.com -AddLicenses @{SkuId = $e3.SkuId} -RemoveLicenses @()
 Set-MgUserLicense_AssignExpanded: Resource 'leo.marsh@contoso.com' does not exist or one of its queried reference-property objects are not present.
 
 Status: 404 (NotFound)
