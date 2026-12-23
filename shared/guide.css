@@ -110,7 +110,6 @@
 
 /* ---------- Home button ---------- */
 #wiHome{text-decoration:none}
-@media (max-width:480px){#wiBtn{display:none}}
 @media (prefers-reduced-motion:reduce){.wi-hole,.wi-bub{transition:none}.n-cont.ready{animation:none}}
 
 /* ---------- fixes after first test ---------- */

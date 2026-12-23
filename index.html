@@ -372,6 +372,19 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 @media (max-width:420px){
   .tick .tw{display:none}
 }
+.top .menuBtn{position:relative;isolation:isolate;color:var(--text);border-color:color-mix(in srgb,var(--red) 70%,transparent);background:color-mix(in srgb,var(--red) 15%,var(--panel));transition:color .45s .3s,border-color .7s}
+.top .menuBtn .ic{color:var(--red);transition:color .4s .5s}
+.top .menuBtn::before,.top .menuBtn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit}
+.top .menuBtn::before{background:linear-gradient(90deg,#a81c2c,#cf2b3c 33%,#e2485a 38%,rgba(226,72,90,.35) 50%,transparent 66%) 100% 0/300% 100% no-repeat;transition:background-position .95s cubic-bezier(.45,.05,.35,1) .08s}
+.top .menuBtn::after{box-shadow:0 0 6px rgba(255,95,115,.6),0 0 18px 1px rgba(255,75,98,.5),0 0 44px 6px rgba(255,65,90,.32),inset 0 0 14px rgba(255,185,195,.28);opacity:0;transition:opacity .6s ease-out}
+.top .menuBtn:hover,.top .menuBtn:focus-visible,.top .menuBtn:active,.top .menuBtn.on{box-shadow:none;color:#fff;border-color:#ff5a6e;background:color-mix(in srgb,var(--red) 15%,var(--panel));transition:color .35s .3s,border-color .7s}
+.top .menuBtn:hover .ic,.top .menuBtn:focus-visible .ic,.top .menuBtn:active .ic,.top .menuBtn.on .ic{color:#fff;transition:color .3s .12s}
+.top .menuBtn:hover::before,.top .menuBtn:focus-visible::before,.top .menuBtn:active::before,.top .menuBtn.on::before{background-position:0 0;transition-delay:0s}
+.top .menuBtn:hover::after,.top .menuBtn:focus-visible::after,.top .menuBtn:active::after,.top .menuBtn.on::after{opacity:1;transition:opacity .8s ease-in-out .6s;animation:wiPower 3.6s 1.4s ease-in-out infinite}
+@keyframes wiPower{50%{filter:brightness(1.15);transform:scale(1.035,1.09)}}
+@media (prefers-reduced-motion:reduce){.top .menuBtn,.top .menuBtn .ic,.top .menuBtn::before,.top .menuBtn::after,.top .menuBtn:hover,.top .menuBtn:focus-visible,.top .menuBtn:active,.top .menuBtn.on,.top .menuBtn:hover .ic,.top .menuBtn:focus-visible .ic,.top .menuBtn:active .ic,.top .menuBtn.on .ic,.top .menuBtn:hover::before,.top .menuBtn:focus-visible::before,.top .menuBtn:active::before,.top .menuBtn.on::before,.top .menuBtn:hover::after,.top .menuBtn:focus-visible::after,.top .menuBtn:active::after,.top .menuBtn.on::after{transition:none;animation:none}}
+@media (max-width:640px) and (min-width:360px){.top .menuBtn .lbl{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none}.top .menuBtn{padding:0 10px;gap:6px}}
+@media (max-width:359px){.top .brand b{letter-spacing:1px;font-size:13px}.top{gap:6px}}
 @media (hover:none) and (pointer:coarse){.ni kbd,.iconbtn kbd{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
@@ -414,6 +427,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
       <h2 class="gl">Practice</h2>
       <a class="ni wi g-hdh" href="hack/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg><span class="nl">Hump Day Hack</span><kbd aria-hidden="true">H</kbd></a>
       <a class="ni wi g-news" href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg><span class="nl">What's new</span></a>
+      <a class="ni wi" href="sources/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M9 7.5h7M9 11h5"/></svg><span class="nl">Sources</span></a>
     </div>
   </nav>
   <p class="biscuit">Free, no sign-up. Your progress stays in your browser.<br>No cookies. Not even the biscuit kind.</p>
