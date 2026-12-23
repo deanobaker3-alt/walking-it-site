@@ -73,6 +73,8 @@ a{color:var(--cyan)}
 .sp{flex:1}
 .tb{display:flex;gap:8px;align-items:center}
 .iconbtn{height:36px;min-width:36px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;border:1px solid var(--line);color:var(--muted);font:600 11.5px var(--mono);letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:background .2s,border-color .2s,color .2s,transform .15s}
+a.iconbtn{text-decoration:none}
+@media (max-width:345px){.top .tb{gap:3px}.top .iconbtn{min-width:29px;padding:0 5px}.top .brand{gap:7px}.top .brand b{font-size:12px;letter-spacing:0}}
 .iconbtn:hover,.iconbtn.on{color:var(--text);border-color:var(--accent);background:var(--panel2)}
 .iconbtn:active{transform:translateY(1px) scale(.98)}
 .iconbtn .ic{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -383,6 +385,7 @@ button.aq:active{transform:scale(.99)}
   </a>
   <span class="sp"></span>
   <div class="tb">
+    <a class="iconbtn" id="homeBtn" href="/" title="Back to Walking IT"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 2.8l5.5 4.7M4 6.6v6.6h8V6.6"/></svg><span class="lbl">Walking <i class="itr">IT</i></span></a>
     <button class="iconbtn" id="howBtn" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M6.4 6.3a1.7 1.7 0 1 1 2.4 1.6c-.5.3-.8.6-.8 1.2v.4"/><circle cx="8" cy="11.4" r=".55" class="fill"/></svg><span class="lbl" id="howLbl">How to play</span></button>
     <button class="iconbtn" id="statsBtn" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13V8M8 13V3M13 13V6"/></svg><span class="lbl" id="statsLbl">Stats</span></button>
     <div class="dd"><button class="iconbtn" id="themeBtn" aria-haspopup="menu" aria-expanded="false" title="Theme (T)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6z" class="fill"/></svg><span class="lbl" id="themeLbl">Theme</span></button><div id="themeMenu"></div></div>

@@ -283,6 +283,7 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
   .rail span{writing-mode:vertical-rl;font:600 12px var(--mono);letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
   .rail:hover{color:var(--text);border-color:var(--accent)}
   .rail .ic{flex:none}
+  #menuBtn{display:none}  /* the arrow on the list does this job now; phones still need the menu button */
   #app.botmin .bot{flex-direction:row;align-items:center}
   #app.botmin .bot>.narr,#app.botmin .bot>.ev,#app.botmin .nh .sw2,#app.botmin .nh .wi-q,#app.botmin #narrGo{display:none}
   #app.botmin .nh{flex:1;border:0}#app.botmin .nf{border:0;container-type:normal}
@@ -347,3 +348,8 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
   .wi-big .bot>.narr,.wi-big .bot>.ev{display:none!important}
   .wi-big .bot .nh{border:0;flex:none;flex-wrap:nowrap}.wi-big .bot .nf{border:0;flex:1}
 }
+.n-kick+.n-story{margin-top:8px}
+.n-again{padding:9px 12px;border:1px solid var(--line2);border-radius:9px;font:600 12px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted);white-space:nowrap}.n-again:hover{color:var(--text);border-color:var(--accent)}
+.n-cont{white-space:nowrap}.n-hint[hidden]{display:none}
+@media (max-width:420px){.bot .n-go{flex-wrap:wrap}}
+@media (max-width:420px){.wi-big .n-again{display:none}}
