@@ -435,8 +435,9 @@ table.et{width:100%;border-collapse:collapse;font:12px var(--mono)}
 .toast{background:var(--panel);border:1px solid var(--line2);padding:9px 16px;border-radius:10px;font:12px var(--mono);animation:toast 2.6s ease both;pointer-events:none}
 @keyframes toast{0%{opacity:0;transform:translateY(10px)}10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 @media (max-width:1050px){
-  #app,#app.nolist,#app.dia{grid-template-columns:1fr;grid-template-rows:auto 56vh auto auto;grid-template-areas:"top" "stage" "info" "ev";height:auto;min-height:100vh;padding-bottom:70px}
+  #app,#app.nolist,#app.dia{grid-template-columns:1fr;grid-template-rows:auto 56vh auto auto;grid-template-areas:"top" "stage" "info" "ev";align-content:start;height:auto;min-height:100vh;padding-bottom:70px}
   #app.dia .info,#app.dia .ev{display:flex}
+  #narr:empty{margin-top:124px;min-height:240px} 
   .side{position:fixed;left:0;top:0;bottom:0;width:min(330px,88vw);z-index:70;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);border-radius:0}
   .side.open{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.5)}
   #app.nolist .side{display:flex}
@@ -648,6 +649,14 @@ body[data-theme="light"]{background:radial-gradient(1100px 700px at 8% -12%,rgba
 .locked .qopt{opacity:.4}
 .lens{display:block;border-radius:50%}.lens img{display:block;width:100%;height:100%;border-radius:50%}
 .ab-logo{display:block;width:min(180px,60%);height:auto;aspect-ratio:1;margin:0 auto 12px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.srl{display:flex;align-items:center;gap:10px;margin:0 8px 10px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(180deg,var(--panel2),var(--panel));color:var(--text);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.srl:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,0 6px 18px var(--glow)}
+.srl-ic{flex:none;width:34px;height:34px;padding:7px;border-radius:8px;background:var(--grid);color:var(--node);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;border:1px solid var(--line)}
+.srl-t{flex:1;display:grid;gap:1px;min-width:0}
+.srl-t b{font:600 13px var(--font);display:flex;align-items:center;gap:6px}
+.srl-t em{font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;font-style:normal;color:var(--accentText);background:var(--accent);border-radius:4px;padding:1px 5px}
+.srl-t small{font-size:12px;color:var(--muted)}
+.srl-go{color:var(--muted);font-size:16px}
 </style>
 <link rel="stylesheet" href="../shared/guide.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","isPartOf":{"@type":"WebSite","@id":"https://walkingit.com/#site","name":"Walking IT","url":"https://walkingit.com/"},"about":"Cyber security","learningResourceType":"Interactive walkthrough","educationalLevel":"Beginner","name":"Breachwalk","url":"https://walkingit.com/breachwalk/","description":"Watch real-world cyber attacks play out step by step, see the evidence a SOC analyst would see, and find the defence that breaks the chain. 15 attacks explained in plain English and mapped to MITRE ATT&CK.","image":"https://walkingit.com/breachwalk/preview.jpg","inLanguage":"en-GB","isAccessibleForFree":true,"author":{"@type":"Person","name":"Dean Baker"}}</script>
@@ -679,6 +688,7 @@ body[data-theme="light"]{background:radial-gradient(1100px 700px at 8% -12%,rgba
   <aside class="side card" id="side">
     <div class="hd"><div class="h" id="sideTitle">Attacks</div><div class="ctabs" id="ctabs"></div></div>
     <div class="alist" id="alist"></div>
+    <a class="srl" href="real-attacks/"><svg class="srl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg><span class="srl-t"><b>Real attacks <em>New</em></b><small>Five true stories. What would you do?</small></span><span class="srl-go" aria-hidden="true">→</span></a>
   </aside>
 
   <main class="stage card" id="stage">

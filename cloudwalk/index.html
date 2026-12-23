@@ -439,8 +439,9 @@ table.et{width:100%;border-collapse:collapse;font:12px var(--mono)}
 .toast{background:var(--panel);border:1px solid var(--line2);padding:9px 16px;border-radius:10px;font:12px var(--mono);animation:toast 2.6s ease both;pointer-events:none}
 @keyframes toast{0%{opacity:0;transform:translateY(10px)}10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 @media (max-width:1050px){
-  #app,#app.nolist,#app.dia{grid-template-columns:1fr;grid-template-rows:auto 56vh auto auto;grid-template-areas:"top" "stage" "info" "ev";height:auto;min-height:100vh;padding-bottom:70px}
+  #app,#app.nolist,#app.dia{grid-template-columns:1fr;grid-template-rows:auto 56vh auto auto;grid-template-areas:"top" "stage" "info" "ev";align-content:start;height:auto;min-height:100vh;padding-bottom:70px}
   #app.dia .info,#app.dia .ev{display:flex}
+  #narr:empty{margin-top:124px;min-height:240px} 
   .side{position:fixed;left:0;top:0;bottom:0;width:min(330px,88vw);z-index:70;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);border-radius:0}
   .side.open{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.5)}
   #app.nolist .side{display:flex}

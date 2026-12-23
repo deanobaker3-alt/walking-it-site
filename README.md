@@ -5,7 +5,7 @@ Real IT problems, one step at a time. Four free, interactive walks for IT new st
 - **Ticketwalk**: helpdesk tickets, from password resets to "the internet's down"
 - **Cloudwalk**: Microsoft 365 and Entra ID
 - **Packetwalk**: networking, from DNS to VPNs
-- **Breachwalk**: cyber attacks played out step by step
+- **Breachwalk**: cyber attacks played out step by step, plus five real ones
 
 Live site: https://walkingit.com/
 

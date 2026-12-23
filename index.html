@@ -244,6 +244,8 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 .bl:hover .shot img,.bl:focus-within .shot img{transform:scale(1.03)}
 .rname{margin:0;font:700 16px/1.25 var(--head);letter-spacing:1.6px;text-transform:uppercase}
 .area.g{color:var(--green)}
+.room.wide{flex-direction:row}.room.wide .shot{flex:1 1 50%;aspect-ratio:auto;min-height:230px;border-bottom:0;border-right:1px solid var(--line)}.room.wide .shot img{position:absolute;inset:0}.room.wide .tb2{flex:1 1 50%;justify-content:center}
+@media(max-width:640px){.room.wide{flex-direction:column}.room.wide .shot{flex:none;min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}}
 .room.soon{border-style:dashed;box-shadow:none}
 .room.soon .shot img{opacity:.42}
 .room.soon .cs{position:absolute;inset:0;display:grid;place-items:center}
@@ -425,6 +427,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
     </div>
     <div class="grp">
       <h2 class="gl">Practice</h2>
+      <a class="ni wi g-breach" href="breachwalk/real-attacks/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg><span class="nl">Real attacks</span><span class="new">New</span></a>
       <a class="ni wi g-hdh" href="hack/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg><span class="nl">Hump Day Hack</span><kbd aria-hidden="true">H</kbd></a>
       <a class="ni wi g-news" href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg><span class="nl">What's new</span></a>
       <a class="ni wi" href="sources/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M9 7.5h7M9 11h5"/></svg><span class="nl">Sources</span></a>
@@ -511,6 +514,19 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
           </div>
         </section>
 
+        <section class="s-real" aria-labelledby="realH">
+          <h2 class="path" id="realH"><span aria-hidden="true">~/</span>real-attacks</h2>
+          <article class="room wide card bl g-breach">
+            <span class="shot" aria-hidden="true"><img class="on-dark" src="art/real-attacks.webp" alt="" width="1680" height="1239" loading="lazy" decoding="async"><img class="on-light" src="art/real-attacks-light.webp" alt="" width="1680" height="1239" loading="lazy" decoding="async"></span>
+            <div class="tb2">
+              <div class="area g">Breachwalk</div>
+              <h3 class="rname"><a class="stretch" href="breachwalk/real-attacks/">Real attacks</a></h3>
+              <p class="tag">Five attacks that really happened, from WannaCry to M&amp;S. Make the big calls, see what would have stopped it, then read the whole story.</p>
+              <p class="meta">5 attacks · 15 decisions <span aria-hidden="true">›</span></p>
+            </div>
+          </article>
+        </section>
+
         <section class="s-rooms" aria-labelledby="roomsH">
           <h2 class="path" id="roomsH"><span aria-hidden="true">~/</span>rooms</h2>
           <div class="rooms">
@@ -563,7 +579,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
   <footer class="foot">
     <span class="fl"><span>Made by <b>Dean Baker</b> · Got an idea for a walk? DM <a href="https://x.com/WalkingITuk" target="_blank" rel="noopener">@WalkingITuk</a></span>
       <span class="soc"><a href="https://x.com/WalkingITuk" target="_blank" rel="noopener" aria-label="Spotted a mistake? Tell us on X">Spotted a mistake?</a><a href="https://x.com/WalkingITuk" target="_blank" rel="noopener" aria-label="Walking IT on X">X</a><a href="https://www.linkedin.com/company/walkingituk/" target="_blank" rel="noopener" aria-label="Walking IT on LinkedIn">LinkedIn</a></span></span>
-    <span class="fl">Free, no sign-up, no cookies, no tracking: your progress stays in your browser. Every company, person, IP address and domain in the walks is made up. Not affiliated with Microsoft, CrowdStrike, MITRE or any other vendor mentioned. © 2026 Dean Baker. All rights reserved. <a href="privacy/">Privacy and terms</a> · <a href="sources/">Sources</a></span>
+    <span class="fl">Free, no sign-up, no cookies, no tracking: your progress stays in your browser. Every company, person, IP address and domain in the walks and rooms is made up. Real attacks is about real ones. Not affiliated with Microsoft, CrowdStrike, MITRE or any other vendor mentioned. © 2026 Dean Baker. All rights reserved. <a href="privacy/">Privacy and terms</a> · <a href="sources/">Sources</a></span>
   </footer>
 </div>
 </div>
