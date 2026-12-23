@@ -74,5 +74,11 @@
   .ps-lt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
   .ps-panel{left:0;right:0;bottom:0;width:100%;height:min(82vh,calc(100vh - 40px));border-radius:16px 16px 0 0;border-bottom:0}
 }
+/* on a short laptop screen it tucks in to just the icon, so it never sits on a button, and opens up when you point at it */
+@media (min-width:641px) and (max-height:760px){
+  .ps-launch{right:12px;bottom:calc(12px + var(--ps-off));min-height:44px;height:44px}
+  .ps-launch:not(:hover):not(:focus-visible){padding:0;width:44px;justify-content:center;gap:0}
+  .ps-launch:not(:hover):not(:focus-visible) .ps-lt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
 @media (prefers-reduced-motion:reduce){.ps-panel,.ps-dots{animation:none}.ps-launch{transition:none}}
 @media print{.ps-launch,.ps-panel{display:none!important}}

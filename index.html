@@ -17,7 +17,13 @@
 <meta property="og:description" content="Real IT problems, one step at a time. Four free, interactive walks for IT new starters: Ticketwalk, Cloudwalk, Packetwalk and Breachwalk.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://walkingit.com/">
-<meta property="og:image" content="https://walkingit.com/preview.png">
+<meta property="og:image" content="https://walkingit.com/preview.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Walking IT: real IT problems, one step at a time">
+<meta name="twitter:site" content="@WalkingITuk">
+<meta name="twitter:image" content="https://walkingit.com/preview.jpg">
+<meta name="twitter:image:alt" content="Walking IT: real IT problems, one step at a time">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" type="image/png" href="shared/brand/walkingit-fav.png">
@@ -62,7 +68,9 @@
 :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 [data-theme="light"] :focus-visible{outline-color:var(--accent)}
 html{scroll-padding-top:16px}
-html,body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.55 var(--font);-webkit-font-smoothing:antialiased}
+html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="light"]){color-scheme:light}
+body{background:var(--bg)}
+html,body{margin:0;color:var(--text);font:var(--fs)/1.55 var(--font);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
 a{color:var(--cyan)}
 ::selection{background:var(--accent);color:var(--accentText)}
@@ -73,7 +81,7 @@ a{color:var(--cyan)}
 body.px-wait .app .top{visibility:visible}
 .skip{position:absolute;left:12px;top:-80px;z-index:100;padding:10px 14px;border-radius:9px;background:var(--accent);color:var(--accentText);font:600 13px var(--mono);text-decoration:none}
 .skip:focus{top:12px}
-kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;font:600 10.5px/1 var(--mono);color:var(--muted);background:var(--panel)}
+kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;font:600 11px/1 var(--mono);color:var(--muted);background:var(--panel)}
 .itr{color:var(--red);font-style:italic;font-weight:600;padding-right:1px}
 [data-theme="dark"] .itr{text-shadow:0 0 10px rgba(255,90,110,.45)}
 .lens{display:block;flex:none;border-radius:50%}
@@ -97,9 +105,9 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .ni.wi:hover,.ni.wi:focus-visible{color:var(--text);border-color:rgba(var(--g),.5);background-color:rgba(var(--g),.08);box-shadow:0 0 18px -6px rgba(var(--g),var(--ga))}
 [data-theme="light"] .ni.wi:hover,[data-theme="light"] .ni.wi:focus-visible{box-shadow:0 8px 18px -10px rgba(var(--g),var(--ga))}
 .ni.wi:hover .lens,.ni.wi:focus-visible .lens{transform:scale(1.07)}
-.ni .new{font:600 10px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--green)}
+.ni .new{font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--green)}
 .ni.soon{cursor:default}
-.ni.soon .cs{font:600 9.5px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ni.soon .cs{font:600 11px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .biscuit{margin:auto 0 -6px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:12.5px/1.55 var(--font);color:var(--muted)}
 .coffee{--g:255,181,71;--ga:.5;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px dashed var(--line2);border-radius:12px;color:var(--text);text-decoration:none;transition:border-color .25s,background-color .25s,box-shadow .25s}
 .coffee svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--amber);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -132,7 +140,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .iconbtn:active{transform:translateY(1px) scale(.98)}
 .iconbtn .ic{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .iconbtn .ic .fill{fill:currentColor;stroke:none}
-.iconbtn kbd{height:18px;min-width:18px;font-size:10px}
+.iconbtn kbd{height:18px;min-width:18px;font-size:11px}
 .menuBtn{display:none}
 .dd{position:relative}
 .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:6px;min-width:200px;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:pop .18s ease-out}
@@ -199,7 +207,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 .tick-btn:focus-visible{outline:2px solid #52d6ff}
 .feat{display:flex;flex-wrap:wrap;overflow:hidden}
 .ft{flex:1 1 340px;min-width:0;padding:24px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:11px}
-.badge{font:600 10.5px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:#d42e46;color:#fff}
+.badge{font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:#d42e46;color:#fff}
 [data-theme="light"] .badge{background:var(--red)}
 .wname{margin:0;display:flex;align-items:center;gap:11px;font:700 22px/1.2 var(--head);letter-spacing:2.5px}
 .wname i{color:var(--red);padding-right:2px}
@@ -221,7 +229,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 .tile{display:flex;flex-direction:column;overflow:hidden}
 .tile .art{aspect-ratio:3/2;border-bottom:1px solid var(--line)}
 .tb2{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
-.area{font:600 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.area{font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
 .tile .wname{font-size:17px;letter-spacing:2px}
 .tile .tag,.room .tag{font-size:14px;color:var(--muted)}
 .meta{margin:auto 0 0;padding-top:4px;font:600 12px var(--mono);color:var(--accent)}
@@ -230,6 +238,8 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 .rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .room{display:flex;flex-direction:column;overflow:hidden}
 .shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b1428;border-bottom:1px solid var(--line)}
+[data-theme="light"] .shot{background:#e6ebf3}
+[data-theme="light"] .shot .on-dark,[data-theme="dark"] .shot .on-light{display:none}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .bl:hover .shot img,.bl:focus-within .shot img{transform:scale(1.03)}
 .rname{margin:0;font:700 16px/1.25 var(--head);letter-spacing:1.6px;text-transform:uppercase}
@@ -291,7 +301,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 [data-theme="dark"] .foot a{color:#6ea8ff}
 .foot a:hover{text-decoration:underline}
 .foot .soc{display:inline-flex;gap:6px}
-.foot .soc a{padding:2px 9px;border:1px solid var(--line2);border-radius:6px;color:var(--muted)}
+.foot .soc a{display:inline-flex;align-items:center;min-height:26px;padding:2px 9px;border:1px solid var(--line2);border-radius:6px;color:var(--muted)}
 .foot .soc a:hover{color:var(--text);border-color:var(--accent);text-decoration:none}
 .scrim{position:fixed;inset:0;background:rgba(3,6,14,.6);z-index:80;display:grid;place-items:start center;padding:10vh 16px 16px;animation:fadeIn .2s both;backdrop-filter:blur(6px) saturate(1.1);-webkit-backdrop-filter:blur(6px) saturate(1.1)}
 [data-theme="light"] .scrim{background:rgba(40,36,20,.35)}
@@ -370,6 +380,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
   .cur{animation:none}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://walkingit.com/#site","name":"Walking IT","url":"https://walkingit.com/","publisher":{"@type":"Person","name":"Dean Baker"},"description":"Walking IT by Dean Baker: free, interactive walkthroughs for IT new starters. Work service desk tickets, fix Microsoft 365 and network problems, and watch cyber attacks unfold step by step, explained in plain English.","image":"https://walkingit.com/preview.jpg","inLanguage":"en-GB","isAccessibleForFree":true,"author":{"@type":"Person","name":"Dean Baker"}}</script>
 </head>
 <body data-theme="dark">
 <script src="shared/theme-early.js"></script>
@@ -415,7 +426,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
   <header class="top">
     <button class="iconbtn menuBtn" id="menuBtn" aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg><span class="lbl">Menu</span></button>
     <a class="brand" href="#top" aria-label="Walking IT home"><span class="lens" aria-hidden="true"><img src="shared/brand/walkingit-lens-128.webp" alt="" width="30" height="30"></span><b>WALKING <i>IT</i></b></a>
-    <a class="status" id="status" href="#news"><span class="dot" aria-hidden="true"></span><b>All systems operational</b><span class="st-x" id="statusX">4 walks · 39 scenarios · updated 20 Dec</span></a>
+    <a class="status" id="status" href="#news"><span class="dot" aria-hidden="true"></span><b>All systems operational</b><span class="st-x" id="statusX">4 walks · 39 scenarios · updated 23 Dec</span></a>
     <span class="sp"></span>
     <span class="shift" id="shift" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg><span id="shiftT"></span></span>
     <div class="dd" id="keysWrap"><button class="iconbtn" id="keysBtn" aria-expanded="false" aria-controls="keysBox"><kbd aria-hidden="true">?</kbd><span class="lbl">Shortcuts</span></button><div id="keysBox"></div></div>
@@ -489,7 +500,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
           <h2 class="path" id="roomsH"><span aria-hidden="true">~/</span>rooms</h2>
           <div class="rooms">
             <article class="room card bl g-room">
-              <span class="shot" aria-hidden="true"><img src="art/server-room.webp" alt="" width="1120" height="826" loading="lazy" decoding="async"></span>
+              <span class="shot" aria-hidden="true"><img class="on-dark" src="art/server-room.webp" alt="" width="1680" height="1239" loading="lazy" decoding="async"><img class="on-light" src="art/server-room-light.webp" alt="" width="1680" height="1239" loading="lazy" decoding="async"></span>
               <div class="tb2">
                 <div class="area g">Packetwalk</div>
                 <h3 class="rname"><a class="stretch" href="packetwalk/server-room/">Server Room</a></h3>
@@ -498,7 +509,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
               </div>
             </article>
             <article class="room card bl g-cloud">
-              <span class="shot" aria-hidden="true"><img src="art/it-office.webp" alt="" width="1120" height="826" loading="lazy" decoding="async"></span>
+              <span class="shot" aria-hidden="true"><img class="on-dark" src="art/it-office.webp" alt="" width="1680" height="1239" loading="lazy" decoding="async"><img class="on-light" src="art/it-office-light.webp" alt="" width="1680" height="1239" loading="lazy" decoding="async"></span>
               <div class="tb2">
                 <div class="area g">Ticketwalk × Cloudwalk</div>
                 <h3 class="rname"><a class="stretch" href="it-office/">IT Office</a></h3>

@@ -15,7 +15,7 @@
 .narr .nf{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
 .narr .nf .ctrl{margin-left:auto}
 .narr #spdMenu .menu{bottom:calc(100% + 6px);top:auto;z-index:70}
-.sw2{display:inline-flex;align-items:center;gap:7px;font:600 10.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:3px 2px;border-radius:6px;white-space:nowrap}
+.sw2{display:inline-flex;align-items:center;gap:7px;font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:3px 2px;border-radius:6px;white-space:nowrap}
 .sw2:hover{color:var(--text)}
 .sw2 .tk{width:30px;height:17px;border-radius:17px;background:var(--line2);position:relative;flex:none;transition:background .25s}
 .sw2 .tk::after{content:"";position:absolute;top:2.5px;left:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.4,1)}
@@ -24,11 +24,11 @@
 .sw2[aria-checked="true"] .tk::after{transform:translateX(12px)}
 .sw2.gd[aria-checked="true"] .tk{background:var(--amber)}
 
-.n-kick{font:600 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan)}
+.n-kick{font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan)}
 .n-ttl{font:700 16px var(--head);letter-spacing:.4px;margin:3px 0 8px;text-transform:uppercase}
 .n-story{font-size:15px;line-height:1.6;margin:0}
 .n-story.grand{font-size:16px;line-height:1.65}
-.n-badge{display:inline-flex;align-items:center;gap:6px;font:600 10px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:5px;background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber);margin-left:8px;vertical-align:2px}
+.n-badge{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:5px;background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber);margin-left:8px;vertical-align:2px}
 [data-theme="light"] .n-badge{color:#9a6200}
 .n-msgs{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
 .n-msgs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 9px;align-items:start;font:12.5px var(--mono);animation:nIn .35s cubic-bezier(.2,.8,.2,1) both}
@@ -42,7 +42,7 @@
 @keyframes nIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes nPulse{50%{transform:scale(1.6);opacity:.5}}
 .n-note{border-radius:8px;padding:8px 10px;margin:10px 0 0;font-size:13.5px;line-height:1.5}
-.n-note b{display:block;font:600 10px var(--mono);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2px}
+.n-note b{display:block;font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:2px}
 .n-note.good{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.45)}.n-note.good b{color:var(--green)}
 .n-note.warn{background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.45)}.n-note.warn b{color:var(--amber)}
 .n-note.bad{background:rgba(255,90,110,.1);border:1px solid rgba(255,90,110,.45)}.n-note.bad b{color:var(--red)}
@@ -53,7 +53,7 @@
 .n-more>summary::before{content:"▸";transition:transform .2s;display:inline-block}
 .n-more[open]>summary::before{transform:rotate(90deg)}
 .n-more p{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--text)}
-.n-more p.lab{font:600 10px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.n-more p.lab{font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-top:10px}
 .n-go{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .n-cont{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:9px;background:var(--accent);color:var(--accentText);border:1px solid var(--accent);font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase;transition:transform .15s,box-shadow .25s,filter .2s}
 [data-theme="dark"] .n-cont,[data-theme="light"] .n-cont{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px -6px color-mix(in srgb,var(--accent) 80%,transparent)}
@@ -92,8 +92,8 @@
 [data-theme="light"] .wi-hole{box-shadow:0 0 0 9999px rgba(19,34,59,.55)}
 
 .wi-bub{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:16px 18px 14px;box-shadow:0 30px 80px rgba(0,0,0,.55);transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1);color:var(--text)}
-.wi-bub .k{font:600 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan)}
-.wi-bub h3{margin:4px 0 6px;font:700 17px var(--head);letter-spacing:.4px;text-transform:uppercase}
+.wi-bub .k{font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan)}
+.wi-bub h2{margin:4px 0 6px;font:700 17px var(--head);letter-spacing:.4px;text-transform:uppercase}
 .wi-bub p{margin:0;font-size:14.5px;line-height:1.55}
 .wi-bub .row{display:flex;align-items:center;gap:8px;margin-top:14px}
 .wi-bub .row .sp{flex:1}
@@ -136,7 +136,7 @@
   #app,#app.nolist{grid-template-rows:auto minmax(0,1fr) clamp(360px,44vh,560px)}
 }
 .n-why{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--violet) 9%,transparent);border:1px solid color-mix(in srgb,var(--violet) 35%,transparent)}
-.n-why b{display:block;font:600 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--violet);margin-bottom:3px}
+.n-why b{display:block;font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--violet);margin-bottom:3px}
 .n-why p{margin:0;font-size:14px;line-height:1.6}
 [data-theme="light"] .n-why b{color:#5b3fc4}
 
@@ -184,3 +184,71 @@
   .node.focus .halo .ring,.node.comp.focus .halo .ring,.node.comp .halo .ring{animation:none!important;opacity:.6}
   .n-msgs li.now i,.n-cont.ready,.n-cont.ready::after,.n-wait::after,.linkglow.live,.tile.on::after{animation:none!important}
 }
+
+/* ---------- December 2026 tidy-up, all four walks ---------- */
+/* the page background belongs to the body, so it runs the full height on phones in both themes */
+html{background:transparent}
+html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="light"]){color-scheme:light}
+.wi-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.nojs{padding:20px;font-size:16px}
+/* panel headings: one line each, and buttons big enough to tap */
+.info .ph{gap:8px}
+.info .ph .back{white-space:nowrap;flex:none}
+.info .ph>span:last-child{min-width:0}
+.info .ph .chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:.2px}
+.back,.sw2{min-height:24px}
+.back{display:inline-flex;align-items:center;gap:5px}
+.anabtn{justify-content:center}
+.anabtn .em{font-size:15px;line-height:1}
+/* evidence: the event is what matters, so it always fits. Tight columns in a narrow panel, stacked cards on a phone */
+.etable{container-type:inline-size}
+@container (max-width:640px){
+  .et td,.et th{padding-left:8px;padding-right:8px}
+  .et td:nth-child(3){white-space:normal;min-width:96px}
+  .et td.ev-t{min-width:150px;overflow-wrap:anywhere}
+}
+@container (max-width:450px){
+  table.et,.et tbody{display:block}
+  .et thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .et tbody tr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:3px 9px;align-items:center;padding:9px 12px 10px;border-bottom:1px solid var(--line);box-shadow:inset 3px 0 0 var(--rail,transparent)}
+  .et tbody td{padding:0;border:0;min-width:0}
+  .et tbody tr td:first-child{box-shadow:none}
+  .et td:nth-child(3){color:var(--muted);min-width:0;overflow-wrap:anywhere}
+  .et td.ev-t{grid-column:1/-1;grid-row:2;min-width:0;font-size:13px;line-height:1.5}
+}
+/* on a phone the map only needs the height its drawing uses, and both switches share a line */
+@media (max-width:560px){
+  #app,#app.nolist,#app.dia{grid-template-rows:auto min(56vh,430px) auto auto}
+  .narr .nh{gap:6px 8px}
+  .narr .nh .sw2{letter-spacing:.3px;gap:6px}
+  .narr .nh::after{content:"";flex-basis:100%;order:1}
+  .narr .nh .sw2{order:2;margin-left:0;margin-right:10px}
+}
+
+/* evidence detail: on a phone it's a full-screen sheet, one column, so it reads properly and opens wherever you tapped */
+.insp .ih .iconbtn{flex:none}
+.insp .fld .fn{overflow-wrap:anywhere}
+.hit{margin:8px 0 2px}.hit .chip{letter-spacing:.3px;text-transform:none;line-height:1.45;background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent)}.hit .chip b{font-weight:700}
+@media (max-width:760px){
+  .insp{position:fixed;inset:10px;z-index:80;border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 0 0 100vmax rgba(5,9,18,.62),0 20px 50px rgba(0,0,0,.4)}
+  .insp .ih{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .insp .ih .badge{margin-right:auto}
+  .insp .it{order:2;flex:1 0 100%}
+  .insp .it b{white-space:normal;font-size:14px;line-height:1.4}
+  .insp .ib{overscroll-behavior:contain}
+}
+/* inside, the layout follows the panel's own width, so it also reads well on a small laptop */
+.insp{container-type:inline-size}
+@container (max-width:620px){
+  .insp .ib{grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 12px 20px}
+}
+@container (max-width:400px){
+  .insp .fld{grid-template-columns:minmax(0,1fr);gap:2px}
+  .insp .fld .fm{grid-column:1}
+  .insp .fld .fv{font-size:13px;overflow-wrap:anywhere;word-break:normal}
+  .insp pre.raw{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.insp{animation:none}}
+/* severity badges: text dark enough on the bright dark-theme red, and light enough on the deep light-theme blue */
+[data-theme="dark"] :is(.sev-err,.sev-high) .badge,[data-theme="dark"] .badge:is(.sev-err,.sev-high){color:#1a0508}
+[data-theme="light"] :is(.sev-clue,.sev-low) .badge,[data-theme="light"] .badge:is(.sev-clue,.sev-low){color:#fff}

@@ -17,7 +17,13 @@
 <meta property="og:description" content="Follow real Microsoft 365 problems step by step, see what an admin would see, and find the fix that actually works. Explained in plain English.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://walkingit.com/cloudwalk/">
-<meta property="og:image" content="https://walkingit.com/preview.png">
+<meta property="og:image" content="https://walkingit.com/cloudwalk/preview.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Cloudwalk: follow real Microsoft 365 problems step by step">
+<meta name="twitter:site" content="@WalkingITuk">
+<meta name="twitter:image" content="https://walkingit.com/cloudwalk/preview.jpg">
+<meta name="twitter:image:alt" content="Cloudwalk: follow real Microsoft 365 problems step by step">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" type="image/png" href="../shared/brand/cloudwalk-fav.png">
@@ -71,7 +77,7 @@ kbd{font:11px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;
 .iconbtn .ic{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .iconbtn .ic .fill{fill:currentColor;stroke:none}
 .kc{display:flex;flex-direction:column;gap:3px;min-width:0}
-.kc .lab{display:flex;justify-content:space-between;gap:10px;font:10px var(--mono);color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+.kc .lab{display:flex;justify-content:space-between;gap:10px;font:11px var(--mono);color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
 .kc .lab b{color:var(--text);font-weight:600}
 .tiles{display:flex;gap:4px}
 .tile{width:26px;height:22px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;font:11px var(--mono);color:var(--dim);transition:all .35s cubic-bezier(.2,.8,.2,1)}
@@ -104,7 +110,7 @@ kbd{font:11px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;
 .srl-ic{flex:none;width:34px;height:34px;padding:7px;border-radius:8px;background:var(--grid);color:var(--node);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;border:1px solid var(--line)}
 .srl-t{flex:1;display:grid;gap:1px;min-width:0}
 .srl-t b{font:600 13px var(--font);display:flex;align-items:center;gap:6px}
-.srl-t em{font:600 9.5px var(--mono);letter-spacing:1px;text-transform:uppercase;font-style:normal;color:var(--accentText);background:var(--accent);border-radius:4px;padding:1px 5px}
+.srl-t em{font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;font-style:normal;color:var(--accentText);background:var(--accent);border-radius:4px;padding:1px 5px}
 .srl-t small{font-size:12px;color:var(--muted)}
 .srl-go{color:var(--muted);font-size:16px}
 .aitem{border-radius:8px;margin-bottom:4px;border:1px solid transparent;transition:background .2s,border-color .2s}
@@ -123,7 +129,7 @@ kbd{font:11px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;
 @keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .steps li{display:flex;gap:9px;align-items:flex-start;padding:5px 6px;border-radius:6px;cursor:pointer;transition:background .2s}
 .steps li:hover{background:var(--panel2)}
-.steps .n{width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);flex:none;display:grid;place-items:center;font:10px var(--mono);color:var(--muted);transition:all .3s}
+.steps .n{width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);flex:none;display:grid;place-items:center;font:11px var(--mono);color:var(--muted);transition:all .3s}
 .steps li.done .n{background:var(--green);border-color:var(--green);color:#04130c}
 .steps li.just .n{animation:tick .35s ease-out}
 .steps li.cur .n{background:var(--accent);border-color:var(--accent);color:var(--accentText);box-shadow:0 0 0 4px var(--glow)}
@@ -140,7 +146,7 @@ kbd{font:11px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;
 .seg button.on{background:var(--accent);color:var(--accentText)}
 .defbtn{display:flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font:11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);transition:all .2s}
 .defbtn:hover{border-color:var(--green);color:var(--text)}
-.defbtn b{background:var(--green);color:#04130c;border-radius:10px;padding:0 6px;font-size:10px}
+.defbtn b{background:var(--green);color:#04130c;border-radius:10px;padding:0 6px;font-size:11px}
 .canvas{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse 90% 70% at 50% 42%,var(--panel2),var(--panel) 75%)}
 .canvas::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:repeating-linear-gradient(63.43deg,var(--grid) 0 1px,transparent 1px 30px),repeating-linear-gradient(-63.43deg,var(--grid) 0 1px,transparent 1px 30px);
@@ -306,7 +312,7 @@ text.s-bad,text.s-normal,text.s-data,text.s-fix{stroke:var(--panel)}
 .insp{position:absolute;inset:0;z-index:8;background:var(--panel);display:flex;flex-direction:column;animation:inspIn .35s cubic-bezier(.2,.9,.3,1) both}
 @keyframes inspIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .insp .ih{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
-.badge{font:600 10px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.badge{font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:5px;white-space:nowrap}
 .sev-err .badge,.badge.sev-err{background:var(--red);color:#fff}
 .sev-warn .badge,.badge.sev-warn{background:var(--amber);color:#1c1300}
 .sev-clue .badge,.badge.sev-clue{background:var(--cyan);color:#001a24}
@@ -318,7 +324,7 @@ text.s-bad,text.s-normal,text.s-data,text.s-fix{stroke:var(--panel)}
 .insp .ib{overflow:auto;padding:12px 16px 18px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
 .insp .ib.one{grid-template-columns:1fr}
 .where{font:11.5px var(--mono);color:var(--muted);margin-bottom:10px}
-.layers{display:flex;height:22px;border-radius:5px;overflow:hidden;margin-bottom:12px;font:10px var(--mono)}
+.layers{display:flex;height:22px;border-radius:5px;overflow:hidden;margin-bottom:12px;font:11px var(--mono)}
 .layers div{display:flex;align-items:center;justify-content:space-between;padding:0 6px;color:#04101f;font-weight:600}
 .grp{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}
 .grp .gh{padding:7px 10px;background:var(--panel2);font:600 12px var(--mono);display:flex;justify-content:space-between;gap:10px}
@@ -334,28 +340,28 @@ pre.raw{margin:0;background:#060a14;color:#cfe0ff;border:1px solid var(--line);b
 .hex .o{color:var(--dim)}.hex .a{color:var(--muted)}
 .info{grid-area:info;overflow:auto;display:flex;flex-direction:column}
 .info .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
-.back{font:10.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.back{font:11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
 .back:hover{color:var(--text);border-color:var(--accent)}
 .ib2{padding:14px 16px 18px}
 .fx-in{animation:fxIn .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes fxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.kick{font:600 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan)}
+.kick{font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan)}
 .ttl{font:700 22px var(--head);margin:4px 0 0;letter-spacing:.5px;text-transform:uppercase}
 .subt{color:var(--muted);margin:2px 0 10px;font-size:13.5px}
 .para{margin:0 0 12px;font-size:13.5px;line-height:1.6}
 .kv{display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--line);margin:8px 0 4px}
 .kv span{padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px}
-.kv span:nth-child(odd){font:600 10.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding-right:14px}
-.chip{display:inline-block;font:600 10px var(--mono);letter-spacing:1px;padding:3px 8px;border-radius:5px;text-transform:uppercase}
+.kv span:nth-child(odd){font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding-right:14px}
+.chip{display:inline-block;font:600 11px var(--mono);letter-spacing:1px;padding:3px 8px;border-radius:5px;text-transform:uppercase}
 .chip.crit{background:var(--red);color:#fff}.chip.high{background:var(--amber);color:#1c1300}
 .mcard{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;display:flex;gap:10px;align-items:flex-start;transition:opacity .3s,border-color .3s}
 .mcard.pending{opacity:.68}
-.mcard .mt{font:600 10px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:4px;flex:none;white-space:nowrap}
+.mcard .mt{font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:4px;flex:none;white-space:nowrap}
 .mcard .ml{font:12px var(--mono)}
-.mcard .ml small{display:block;color:var(--muted);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
+.mcard .ml small{display:block;color:var(--muted);font-size:11px;letter-spacing:.6px;text-transform:uppercase}
 .mt.k-bad{background:var(--red);color:#1a0508}[data-theme="light"] .mt.k-bad{background:#b3243a;color:#fff}[data-theme="light"] .mt.k-normal{color:#fff}.mt.k-normal{background:var(--node);color:#04101f}.mt.k-data{background:var(--amber);color:#1c1300}.mt.k-fix{background:var(--green);color:#04130c}
 .box{border-radius:8px;padding:10px 12px;margin:12px 0;font-size:13px;line-height:1.55}
-.box b.h2{display:block;font:600 10px var(--mono);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
+.box b.h2{display:block;font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
 .box.see{background:rgba(82,214,255,.08);border:1px solid rgba(82,214,255,.35)}
 .box.see b.h2{color:var(--cyan)}
 .box.good{background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.45)}
@@ -363,11 +369,11 @@ pre.raw{margin:0;background:#060a14;color:#cfe0ff;border:1px solid var(--line);b
 .box.bad{background:rgba(255,90,110,.1);border:1px solid rgba(255,90,110,.45)}
 .box.bad b.h2{color:var(--red)}
 .plain{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:0 8px 8px 0;padding:10px 12px;margin:10px 0 4px}
-.plain b.h2{display:block;font:600 10px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.plain b.h2{display:block;font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .plain p{margin:0;font-size:14.5px;line-height:1.6}
 [data-theme="light"] .plain p{color:var(--text)}
 .gloss{margin:12px 0 4px;border:1px dashed var(--line2);border-radius:8px;padding:9px 12px}
-.gloss b.h2{display:block;font:600 10px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--violet);margin-bottom:4px}
+.gloss b.h2{display:block;font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--violet);margin-bottom:4px}
 .gloss dl{margin:0}.gloss dt{font:600 12px var(--mono);color:var(--text);margin-top:6px}.gloss dd{margin:1px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
 .tech{margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px}
 .tech>summary{cursor:pointer;font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);list-style:none;display:flex;gap:6px;align-items:center}
@@ -387,7 +393,7 @@ pre.raw{margin:0;background:#060a14;color:#cfe0ff;border:1px solid var(--line);b
 .def.on .tg{background:var(--green)}.def.on .tg::after{transform:translateX(14px)}
 .def .dn{font:600 12.5px var(--mono);display:block}
 .def .dd2{font-size:12px;color:var(--muted);display:block}
-.def .dat{font:10px var(--mono);color:var(--green);letter-spacing:.8px;text-transform:uppercase}
+.def .dat{font:11px var(--mono);color:var(--green);letter-spacing:.8px;text-transform:uppercase}
 .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:8px 14px;border-radius:8px;border:1px solid var(--line2);font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase;transition:all .2s}
 .btn:hover{border-color:var(--accent)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accentText)}
@@ -407,7 +413,7 @@ pre.raw{margin:0;background:#060a14;color:#cfe0ff;border:1px solid var(--line);b
 .cbtn:disabled{opacity:.35;cursor:not-allowed}
 .etable{overflow:auto;flex:1}
 table.et{width:100%;border-collapse:collapse;font:12px var(--mono)}
-.et th{position:sticky;top:0;background:var(--panel);text-align:left;font:600 10px var(--mono);letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;padding:7px 10px;border-bottom:1px solid var(--line)}
+.et th{position:sticky;top:0;background:var(--panel);text-align:left;font:600 11px var(--mono);letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;padding:7px 10px;border-bottom:1px solid var(--line)}
 .et td{padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .et td.ev-t{white-space:normal;min-width:260px}
 .et tr{cursor:pointer;transition:background .2s}
@@ -415,7 +421,7 @@ table.et{width:100%;border-collapse:collapse;font:12px var(--mono)}
 .et tr.new{animation:rowIn .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rowIn{0%{opacity:0;transform:translateX(-14px);background:var(--glow)}60%{opacity:1;background:var(--glow)}100%{transform:none;background:transparent}}
 .et .sn{color:var(--dim)}
-.et .badge{font-size:9px}
+.et .badge{font-size:11px}
 .empty{padding:16px;color:var(--dim);font:12px var(--mono)}
 .scrim{position:fixed;inset:0;background:rgba(3,6,14,.6);z-index:80;display:grid;place-items:start center;padding:10vh 16px 16px;animation:fadeIn .2s both}
 .modal{background:var(--panel);border:1px solid var(--line2);border-radius:14px;width:min(640px,100%);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .25s ease-out both;overflow:hidden}
@@ -427,7 +433,7 @@ table.et{width:100%;border-collapse:collapse;font:12px var(--mono)}
 .pres .pk{font:600 11px var(--mono);color:var(--red);min-width:120px;flex:none}
 .pres .pt{font:600 12.5px var(--mono)}.pres .pd{color:var(--muted);font-size:12.5px}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:14px 18px 18px}
-.keys h4{grid-column:span 1;margin:10px 0 4px;font:600 10.5px var(--mono);letter-spacing:1.2px;color:var(--muted);text-transform:uppercase}
+.keys h4{grid-column:span 1;margin:10px 0 4px;font:600 11px var(--mono);letter-spacing:1.2px;color:var(--muted);text-transform:uppercase}
 .keys div{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0}
 #toasts{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:85;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 .toast{background:var(--panel);border:1px solid var(--line2);padding:9px 16px;border-radius:10px;font:12px var(--mono);animation:toast 2.6s ease both;pointer-events:none}
@@ -513,7 +519,7 @@ table.et{width:100%;border-collapse:collapse;font:12px var(--mono)}
 .qopt.bad{border-color:var(--red);background:rgba(255,90,110,.13);animation:popBad .4s ease-out}
 @keyframes popOk{40%{transform:scale(1.03)}}
 @keyframes popBad{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.qopt .qx{float:right;font:10.5px var(--mono);color:var(--muted);margin-left:8px}
+.qopt .qx{float:right;font:11px var(--mono);color:var(--muted);margin-left:8px}
 .qbox{border:1px solid var(--line);border-radius:8px;margin:12px 0;overflow:hidden}
 .qbox summary{cursor:pointer;padding:9px 12px;font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--violet);list-style:none}
 .qbox summary::-webkit-details-marker{display:none}
@@ -554,7 +560,7 @@ pre.q{margin:0 12px;background:#060a14;color:#cfe0ff;border:1px solid var(--line
   body.printing .rcard{margin:0;padding:0}
 }
 @media (max-width:1050px){
-  .anabtn span{display:none}
+  .anabtn #anaLbl{display:none}
   #keysBtn{display:none}
   .anabtn{padding:0 9px}
   .case-b{grid-template-columns:1fr}
@@ -698,10 +704,12 @@ body[data-theme="light"]{background:radial-gradient(1100px 700px at 8% -12%,rgba
 .ab-logo{display:block;width:min(180px,60%);height:auto;aspect-ratio:1;margin:0 auto 12px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 </style>
 <link rel="stylesheet" href="../shared/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","isPartOf":{"@type":"WebSite","@id":"https://walkingit.com/#site","name":"Walking IT","url":"https://walkingit.com/"},"about":"Microsoft 365 and Entra ID","learningResourceType":"Interactive walkthrough","educationalLevel":"Beginner","name":"Cloudwalk","url":"https://walkingit.com/cloudwalk/","description":"Follow real Microsoft 365 and Entra ID problems step by step, the way an M365 admin would: see the sign-in logs, audit logs and PowerShell output, try the fixes (including the ones people wrongly try first) and learn which one works. Explained in plain English.","image":"https://walkingit.com/cloudwalk/preview.jpg","inLanguage":"en-GB","isAccessibleForFree":true,"author":{"@type":"Person","name":"Dean Baker"}}</script>
 </head>
 <body data-theme="dark">
 <script src="../shared/theme-early.js" data-legacy="cloudwalk:theme"></script>
 <div id="app">
+  <noscript><p class="nojs">This walk needs JavaScript to run. It's free, with no account and no tracking.</p></noscript>
   <header class="top card">
     <button class="iconbtn" id="menuBtn" title="Ticket list (L)" aria-label="Ticket list"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
     <div class="brand">
@@ -711,7 +719,7 @@ body[data-theme="light"]{background:radial-gradient(1100px 700px at 8% -12%,rgba
     <div class="kc"><div class="lab"><span>Journey</span><b id="kcName">—</b></div><div class="tiles" id="tiles"></div></div>
     <div class="sp"></div>
     <div class="hud" id="hud"></div>
-    <button class="anabtn" id="anaBtn" title="Diagnose mode (A)">🩺 <span id="anaLbl">Diagnose</span></button>
+    <button class="anabtn" id="anaBtn" title="Diagnose mode (A)"><span class="em" aria-hidden="true">🩺</span> <span id="anaLbl">Diagnose</span></button>
     <button class="search" id="searchBtn" title="Search (Ctrl K)"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4l3.4 3.4"/></svg><span class="lbl">Search tickets</span> <kbd>Ctrl K</kbd></button>
     <div class="tb">
       <button class="iconbtn hide-m" id="diaBtn" title="Diagram only (D)" aria-label="Diagram only"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><rect x="5.5" y="5.5" width="5" height="5" rx=".5" class="fill"/></svg></button>
@@ -729,6 +737,7 @@ body[data-theme="light"]{background:radial-gradient(1100px 700px at 8% -12%,rgba
   </aside>
 
   <main class="stage card" id="stage">
+    <h1 class="wi-sr">Cloudwalk: follow real Microsoft 365 problems step by step</h1>
     <div class="stage-bar">
       <div class="seg"><button id="vNet" class="on">⬡ Map</button><button id="vSeq">≡ Sequence</button></div>
       <span class="sp"></span>
@@ -743,11 +752,11 @@ body[data-theme="light"]{background:radial-gradient(1100px 700px at 8% -12%,rgba
     </div>
   </main>
 
-  <section class="info card" id="info"></section>
+  <section class="info card" id="info" aria-label="Details"></section>
 
   <div class="bot">
   <section class="narr card" id="narr" aria-label="What's happening"></section>
-  <section class="ev card">
+  <section class="ev card" aria-labelledby="evTitle">
     <div class="eh">
       <span class="h" id="evTitle">Evidence</span>
       <div class="legend"><span><i style="background:var(--red)"></i>Error</span><span><i style="background:var(--amber)"></i>Warning</span><span><i style="background:var(--cyan)"></i>Clue</span><span><i style="background:var(--line2)"></i>Info</span><span><i style="background:var(--green)"></i>OK</span></div>
@@ -760,7 +769,7 @@ body[data-theme="light"]{background:radial-gradient(1100px 700px at 8% -12%,rgba
         <button class="cbtn" id="resetBtn" title="Reset">↺</button>
       </div>
     </div>
-    <div class="etable" id="etable" tabindex="0" role="region" aria-label="Evidence"></div>
+    <div class="etable" id="etable" tabindex="0" role="region" aria-label="Evidence rows"></div>
   </section>
   </div>
 </div>

@@ -15,7 +15,13 @@
 <meta property="og:description" content="Build a rack server yourself, step by step: memory, disks, rack, power, network, RAID, IP and DNS. Then break it and fix it. Free, in plain English.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://walkingit.com/packetwalk/server-room/">
-<meta property="og:image" content="https://walkingit.com/packetwalk/server-room/preview.png">
+<meta property="og:image" content="https://walkingit.com/packetwalk/server-room/preview.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Server Room: build the office server, then break it and fix it">
+<meta name="twitter:site" content="@WalkingITuk">
+<meta name="twitter:image" content="https://walkingit.com/packetwalk/server-room/preview.jpg">
+<meta name="twitter:image:alt" content="Server Room: build the office server, then break it and fix it">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1324">
 <link rel="icon" type="image/png" href="../../shared/brand/packetwalk-fav.png">
@@ -46,7 +52,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
 .by i,.itr{color:var(--red);font-style:normal;font-weight:700}
 .tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 12px 5px 9px}
 .tag svg{width:16px;height:16px;color:var(--blue)}
-.tag em{font:500 10px "IBM Plex Mono",monospace;letter-spacing:1px;text-transform:uppercase;font-style:normal;color:var(--amber);border-left:1px solid var(--line);padding-left:7px}
+.tag em{font:500 11px "IBM Plex Mono",monospace;letter-spacing:1px;text-transform:uppercase;font-style:normal;color:var(--amber);border-left:1px solid var(--line);padding-left:7px}
 header .sp{flex:1}
 .hbar{display:flex;gap:8px}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -56,9 +62,9 @@ header .sp{flex:1}
 .hb[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
 .hb.help{background:linear-gradient(180deg,light-dark(#2a70e6,#82b5ff),var(--blue));border-color:var(--blue);color:light-dark(#fff,#08101f);font-weight:700;box-shadow:0 4px 14px light-dark(rgba(31,99,214,.3),rgba(106,166,255,.3))}
 @media(max-width:720px){header .tag{display:none}}
-@media(max-width:560px){header{gap:10px;padding:10px 14px}.logo{width:38px;height:38px}.wm{font-size:18px}.by{font-size:9px;letter-spacing:.5px}.hbar{gap:6px}.hb{padding:0 10px}
+@media(max-width:560px){header{gap:10px;padding:10px 14px}.logo{width:38px;height:38px}.wm{font-size:18px}.by{font-size:11px;letter-spacing:0}.hbar{gap:6px}.hb{padding:0 10px}
   .hb .l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
-@media(max-width:380px){header{padding:10px;gap:7px}.brand{gap:8px}.logo{width:32px;height:32px}.wm{font-size:15.5px}.by{font-size:8px;letter-spacing:.3px}.hbar{gap:5px}.hb{min-width:40px;padding:0 8px}.hb.help{gap:5px}}
+@media(max-width:380px){header{padding:10px;gap:7px}.brand{gap:8px}.logo{width:32px;height:32px}.wm{font-size:15.5px}.by{font-size:10px;letter-spacing:0}.hbar{gap:5px}.hb{min-width:40px;padding:0 8px}.hb.help{gap:5px}}
 @media(max-width:360px){.hb .hl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.logo{width:30px;height:30px}.wm{font-size:15px}}
 .badge{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:0 6px}
 .badge[hidden]{display:none}
@@ -180,7 +186,7 @@ main{max-width:1320px;margin:0 auto;padding:18px max(3vw,16px) 8px;display:grid;
 .mbtn{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);display:grid;grid-template-columns:auto 1fr;gap:3px 12px;min-height:44px;transition:border-color .15s}
 .mbtn:hover{border-color:var(--blue)}
 .mbtn .ic{grid-row:span 3;width:38px;height:38px;padding:8px;border-radius:11px;background:light-dark(rgba(31,99,214,.1),rgba(106,166,255,.14));color:var(--blue)}
-.mbtn .mt{font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--amber)}
+.mbtn .mt{font:600 11px "IBM Plex Mono",monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--amber)}
 .mbtn span{font-size:14px;color:var(--muted)}
 .mbtn[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
 .mfail{color:var(--red);font-weight:600;margin:10px 0 0}
@@ -210,6 +216,7 @@ form.dhcp .grid4 input{opacity:.6}
 .jr li.ok{border-color:var(--green);color:var(--green)}.jr li.bad{border-color:var(--red);color:var(--red);font-weight:700}
 .cbar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
 .cbar b{font-size:16px}
+.cbar .mini{flex:none}
 .cpad{padding:14px}
 .toast b{color:var(--ink)}
 aside.side{display:flex;flex-direction:column;gap:14px}
@@ -328,7 +335,7 @@ footer a{color:var(--blue)}
   .stage>svg.room{background:none}
 }
 @container (min-width:760px){
-  .cwrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start}
+  .cwrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;background:light-dark(#cfd8e5,#0f1830)}
   .cleft{position:sticky;top:12px}
   .cleft .desk{padding:18px 14px 0}
   .cleft .screen{font-size:13px}
@@ -336,6 +343,7 @@ footer a{color:var(--blue)}
   .cright #raidBox:empty+#reportBox>:first-child{margin-top:0!important}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","isPartOf":{"@type":"WebSite","@id":"https://walkingit.com/#site","name":"Walking IT","url":"https://walkingit.com/"},"about":"Server hardware","learningResourceType":"Interactive walkthrough","educationalLevel":"Beginner","name":"Server Room","url":"https://walkingit.com/packetwalk/server-room/","description":"Walk round a server room and build a rack server yourself: fit the memory and disks, rack it, wire the power and network, set up RAID, give it a name and an address, then break it and fix it. Free, explained in plain English.","image":"https://walkingit.com/packetwalk/server-room/preview.jpg","inLanguage":"en-GB","isAccessibleForFree":true,"author":{"@type":"Person","name":"Dean Baker"}}</script>
 </head>
 <body>
 
