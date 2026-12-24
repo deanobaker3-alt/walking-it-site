@@ -82,3 +82,5 @@
 }
 @media (prefers-reduced-motion:reduce){.ps-panel,.ps-dots{animation:none}.ps-launch{transition:none}}
 @media print{.ps-launch,.ps-panel{display:none!important}}
+/* a calm look for the messages that matter most */
+.ps-msg.ps-care{padding:11px 13px;border-radius:12px 12px 12px 4px;background:var(--psb2);border:1px solid var(--psl);line-height:1.55}.ps-msg.ps-care>p:first-child:not(.ps-rel){padding:0;background:none;border:0;border-radius:0}.ps-msg.ps-care p{margin:0 0 9px}.ps-msg.ps-care p:last-child{margin:0}.ps-msg.ps-care a{font-weight:700;white-space:nowrap;text-decoration:underline}
