@@ -261,6 +261,9 @@ html{scroll-padding-bottom:96px}.box{overflow:clip}
 .flick>.box:first-child{position:sticky;top:0;z-index:4;margin-inline:-14px;border-radius:0 0 16px 16px;border-top:0}.flick .when{padding:8px 16px}.flick .st svg.scene{height:25vh}.flick .say{padding:9px 16px 11px}.flick .say h2{display:none}.flick .say p{font-size:15px;line-height:1.4}html:has(.flick){scroll-padding-top:46vh}}
 @media(max-width:600px) and (max-height:560px){.flick>.box:first-child{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.sh p.len{font:600 14px "IBM Plex Mono",monospace;margin-top:10px}.date{margin:-8px 0 14px!important;font-size:16px!important;color:var(--muted)}.js .date{position:absolute;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%)}html:not(.js) .clk{display:none}
+body[data-theme=light]{color-scheme:light}body[data-theme=dark]{color-scheme:dark}
+.plain{max-width:70ch;margin:0 auto;padding:24px 16px;font-size:17px}.plain li{margin:0 0 14px}
 a.hb.pwr{position:relative;isolation:isolate;text-decoration:none;color:var(--ink);border-color:color-mix(in srgb,var(--red) 70%,transparent);background:color-mix(in srgb,var(--red) 15%,var(--panel));font-weight:700;transition:color .45s .3s,border-color .7s}
 a.hb.pwr .ic{color:var(--red);transition:color .4s .5s}
 a.hb.pwr::before,a.hb.pwr::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit}

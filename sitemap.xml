@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://walkingit.com/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://walkingit.com/hack/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://walkingit.com/ticketwalk/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://walkingit.com/cloudwalk/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://walkingit.com/packetwalk/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://walkingit.com/hack/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://walkingit.com/ticketwalk/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://walkingit.com/cloudwalk/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://walkingit.com/packetwalk/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://walkingit.com/packetwalk/server-room/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://walkingit.com/it-office/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://walkingit.com/breachwalk/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://walkingit.com/breachwalk/real-attacks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://walkingit.com/breachwalk/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://walkingit.com/breachwalk/real-attacks/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://walkingit.com/breachwalk/real-attacks/wannacry/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://walkingit.com/breachwalk/real-attacks/equifax/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://walkingit.com/breachwalk/real-attacks/solarwinds/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://walkingit.com/breachwalk/real-attacks/colonial-pipeline/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://walkingit.com/breachwalk/real-attacks/marks-and-spencer/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://walkingit.com/privacy/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://walkingit.com/sources/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
