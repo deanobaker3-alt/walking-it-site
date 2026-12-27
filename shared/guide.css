@@ -18,8 +18,8 @@
 .bot .nh{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .bot .nh .sp{flex:1}
 .narr .nb{flex:1;min-height:0;overflow:auto;padding:12px 14px 12px}
-.bot .nf{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
-.bot .nf .ctrl{margin-left:auto}
+.bot .nf{display:flex;align-items:center;gap:8px;row-gap:6px;flex-wrap:wrap;min-width:0;padding:8px 12px;border-top:1px solid var(--line)}
+.bot .nf .ctrl{margin-left:auto;flex-wrap:wrap;justify-content:flex-end;min-width:0}
 .bot #spdMenu .menu{bottom:calc(100% + 6px);top:auto;z-index:70}
 .sw2{display:inline-flex;align-items:center;gap:7px;font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:3px 2px;border-radius:6px;white-space:nowrap}
 .sw2:hover{color:var(--text)}
@@ -268,10 +268,14 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
 .slim{width:28px;height:28px;display:none;place-items:center;border:1px solid var(--line2);border-radius:8px;color:var(--muted);flex:none;padding:0}
 .slim:hover{color:var(--text);border-color:var(--accent);background:var(--panel2)}
 .slim .ic,.rail .ic{width:16px;height:16px}
+/* the map runs the full width along the top. The details and the story sit side by side underneath it, sharing one height */
 @media (min-width:1051px){
-  #app{--cl:min(var(--ul,290px),40vw);--cr:min(var(--ur,356px),50vw);--bh:min(var(--ub,clamp(226px,31vh,320px)),calc(100vh - 240px))}
+  #app{--cl:min(var(--ul,clamp(240px,21.5vw,290px)),40vw);--cr:min(var(--ur,clamp(326px,28vw,560px)),100vw - var(--cl) - 380px);--bh:min(var(--ub,clamp(236px,38vh,420px)),calc(100vh - 240px))}
   #app.nolist{--cl:44px}#app.noinfo{--cr:44px}#app.botmin{--bh:auto}
-  #app,#app.nolist{grid-template-columns:var(--cl) minmax(0,1fr) var(--cr);grid-template-rows:auto minmax(0,1fr) var(--bh);column-gap:10px}
+  #app,#app.nolist{grid-template-columns:var(--cl) var(--cr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) var(--bh);column-gap:10px;grid-template-areas:"top top top" "side stage stage" "side info ev"}
+  /* shrunk: the details and the story fold into one slim bar, and the map gets the rest */
+  #app.botmin,#app.botmin.nolist{grid-template-areas:"top top top" "side stage stage" "side ev ev"}
+  #app.botmin .info,#app.botmin .rail.rr,#app.botmin .grip.gr{display:none!important}
   .slim{display:inline-grid}
   .side .hd{position:relative}.side .hd .slim{position:absolute;right:42px;top:7px}
   .info .ph{padding:9px 10px 9px 12px;gap:6px}.info .ph .h{letter-spacing:.3px;white-space:nowrap}.info .ph .back{padding:5px 7px;letter-spacing:0;white-space:nowrap}
@@ -290,14 +294,28 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
   .grip{display:block;position:relative;z-index:6;touch-action:none;outline-offset:-2px}
   .grip::after{content:"";position:absolute;border-radius:3px;background:var(--line2);transition:background .15s,transform .15s}
   .grip.gl{grid-area:side;justify-self:end;width:14px;margin-right:-12px;cursor:col-resize}
-  .grip.gr{grid-area:info;justify-self:start;width:14px;margin-left:-12px;cursor:col-resize}
-  .grip.gb{grid-area:ev;align-self:start;height:14px;margin-top:-12px;cursor:row-resize}
+  .grip.gr{grid-area:info;justify-self:end;width:14px;margin-right:-12px;cursor:col-resize}
+  .grip.gb{grid-row:3;grid-column:2/-1;align-self:start;height:14px;margin-top:-12px;cursor:row-resize}
   .grip.gl::after,.grip.gr::after{width:4px;height:44px;left:5px;top:calc(50% - 22px)}
   .grip.gb::after{height:4px;width:64px;top:5px;left:calc(50% - 32px)}
   .grip:hover::after,.grip:focus-visible::after,.resizing .grip:focus::after{background:var(--accent);transform:scale(1.15)}
   .rs-x,.rs-x *{cursor:col-resize!important}.rs-y,.rs-y *{cursor:row-resize!important}
   .resizing body{user-select:none}
   .bot .nf{padding-right:var(--ps-gap,66px)}
+  /* the story shares its row with the details now, so its tabs and its buttons each close up to stay on one line */
+  #app:not(.botmin) .bot .nh,.info .ph{container-type:inline-size}
+}
+@media (min-width:1051px){
+  @container (max-width:680px){
+    #app:not(.botmin) .bot .nh .tabs button{letter-spacing:.3px;padding-inline:9px}#app:not(.botmin) .bot .nh .sw2{letter-spacing:0;gap:5px}
+    #app:not(.botmin) .bot .nf .cbtn{letter-spacing:0;padding:0 8px;min-width:30px}#app:not(.botmin) .bot .nf .play{min-width:76px}#app:not(.botmin) .bot .nf .ctrl{gap:4px}
+    #app:not(.botmin) .bot .nf #spdBtn .sl{display:none}#app:not(.botmin) .bot .nf .n-cont,#app:not(.botmin) .bot .nf .n-again{padding-inline:11px;letter-spacing:.2px}
+  }
+  @container (max-width:330px){.info .ph .wi-q{display:none}}
+  @container (max-width:560px){#app:not(.botmin) .bot .nh .wi-q{display:none}#app:not(.botmin) .bot .nh .tabs button{letter-spacing:0;padding-inline:6px;font-size:11.5px}#app:not(.botmin) .bot .nh .sw2{font-size:10.5px}}
+  /* tight for room: Step goes first, then back and forward. They all have keys (S and the arrows), and the list on the left jumps to any step */
+  @container (max-width:485px){#app:not(.botmin) .bot .nf #stepBtn{display:none}}
+  @container (max-width:432px){#app:not(.botmin) .bot .nf :is(#prevBtn,#nextBtn){display:none}}
 }
 
 /* phones: the buttons over the map drop onto a second line rather than being cut off */
@@ -310,6 +328,7 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
 @media (max-width:1240px){html:not(.wi-big) .bigbtn span{display:none}.bigbtn{min-height:30px}}
 .wi-big,.wi-big body{overflow:hidden}
 .wi-big #app.dia{position:fixed;inset:0;z-index:40;height:auto;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--bh,auto);grid-template-areas:"stage" "ev";padding:10px;background:inherit}
+@media (min-width:1051px){.wi-big #app.dia:not(.botmin){--bh:min(var(--ub,clamp(226px,31vh,320px)),calc(100vh - 240px))}.wi-big .grip.gb{grid-area:ev}}
 .wi-big #app.dia>.top,.wi-big #app.dia>.side,.wi-big #app.dia>.info,.wi-big .rail,.wi-big .grip:not(.gb){display:none!important}
 @media (max-width:1050px){
   .wi-big #app.dia{padding:8px;height:100dvh;bottom:auto}

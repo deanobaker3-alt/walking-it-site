@@ -94,10 +94,10 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .brand b{font:700 16px/1.2 var(--head);letter-spacing:3px;white-space:nowrap}
 .brand b i{color:var(--red);padding-right:2px}
 [data-theme="dark"] .brand b i{text-shadow:0 0 14px rgba(255,90,110,.55)}
-.nav{display:grid;gap:18px}
-.grp{display:grid;gap:3px}
+.nav{display:grid;gap:14px}
+.grp{display:grid;gap:2px}
 .gl{margin:0 0 4px 12px;font:600 11px var(--mono);letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
-.ni{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 10px 0 12px;border-radius:10px;border:1px solid transparent;color:var(--muted);text-decoration:none;font:500 14.5px var(--font);transition:border-color .25s,background-color .25s,box-shadow .25s,color .25s}
+.ni{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px 0 12px;border-radius:10px;border:1px solid transparent;color:var(--muted);text-decoration:none;font:500 14.5px var(--font);transition:border-color .25s,background-color .25s,box-shadow .25s,color .25s}
 .ni .nl{flex:1 1 auto;min-width:0}
 .ni svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ni .lens{width:24px;height:24px;transition:transform .3s}
@@ -108,7 +108,11 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .ni .new{font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--green)}
 .ni.soon{cursor:default}
 .ni.soon .cs{font:600 11px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.biscuit{margin:auto 0 -6px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:12.5px/1.55 var(--font);color:var(--muted)}
+.small-print{margin-top:auto;padding:0 12px;font:12.5px/1.5 var(--font);color:var(--muted)}
+.small-print p{margin:0}
+.small-print .links{display:flex;flex-wrap:wrap;gap:0 11px;margin-top:4px}
+.small-print a{display:inline-flex;align-items:center;min-height:32px;color:var(--text);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent);text-underline-offset:3px}
+.small-print a:hover{text-decoration-color:var(--accent)}
 .coffee{--g:255,181,71;--ga:.5;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px dashed var(--line2);border-radius:12px;color:var(--text);text-decoration:none;transition:border-color .25s,background-color .25s,box-shadow .25s}
 .coffee svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--amber);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .coffee .steam{animation:steam 2.6s ease-in-out 3}
@@ -133,8 +137,6 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 [data-theme="light"] .status .dot{box-shadow:0 0 0 0 rgba(31,122,87,.45)}
 @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(61,220,151,0)}}
 .status:hover{border-color:var(--accent)}
-.shift{display:inline-flex;align-items:center;gap:7px;font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap}
-.shift svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .iconbtn{height:36px;min-width:36px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:600 11.5px var(--mono);letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:background .2s,border-color .2s,color .2s,transform .15s}
 .iconbtn:hover,.iconbtn.on{border-color:var(--accent);background:var(--panel2)}
 .iconbtn:active{transform:translateY(1px) scale(.98)}
@@ -161,10 +163,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .keys [aria-checked="true"] .tg{background:var(--green)}
 .keys [aria-checked="true"] .tg::after{transform:translateX(16px)}
 .content{width:100%;max-width:1560px;margin:0 auto;padding:28px 32px 0;flex:1 0 auto}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,24vw,380px);gap:28px;align-items:start}
-.col{display:flex;flex-direction:column;gap:28px;min-width:0}
-.rail{display:flex;flex-direction:column;gap:18px;min-width:0;padding-top:26px}
-.banner{display:none}
+.stack{display:flex;flex-direction:column;gap:44px;min-width:0}
 .path{margin:0 0 12px;font:600 13px var(--mono);letter-spacing:.2px;color:var(--text)}
 .path span{color:var(--muted)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--cardShadow)}
@@ -180,16 +179,25 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 [data-theme="light"] .stretch:focus-visible::after{outline-color:var(--accent)}
 .pick{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red),0 18px 40px -20px color-mix(in srgb,var(--red) 70%,transparent)!important}
 .mute{opacity:.45}
-.hero{position:relative;padding-top:26px}
-.hero::before,.hero::after{content:"";position:absolute;top:-6px;width:13px;height:13px;background:linear-gradient(var(--plus),var(--plus)) center/1px 13px no-repeat,linear-gradient(var(--plus),var(--plus)) center/13px 1px no-repeat}
-.hero::before{left:-18px}.hero::after{right:-18px}
-.kick{font:600 12px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--cyan)}
-h1{font:700 38px/1.16 var(--head);letter-spacing:0;margin:8px 0 12px}
-h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
-[data-theme="dark"] h1 i{text-shadow:0 0 14px rgba(255,90,110,.55)}
-.lede{font-size:16.5px;color:var(--muted);margin:0;max-width:800px}
-.lede b{color:var(--text);font-weight:600}
-.tick{margin-top:18px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 14px;border:1px solid #1f2c48;border-radius:10px;background:#0b1326;font:13px/1.4 var(--mono);color:#93a3c0}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 44px;align-items:center;min-height:min(620px,calc(100vh - 150px));padding:28px 12px 44px}
+.hello{margin:0;font:600 14px var(--mono);color:var(--cyan)}
+h1{font:700 clamp(34px,3.7vw,60px)/1.12 var(--head);letter-spacing:-.5px;text-wrap:balance;margin:10px 0 14px}
+.lede{font-size:18px;color:var(--muted);margin:0;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:28px 0 24px}
+.chip{font:600 15px var(--font);min-height:46px;padding:0 15px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--text);transition:background .2s,border-color .2s,color .2s,transform .15s}
+.chip:hover{border-color:var(--accent);background:var(--panel2);transform:translateY(-1px)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.answer{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.answer .btn{order:-1}
+.tip{margin:0;flex:1 1 240px;max-width:400px;font-size:15px;line-height:1.45;color:var(--muted)}
+.tip b{color:var(--text)}
+.btn.big{min-height:50px;padding:0 22px;font-size:13.5px}
+.look{display:grid;place-items:center;min-width:0}
+.look i{display:block;width:min(100%,370px);aspect-ratio:1;border-radius:50%;background:var(--lens) center/cover no-repeat;box-shadow:0 0 0 1px rgba(var(--g),.28),0 0 100px -14px rgba(var(--g),.6),0 26px 56px rgba(0,0,0,.55);transition:box-shadow .5s}
+.look i.in{animation:lookIn .5s cubic-bezier(.2,.9,.25,1.25)}
+@keyframes lookIn{from{opacity:.25;transform:scale(.9) rotate(-5deg)}to{opacity:1;transform:none}}
+.tick{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 14px;border:1px solid #1f2c48;border-radius:10px;background:#0b1326;font:13px/1.4 var(--mono);color:#93a3c0}
 [data-theme="light"] .tick{border-color:#18233d}
 .tick-line{flex:1 1 auto;min-width:0;display:flex;gap:10px;white-space:nowrap;overflow:hidden}
 .tick .tp{color:#3ddc97;flex:none}
@@ -205,27 +213,16 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 .tick-btn:hover{color:#d9e4f5;border-color:#4f8cff}
 .tick-btn svg{width:12px;height:12px;fill:currentColor}
 .tick-btn:focus-visible{outline:2px solid #52d6ff}
-.feat{display:flex;flex-wrap:wrap;overflow:hidden}
-.ft{flex:1 1 340px;min-width:0;padding:24px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:11px}
-.badge{font:600 11px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:#d42e46;color:#fff}
-[data-theme="light"] .badge{background:var(--red)}
 .wname{margin:0;display:flex;align-items:center;gap:11px;font:700 22px/1.2 var(--head);letter-spacing:2.5px}
 .wname i{color:var(--red);padding-right:2px}
 [data-theme="dark"] .wname i{text-shadow:0 0 12px rgba(255,90,110,.45)}
-.wname .lens{width:34px;height:34px}
-.feat .wname{font-size:24px}
 .tag{margin:0;font-size:15.5px;color:var(--text)}
-.first{margin:0;font-size:14px;color:var(--muted)}
-.first b{color:var(--text);font-weight:600}
-.feat .btn{margin-top:auto}
 .art{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--artbg)}
 .art i{display:block;width:108px;height:108px;border-radius:50%;background:var(--lens) center/cover no-repeat;box-shadow:0 0 0 1px rgba(var(--g),.22),0 0 52px -10px rgba(var(--g),.5),0 16px 32px rgba(0,0,0,.5);transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
 .bl:hover .art i,.bl:focus-within .art i{transform:translateY(-4px)}
-.feat .art{flex:1.2 1 340px;min-width:0;min-height:300px;border-left:1px solid var(--line)}
-.feat .art i{width:236px;height:236px;box-shadow:0 0 0 1px rgba(110,168,255,.24),0 0 70px -10px rgba(79,140,255,.55),0 20px 40px rgba(0,0,0,.55)}
 [data-theme="light"] .art{background:#f4f2e9 var(--pic) center/cover no-repeat}
 [data-theme="light"] .art i{display:none}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .tile{display:flex;flex-direction:column;overflow:hidden}
 .tile .art{aspect-ratio:3/2;border-bottom:1px solid var(--line)}
 .tb2{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
@@ -235,7 +232,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 .meta{margin:auto 0 0;padding-top:4px;font:600 12px var(--mono);color:var(--accent)}
 [data-theme="dark"] .meta{color:#6ea8ff}
 .meta.plain{color:var(--muted)}
-.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .room{display:flex;flex-direction:column;overflow:hidden}
 .shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b1428;border-bottom:1px solid var(--line)}
 [data-theme="light"] .shot{background:#e6ebf3}
@@ -244,16 +241,16 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 .bl:hover .shot img,.bl:focus-within .shot img{transform:scale(1.03)}
 .rname{margin:0;font:700 16px/1.25 var(--head);letter-spacing:1.6px;text-transform:uppercase}
 .area.g{color:var(--green)}
-.room.wide{flex-direction:row}.room.wide .shot{flex:1 1 50%;aspect-ratio:auto;min-height:230px;border-bottom:0;border-right:1px solid var(--line)}.room.wide .shot img{position:absolute;inset:0}.room.wide .tb2{flex:1 1 50%;justify-content:center}
-@media(max-width:640px){.room.wide{flex-direction:column}.room.wide .shot{flex:none;min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}}
 .room.soon{border-style:dashed;box-shadow:none}
 .room.soon .shot img{opacity:.42}
 .room.soon .cs{position:absolute;inset:0;display:grid;place-items:center}
 .room.soon .cs b{padding:7px 12px;border-radius:8px;border:1px solid rgba(233,238,248,.22);background:rgba(11,20,40,.8);font:600 12px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:#e9eef8}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.how div{border-top:2px solid var(--c);padding:12px 2px 0}
-.how b{display:block;font:600 11px var(--mono);letter-spacing:1.3px;text-transform:uppercase;color:var(--c)}
-.how p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.s-what{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.s-what h2{margin:0;font:700 26px/1.2 var(--head)}
+.how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how li{border-top:2px solid var(--c);padding:10px 2px 0;font-size:14.5px;color:var(--muted)}
+.how b{display:block;font:600 15.5px var(--font);color:var(--text)}
+.week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 .hdh{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
 .hdh:empty{min-height:166px}
 .hdh .wm{font:700 12px var(--head);letter-spacing:1.6px}
@@ -268,7 +265,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 [data-theme="light"] .hdh .live{color:#0b6b45}
 .news{padding:14px 18px 16px}
 .news:empty{min-height:180px}
-.news h2,.picker h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 11.5px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--text)}
+.news h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 11.5px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--text)}
 .news h2::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
 [data-theme="light"] .news h2::before{box-shadow:none}
 .news ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -276,13 +273,6 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 .news time{font:600 11.5px var(--mono);color:var(--muted);white-space:nowrap}
 .news a{color:var(--text);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent);text-underline-offset:3px}
 .news a:hover{text-decoration-color:var(--accent)}
-.picker{padding:16px 18px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font:500 12.5px var(--mono);padding:7px 11px;border-radius:7px;border:1px solid var(--line2);color:var(--text);transition:background .2s,border-color .2s,color .2s}
-.chip:hover{border-color:var(--accent)}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accentText);box-shadow:0 4px 12px -4px var(--accent)}
-.tip{margin:12px 0 0;font-size:13.5px;color:var(--muted);min-height:42px;line-height:1.5}
-.tip b{color:var(--text)}
 .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:40px;padding:0 16px;border-radius:9px;border:1px solid var(--line2);font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase;text-decoration:none;color:var(--text);transition:background .2s,border-color .2s,box-shadow .25s,transform .15s}
 .btn:hover{border-color:var(--accent)}
 .btn:active{transform:translateY(1px) scale(.98)}
@@ -292,10 +282,7 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 .btn.full{width:100%}
 .btn .arr{transition:transform .2s}
 .btn:hover .arr,.bl:hover .btn .arr{transform:translateX(3px)}
-[data-theme="light"] .banner{display:block;grid-column:1/-1;aspect-ratio:1800/520;border-radius:22px;border:1px solid var(--line);background:#f4f2e9 url(art/hub-banner.svg) center/100% auto no-repeat}
-[data-theme="light"] .hero{z-index:2;margin-top:-118px;max-width:860px;padding:28px 30px;border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 60px -10px rgba(60,55,30,.18)}
-[data-theme="light"] .hero::before,[data-theme="light"] .hero::after{display:none}
-[data-theme="light"] .rail{padding-top:0}
+[data-theme="light"] .look i{width:min(100%,460px);aspect-ratio:3/2;border-radius:20px;background-image:var(--pic);box-shadow:0 0 0 1px var(--line),0 24px 50px -26px rgba(var(--g),.7)}
 .foot{width:100%;max-width:1560px;margin:44px auto 0;padding:18px 32px 34px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
 .foot b{color:var(--text);font-weight:600}
 .foot .fl{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
@@ -325,10 +312,11 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
 @keyframes toast{0%{opacity:0;transform:translateY(10px)}10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 .navscrim{position:fixed;inset:0;z-index:65;background:rgba(3,6,14,.55);animation:fadeIn .2s both}
 [data-theme="light"] .navscrim{background:rgba(40,36,20,.3)}
+@media (min-width:1100px) and (max-width:1340px){.chips{gap:8px}.chip{padding:0 11px;font-size:14px}}
+@media (max-width:1099px),(max-height:800px){.side{gap:12px;padding:12px 14px}.nav{gap:9px}.gl{margin-bottom:2px}.coffee{padding:8px 12px}}
 @media (min-width:1600px){
   :root,[data-theme="dark"],[data-theme="light"]{--fs:16px}
-  h1{font-size:42px}
-  .lede{font-size:17.5px}
+  .lede{font-size:19px}
 }
 @media (max-width:1099px){
   .app{display:block}
@@ -337,15 +325,10 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
   .menuBtn,.top .brand{display:inline-flex}
   .top{padding:12px 22px;flex-wrap:wrap}
   .top .status{order:9;flex-basis:100%;justify-content:flex-start}
-  .shift{display:none}
   .content{padding:22px 22px 0}
   .foot{padding:18px 22px 30px}
-  .grid{display:flex;flex-direction:column;align-items:stretch;gap:24px}
-  .col,.rail{display:contents}
-  .banner{order:0}.hero{order:1}.s-week{order:2}.s-start{order:3}.picker{order:4}.s-walks{order:5}.s-rooms{order:6}.news{order:7}.s-how{order:8}
-  .hero::before,.hero::after{display:none}
-  .hero{padding-top:6px}
-  [data-theme="light"] .hero{margin-top:-64px;margin-left:14px;margin-right:14px;padding:22px}
+  .hero{min-height:0;gap:20px 32px;padding:24px 4px 36px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
   .tiles{grid-template-columns:1fr}
@@ -353,23 +336,29 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
   .tile .art{width:38%;flex:none;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
   .tile .art i{width:72px;height:72px}
   .rooms{grid-template-columns:1fr}
-  .how{grid-template-columns:1fr;gap:12px}
+  .how,.week{grid-template-columns:minmax(0,1fr);gap:12px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .look{order:-1}
+  .look i{width:148px}
+  [data-theme="light"] .look i{width:210px;border-radius:14px}
+  .stack{gap:36px}
   #keysWrap{display:none}
 }
 @media (max-width:640px){
   .top{padding:10px 14px;gap:8px}
   .top .lbl,.top .iconbtn kbd{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-  .status .st-x{display:none}
+  .top .status{display:none}
   .content{padding:16px 14px 0}
   .foot{padding:16px 14px 28px}
-  h1{font-size:27px}
-  .lede{font-size:15.5px}
+  .hero{padding:10px 2px 34px;gap:16px}
+  h1{font-size:33px;margin:6px 0 10px}
+  .lede{font-size:16px}
+  .chips{gap:8px;margin:20px 0}
+  .chip{min-height:44px;padding:0 15px;font-size:14.5px}
+  .answer .btn{width:100%}
+  .tip{order:-2;flex-basis:100%;max-width:none}
+  .s-what h2{font-size:22px}
   .tick .ts{display:none}
-  .ft{padding:20px}
-  .feat .art{min-height:210px;border-left:0;border-top:1px solid var(--line);order:-1}
-  .feat .art i{width:170px;height:170px}
-  [data-theme="light"] .banner{aspect-ratio:16/9;background-size:cover}
-  [data-theme="light"] .hero{margin-top:-40px;margin-left:8px;margin-right:8px;padding:18px}
 }
 @media (max-width:420px){
   .tick .tw{display:none}
@@ -422,18 +411,19 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
     </div>
     <div class="grp">
       <h2 class="gl">Rooms</h2>
-      <a class="ni wi g-room" href="packetwalk/server-room/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="7" rx="1.5"/><rect x="5" y="14" width="14" height="7" rx="1.5"/><path d="M8.5 6.5h.01M8.5 17.5h.01"/></svg><span class="nl">Server Room</span><span class="new">New</span></a>
-      <a class="ni wi g-cloud" href="it-office/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="nl">IT Office</span><span class="new">New</span></a>
+      <a class="ni wi g-room" href="packetwalk/server-room/" data-since="2026-12-19"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="7" rx="1.5"/><rect x="5" y="14" width="14" height="7" rx="1.5"/><path d="M8.5 6.5h.01M8.5 17.5h.01"/></svg><span class="nl">Server Room</span></a>
+      <a class="ni wi g-cloud" href="it-office/" data-since="2026-12-20"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="nl">IT Office</span></a>
     </div>
     <div class="grp">
       <h2 class="gl">Practice</h2>
-      <a class="ni wi g-breach" href="breachwalk/real-attacks/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg><span class="nl">Real attacks</span><span class="new">New</span></a>
+      <a class="ni wi g-breach" href="breachwalk/real-attacks/" data-since="2026-12-23"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg><span class="nl">Real attacks</span></a>
       <a class="ni wi g-hdh" href="hack/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg><span class="nl">Hump Day Hack</span><kbd aria-hidden="true">H</kbd></a>
-      <a class="ni wi g-news" href="#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg><span class="nl">What's new</span></a>
-      <a class="ni wi" href="sources/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M9 7.5h7M9 11h5"/></svg><span class="nl">Sources</span></a>
     </div>
   </nav>
-  <p class="biscuit">Free, no sign-up. Your progress stays in your browser.<br>No cookies. Not even the biscuit kind.</p>
+  <div class="small-print">
+    <p>Free, no sign-up, no cookies. Not even the biscuit kind.</p>
+    <p class="links"><a href="#news">What's new</a><a href="sources/">Sources</a><a href="privacy/">Privacy</a></p>
+  </div>
   <a class="coffee" href="https://buymeacoffee.com/deanbaker1x" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h13v4.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11.5h1.6a2.4 2.4 0 0 1 0 4.8H16.6"/><path class="steam" d="M8 3.5c-1 1 1 2 0 3.2M12 3.5c-1 1 1 2 0 3.2"/></svg>
     <span><b><span>sudo</span> buy-me-a-coffee</b><small>Enjoying it? Help support me with a coffee.</small><span class="sr"> (opens Buy Me a Coffee in a new tab)</span></span>
@@ -446,44 +436,39 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
     <a class="brand" href="#top" aria-label="Walking IT home"><span class="lens" aria-hidden="true"><img src="shared/brand/walkingit-lens-128.webp" alt="" width="30" height="30"></span><b>WALKING <i>IT</i></b></a>
     <a class="status" id="status" href="#news"><span class="dot" aria-hidden="true"></span><b>All systems operational</b><span class="st-x" id="statusX">4 walks · 39 scenarios · updated 23 Dec</span></a>
     <span class="sp"></span>
-    <span class="shift" id="shift" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg><span id="shiftT"></span></span>
-    <div class="dd" id="keysWrap"><button class="iconbtn" id="keysBtn" aria-expanded="false" aria-controls="keysBox"><kbd aria-hidden="true">?</kbd><span class="lbl">Shortcuts</span></button><div id="keysBox"></div></div>
+    <div class="dd" id="keysWrap"><button class="iconbtn" id="keysBtn" aria-expanded="false" aria-controls="keysBox"><kbd aria-hidden="true">?</kbd><span class="sr">Shortcuts</span></button><div id="keysBox"></div></div>
     <button class="iconbtn" id="aboutBtn" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".55" class="fill"/></svg><span class="lbl">About</span></button>
     <div class="dd"><button class="iconbtn" id="themeBtn" aria-haspopup="menu" aria-expanded="false"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6z" class="fill"/></svg><span class="lbl">Theme</span><kbd aria-hidden="true">T</kbd></button><div id="themeMenu"></div></div>
   </header>
 
   <main class="content" id="main" tabindex="-1">
-    <div class="grid">
-      <div class="banner" aria-hidden="true"></div>
-      <div class="col">
-        <section class="hero" aria-labelledby="h1">
-          <div class="kick">Real IT problems, one step at a time</div>
-          <h1 id="h1">Real <i>IT</i>. The way it actually happens.</h1>
-          <p class="lede">Four free, interactive walks for IT new starters. Pick an area, press play and watch a real problem unfold step by step, with the <b>logs, tickets and admin screens you'd really see</b>. Plain English first, technical detail one click away.</p>
-          <div class="tick" id="tick">
-            <span class="tick-line" aria-hidden="true"><span class="tp">$ tail -f walks.log</span><span class="tt" id="tickT">08:58:10</span><span class="ts" id="tickS">Service desk · ticket</span><span class="tm"><span id="tickM">INC-31872 logged: locked out, 3rd time this week</span><span class="cur">▍</span></span><span class="tw" id="tickW" data-k="ticket">Ticketwalk</span></span>
-            <span class="sr">Lines from the walks' logs, typed out one at a time.</span>
-            <button class="tick-btn" id="tickBtn" aria-pressed="false" hidden><span class="sr" id="tickBtnT">Pause the log</span><svg viewBox="0 0 12 12" aria-hidden="true" id="tickIc"><rect x="2" y="1.5" width="3" height="9"/><rect x="7" y="1.5" width="3" height="9"/></svg></button>
-          </div>
-        </section>
+    <section class="hero g-ticket" id="hero" aria-labelledby="h1" style="--lens:url(shared/brand/ticketwalk-lens-512.webp);--pic:url(art/ticket.svg)">
+      <div class="ask">
+        <p class="hello" id="hello">Hello. Kettle's on.</p>
+        <h1 id="h1">Where do you sit?</h1>
+        <p class="lede">Free walkthroughs of real <i class="itr">IT</i> problems, in plain English. Pick your desk and we'll show you where to start.</p>
+        <div class="chips" id="chips" role="group" aria-labelledby="h1"><button class="chip" data-role="new" aria-pressed="false">New to IT</button><button class="chip" data-role="desk" aria-pressed="false">Service desk</button><button class="chip" data-role="m365" aria-pressed="false">Microsoft 365</button><button class="chip" data-role="net" aria-pressed="false">Networking</button><button class="chip" data-role="sec" aria-pressed="false">Security</button></div>
+        <div class="answer">
+          <p class="tip" id="tip" aria-live="polite">Not sure? Start with <b>Ticketwalk</b>. It's the day-one job.</p>
+          <a class="btn pri big" id="goWalk" href="ticketwalk/index.html"><span id="goName">Start Ticketwalk</span> <span class="arr" aria-hidden="true">›</span></a>
+        </div>
+      </div>
+      <span class="look" aria-hidden="true"><i id="look"></i></span>
+    </section>
 
-        <section class="s-start" aria-labelledby="startH">
-          <h2 class="path" id="startH"><span aria-hidden="true">~/</span>start-here</h2>
-          <article class="feat card bl g-ticket" data-id="ticket" style="--lens:url(shared/brand/ticketwalk-lens-512.webp);--pic:url(art/ticket.svg)">
-            <div class="ft">
-              <span class="badge">Start here</span>
-              <h3 class="wname"><span class="lens" aria-hidden="true"><img src="shared/brand/ticketwalk-lens-128.webp" alt="" width="34" height="34"></span><span>TICKET<i>WALK</i></span></h3>
-              <p class="tag">Work real service desk tickets, from logged to closed.</p>
-              <p class="first">First ticket: <b>Locked out every morning</b> · 8 tickets</p>
-              <a class="btn pri stretch" href="ticketwalk/index.html"><span>Start Ticketwalk</span> <span class="arr" aria-hidden="true">›</span></a>
-            </div>
-            <span class="art" aria-hidden="true"><i></i></span>
-          </article>
-        </section>
-
-        <section class="s-walks" id="walks" aria-labelledby="walksH">
-          <h2 class="path" id="walksH"><span aria-hidden="true">~/</span>walks</h2>
-          <div class="tiles">
+    <div class="stack">
+      <section class="s-walks" id="walks" aria-labelledby="walksH">
+        <h2 class="path" id="walksH"><span aria-hidden="true">~/</span>walks</h2>
+        <div class="tiles">
+            <article class="tile card bl g-ticket" data-id="ticket" style="--lens:url(shared/brand/ticketwalk-lens-512.webp);--pic:url(art/ticket.svg)">
+              <span class="art" aria-hidden="true"><i></i></span>
+              <div class="tb2">
+                <div class="area">Service desk</div>
+                <h3 class="wname"><a class="stretch" href="ticketwalk/index.html" aria-label="Ticketwalk">TICKET<i>WALK</i></a></h3>
+                <p class="tag">Work real service desk tickets, from logged to closed.</p>
+                <p class="meta">8 tickets <span aria-hidden="true">›</span></p>
+              </div>
+            </article>
             <article class="tile card bl g-cloud" data-id="cloud" style="--lens:url(shared/brand/cloudwalk-lens-512.webp);--pic:url(art/cloud.svg)">
               <span class="art" aria-hidden="true"><i></i></span>
               <div class="tb2">
@@ -511,25 +496,35 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
                 <p class="meta">15 attacks · 55 defences <span aria-hidden="true">›</span></p>
               </div>
             </article>
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="s-real" aria-labelledby="realH">
-          <h2 class="path" id="realH"><span aria-hidden="true">~/</span>real-attacks</h2>
-          <article class="room wide card bl g-breach">
+      <section class="s-what" aria-labelledby="whatH">
+        <h2 id="whatH">Real <i class="itr">IT</i>. The way it actually happens.</h2>
+        <ol class="how">
+          <li style="--c:var(--cyan)"><b>Pick a problem</b> A ticket, a fault or an attack.</li>
+          <li style="--c:var(--amber)"><b>Watch it play</b> With the logs and screens you'd really see.</li>
+          <li style="--c:var(--green)"><b>Switch on the fix</b> Play it again and see what changes.</li>
+        </ol>
+          <div class="tick" id="tick">
+            <span class="tick-line" aria-hidden="true"><span class="tp">$ tail -f walks.log</span><span class="tt" id="tickT">08:58:10</span><span class="ts" id="tickS">Service desk · ticket</span><span class="tm"><span id="tickM">INC-31872 logged: locked out, 3rd time this week</span><span class="cur">▍</span></span><span class="tw" id="tickW" data-k="ticket">Ticketwalk</span></span>
+            <span class="sr">Lines from the walks' logs, typed out one at a time.</span>
+            <button class="tick-btn" id="tickBtn" aria-pressed="false" hidden><span class="sr" id="tickBtnT">Pause the log</span><svg viewBox="0 0 12 12" aria-hidden="true" id="tickIc"><rect x="2" y="1.5" width="3" height="9"/><rect x="7" y="1.5" width="3" height="9"/></svg></button>
+          </div>
+      </section>
+
+      <section class="s-rooms" aria-labelledby="roomsH">
+        <h2 class="path" id="roomsH"><span aria-hidden="true">~/</span>have-a-go</h2>
+        <div class="rooms">
+            <article class="room card bl g-breach">
             <span class="shot" aria-hidden="true"><img class="on-dark" src="art/real-attacks.webp" alt="" width="1680" height="1239" loading="lazy" decoding="async"><img class="on-light" src="art/real-attacks-light.webp" alt="" width="1680" height="1239" loading="lazy" decoding="async"></span>
             <div class="tb2">
               <div class="area g">Breachwalk</div>
               <h3 class="rname"><a class="stretch" href="breachwalk/real-attacks/">Real attacks</a></h3>
-              <p class="tag">Five attacks that really happened, from WannaCry to M&amp;S. Make the big calls, see what would have stopped it, then read the whole story.</p>
+              <p class="tag">Five that really happened, from WannaCry to M&amp;S. What would you have done?</p>
               <p class="meta">5 attacks · 15 decisions <span aria-hidden="true">›</span></p>
             </div>
           </article>
-        </section>
-
-        <section class="s-rooms" aria-labelledby="roomsH">
-          <h2 class="path" id="roomsH"><span aria-hidden="true">~/</span>rooms</h2>
-          <div class="rooms">
             <article class="room card bl g-room">
               <span class="shot" aria-hidden="true"><img class="on-dark" src="art/server-room.webp" alt="" width="1680" height="1239" loading="lazy" decoding="async"><img class="on-light" src="art/server-room-light.webp" alt="" width="1680" height="1239" loading="lazy" decoding="async"></span>
               <div class="tb2">
@@ -548,31 +543,16 @@ h1 i{color:var(--red);padding-right:2px;letter-spacing:2px}
                 <p class="meta">22 steps · 4 tickets <span aria-hidden="true">›</span></p>
               </div>
             </article>
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="s-how" aria-labelledby="howH">
-          <h2 class="path" id="howH"><span aria-hidden="true">~/</span>how-it-works</h2>
-          <div class="how">
-            <div style="--c:var(--cyan)"><b>1 · Pick a scenario</b><p>A ticket, a fault or an attack, each one based on a real-world problem.</p></div>
-            <div style="--c:var(--amber)"><b>2 · Watch it play</b><p>Step by step, with the evidence a professional would actually see.</p></div>
-            <div style="--c:var(--green)"><b>3 · Switch on the fix</b><p>Replay with a fix or defence on and see exactly what changes.</p></div>
-          </div>
-        </section>
-      </div>
-
-      <div class="rail">
-        <section class="s-week" aria-labelledby="weekH">
-          <h2 class="path" id="weekH"><span aria-hidden="true">~/</span>this-week</h2>
+      <section class="s-week" aria-labelledby="weekH">
+        <h2 class="path" id="weekH"><span aria-hidden="true">~/</span>this-week</h2>
+        <div class="week">
           <div class="hdh card bl g-hdh" id="hdh"></div>
-        </section>
-        <section class="news card" id="news" aria-labelledby="newsH"></section>
-        <section class="picker card" aria-labelledby="pickH">
-          <h2 id="pickH">Where do you sit?</h2>
-          <div class="chips" id="chips"><button class="chip" data-role="new" aria-pressed="false">New to IT</button><button class="chip" data-role="desk" aria-pressed="false">Service desk</button><button class="chip" data-role="m365" aria-pressed="false">Microsoft 365</button><button class="chip" data-role="net" aria-pressed="false">Networking</button><button class="chip" data-role="sec" aria-pressed="false">Security</button></div>
-          <p class="tip" id="tip" aria-live="polite">Pick one and we'll point you at the right walk. Not sure? Start with Ticketwalk.</p>
-        </section>
-      </div>
+          <section class="news card" id="news" aria-labelledby="newsH"></section>
+        </div>
+      </section>
     </div>
   </main>
 
