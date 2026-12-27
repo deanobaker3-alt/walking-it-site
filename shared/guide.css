@@ -270,7 +270,7 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
 .slim .ic,.rail .ic{width:16px;height:16px}
 /* the map runs the full width along the top. The details and the story sit side by side underneath it, sharing one height */
 @media (min-width:1051px){
-  #app{--cl:min(var(--ul,clamp(240px,21.5vw,290px)),40vw);--cr:min(var(--ur,clamp(326px,28vw,560px)),100vw - var(--cl) - 380px);--bh:min(var(--ub,clamp(236px,38vh,420px)),calc(100vh - 240px))}
+  #app{--cl:min(var(--ul,clamp(240px,21.5vw,290px)),40vw,100vw - 770px);--cr:min(var(--ur,clamp(326px,28vw,560px)),100vw - var(--cl) - 440px);--bh:min(var(--ub,clamp(236px,38vh,420px)),calc(100vh - 290px))}
   #app.nolist{--cl:44px}#app.noinfo{--cr:44px}#app.botmin{--bh:auto}
   #app,#app.nolist{grid-template-columns:var(--cl) var(--cr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) var(--bh);column-gap:10px;grid-template-areas:"top top top" "side stage stage" "side info ev"}
   /* shrunk: the details and the story fold into one slim bar, and the map gets the rest */
@@ -278,7 +278,7 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
   #app.botmin .info,#app.botmin .rail.rr,#app.botmin .grip.gr{display:none!important}
   .slim{display:inline-grid}
   .side .hd{position:relative}.side .hd .slim{position:absolute;right:42px;top:7px}
-  .info .ph{padding:9px 10px 9px 12px;gap:6px}.info .ph .h{letter-spacing:.3px;white-space:nowrap}.info .ph .back{padding:5px 7px;letter-spacing:0;white-space:nowrap}
+  .info .ph{padding:9px 10px 9px 12px;gap:6px;flex-wrap:wrap}.info .ph .h{letter-spacing:.3px;white-space:nowrap}.info .ph .back{padding:5px 7px;letter-spacing:0;white-space:nowrap}
   .info .ph .slim,.info .ph .wi-q{margin-left:0}
   #app.nolist .side,#app.noinfo .info{display:none}
   #app.nolist .rail:not(.rr),#app.noinfo .rail.rr{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0;min-height:0;overflow:hidden;color:var(--muted);cursor:pointer}
@@ -312,6 +312,7 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
     #app:not(.botmin) .bot .nf #spdBtn .sl{display:none}#app:not(.botmin) .bot .nf .n-cont,#app:not(.botmin) .bot .nf .n-again{padding-inline:11px;letter-spacing:.2px}
   }
   @container (max-width:330px){.info .ph .wi-q{display:none}}
+  @container (max-width:300px){.info .ph .back{letter-spacing:-.3px;padding-inline:5px}}
   @container (max-width:560px){#app:not(.botmin) .bot .nh .wi-q{display:none}#app:not(.botmin) .bot .nh .tabs button{letter-spacing:0;padding-inline:6px;font-size:11.5px}#app:not(.botmin) .bot .nh .sw2{font-size:10.5px}}
   /* tight for room: Step goes first, then back and forward. They all have keys (S and the arrows), and the list on the left jumps to any step */
   @container (max-width:485px){#app:not(.botmin) .bot .nf #stepBtn{display:none}}
@@ -371,3 +372,11 @@ html:has(body[data-theme="dark"]){color-scheme:dark}html:has(body[data-theme="li
 .n-cont{white-space:nowrap}.n-hint[hidden]{display:none}
 @media (max-width:420px){.bot .n-go{flex-wrap:wrap}}
 @media (max-width:420px){.wi-big .n-again{display:none}}
+/* Windows high contrast swaps our colours for the system's, so "on" needs saying in the system's own colours */
+@media (forced-colors:active){
+  .sw2 .tk{border:1px solid ButtonText}
+  .sw2[aria-checked="true"] .tk,.stage-bar .seg .on,.tabs [aria-selected="true"],.ctabs .on,.tile.on,.steps li.cur .n,.defbtn.on,#diaBtn.on{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}
+  .ctabs .on *,.tabs [aria-selected="true"] *{color:HighlightText!important;background:transparent!important}
+  .grip::after{background:ButtonText}
+  #net text{fill:CanvasText!important;stroke:none!important}
+}

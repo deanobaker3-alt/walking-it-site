@@ -39,7 +39,7 @@
   --text:#d9e4f5;--muted:#93a3c0;--dim:#7d8eab;
   --red:#ff5a6e;--amber:#ffb547;--green:#3ddc97;--violet:#a98bff;--cyan:#52d6ff;
   --accent:#4f8cff;--accentText:#061226;
-  --font:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--head:"IBM Plex Mono",ui-monospace,monospace;
+  --font:"IBM Plex Sans","Plex Sans stand-in",system-ui,sans-serif;--mono:"IBM Plex Mono","Plex Mono stand-in",ui-monospace,Menlo,monospace;--head:"IBM Plex Mono","Plex Mono stand-in",ui-monospace,monospace;
   --r:14px;--fs:15px;
   --grid:rgba(120,150,210,.045);--plus:rgba(147,163,192,.5);--artbg:#0c1529;
   --cardShadow:inset 0 1px 0 rgba(255,255,255,.04),0 22px 44px -26px rgba(0,0,0,.85);
@@ -312,6 +312,7 @@ h1{font:700 clamp(34px,3.7vw,60px)/1.12 var(--head);letter-spacing:-.5px;text-wr
 @keyframes toast{0%{opacity:0;transform:translateY(10px)}10%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 .navscrim{position:fixed;inset:0;z-index:65;background:rgba(3,6,14,.55);animation:fadeIn .2s both}
 [data-theme="light"] .navscrim{background:rgba(40,36,20,.3)}
+@media (min-width:1100px) and (max-height:700px){.side{gap:8px;padding:8px 14px}.brand{padding:0 6px}.nav{gap:5px}.gl{margin-bottom:0}.ni{min-height:31px}.coffee small{display:none}.small-print a{min-height:26px}}
 @media (min-width:1100px) and (max-width:1340px){.chips{gap:8px}.chip{padding:0 11px;font-size:14px}}
 @media (max-width:1099px),(max-height:800px){.side{gap:12px;padding:12px 14px}.nav{gap:9px}.gl{margin-bottom:2px}.coffee{padding:8px 12px}}
 @media (min-width:1600px){
@@ -363,6 +364,9 @@ h1{font:700 clamp(34px,3.7vw,60px)/1.12 var(--head);letter-spacing:-.5px;text-wr
 @media (max-width:420px){
   .tick .tw{display:none}
 }
+@media (max-width:389px){.look i{width:96px}[data-theme="light"] .look i{width:140px}.hero{gap:10px;padding-top:2px}h1{font-size:30px}.chips{gap:7px;margin:14px 0}.chip{padding:0 12px;font-size:14px}}
+@media (max-width:389px) and (max-height:660px){.hero .look{display:none}}
+@media (forced-colors:active){.chip[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;border-color:Highlight;color:HighlightText}.ni.on{outline:2px solid Highlight}}
 .top .menuBtn{position:relative;isolation:isolate;color:var(--text);border-color:color-mix(in srgb,var(--red) 70%,transparent);background:color-mix(in srgb,var(--red) 15%,var(--panel));transition:color .45s .3s,border-color .7s}
 .top .menuBtn .ic{color:var(--red);transition:color .4s .5s}
 .top .menuBtn::before,.top .menuBtn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit}
@@ -375,7 +379,8 @@ h1{font:700 clamp(34px,3.7vw,60px)/1.12 var(--head);letter-spacing:-.5px;text-wr
 @keyframes wiPower{50%{filter:brightness(1.15);transform:scale(1.035,1.09)}}
 @media (prefers-reduced-motion:reduce){.top .menuBtn,.top .menuBtn .ic,.top .menuBtn::before,.top .menuBtn::after,.top .menuBtn:hover,.top .menuBtn:focus-visible,.top .menuBtn:active,.top .menuBtn.on,.top .menuBtn:hover .ic,.top .menuBtn:focus-visible .ic,.top .menuBtn:active .ic,.top .menuBtn.on .ic,.top .menuBtn:hover::before,.top .menuBtn:focus-visible::before,.top .menuBtn:active::before,.top .menuBtn.on::before,.top .menuBtn:hover::after,.top .menuBtn:focus-visible::after,.top .menuBtn:active::after,.top .menuBtn.on::after{transition:none;animation:none}}
 @media (max-width:640px) and (min-width:360px){.top .menuBtn .lbl{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none}.top .menuBtn{padding:0 10px;gap:6px}}
-@media (max-width:359px){.top .brand b{letter-spacing:1px;font-size:13px}.top{gap:6px}}
+@media (max-width:389px){.top{gap:6px}.top .brand{gap:8px}.top .brand b{letter-spacing:1.5px}}
+@media (max-width:359px){.top .brand b{letter-spacing:1px;font-size:13px}}
 @media (hover:none) and (pointer:coarse){.ni kbd,.iconbtn kbd{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
@@ -384,6 +389,7 @@ h1{font:700 clamp(34px,3.7vw,60px)/1.12 var(--head);letter-spacing:-.5px;text-wr
   .cur{animation:none}
 }
 </style>
+<noscript><style>#chips,.s-week,.small-print a[href="#news"]{display:none}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://walkingit.com/#site","name":"Walking IT","url":"https://walkingit.com/","publisher":{"@type":"Person","name":"Dean Baker"},"description":"Walking IT by Dean Baker: free, interactive walkthroughs for IT new starters. Work service desk tickets, fix Microsoft 365 and network problems, and watch cyber attacks unfold step by step, explained in plain English.","image":"https://walkingit.com/preview.jpg","inLanguage":"en-GB","isAccessibleForFree":true,"author":{"@type":"Person","name":"Dean Baker"}}</script>
 </head>
 <body data-theme="dark">
