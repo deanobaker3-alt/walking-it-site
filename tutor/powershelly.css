@@ -1,8 +1,8 @@
 
 :root{--ps-off:0px}
 .ps-launch,.ps-panel{
-  --psb:var(--panel,#0f172b);--psb2:var(--panel2,#131d36);--psl:var(--line2,var(--line,#2a3a5e));--pst:var(--text,var(--ink,#d9e4f5));--psm:var(--muted,#93a3c0);
-  --psa:var(--accent,var(--blue,#4f8cff));--psat:var(--accentText,var(--panel,#061226));--psg:var(--green,#3ddc97);--psy:var(--amber,#ffb547);--psr:var(--red,#ff5a6e);--psc:var(--cyan,var(--blue,#52d6ff));
+  --psb:var(--panel,#0f172b);--psb2:var(--panel2,color-mix(in srgb,var(--panel,#0f172b) 95%,var(--ink,#8fb0ff)));--psl:var(--line2,var(--line,#2a3a5e));--pst:var(--text,var(--ink,#d9e4f5));--psm:var(--muted,#93a3c0);
+  --psa:var(--accent,var(--blue,#4f8cff));--psat:var(--accentText,var(--panel,#061226));--psg:var(--green,var(--good,#3ddc97));--psy:var(--amber,#ffb547);--psr:var(--red,#ff5a6e);--psc:var(--cyan,var(--blue,#52d6ff));
   --psf:var(--font,"IBM Plex Sans",system-ui,sans-serif);--psmono:var(--mono,"IBM Plex Mono",ui-monospace,monospace);--psh:var(--head,var(--psmono));--psr0:14px;
   font-family:var(--psf);color:var(--pst);box-sizing:border-box}
 .ps-launch *,.ps-panel *{box-sizing:border-box}
@@ -48,8 +48,12 @@
 .ps-rel{margin:2px 0 4px;font:600 11px var(--psmono);color:var(--psm);text-transform:uppercase;letter-spacing:.6px}
 .ps-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ps-b{min-height:34px;padding:0 11px;border-radius:8px;border:1px solid var(--psl);background:var(--psb);color:var(--pst);font:500 12.5px var(--psf);cursor:pointer;text-align:left}
+a.ps-b{display:inline-flex;align-items:center;text-decoration:none}
 .ps-b:hover{border-color:var(--psa)}
 .ps-b.ps-q{font-size:12.5px;line-height:1.3;padding:7px 10px}
+.ps-btns.ps-col{flex-direction:column;align-items:stretch}.ps-opt{padding:8px 11px;line-height:1.35}.ps-opt b{font-family:var(--psmono);color:var(--psc);margin-right:5px}[data-theme="light"] .ps-opt b{color:var(--psa)}.ps-opt:disabled{opacity:.6;cursor:default}
+.ps-msg .ps-score{font:600 11.5px var(--psmono);color:var(--psm);margin:0 2px 2px}
+.ps-more{border-style:dashed}
 .ps-dl{margin:4px 0 0}.ps-dl dt{font-weight:600;margin-top:7px}.ps-dl dd{margin:1px 0 0;color:var(--psm)}
 .ps-dots{letter-spacing:3px;animation:psDots 1s steps(2) infinite}
 @keyframes psDots{50%{opacity:.35}}
