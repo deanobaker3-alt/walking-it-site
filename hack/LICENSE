@@ -23,9 +23,9 @@ email ping@walkingit.com, or message @WalkingITuk on X: https://x.com/WalkingITu
 Some parts were made by others and keep their own licences: the IBM Plex fonts
 (shared/fonts/OFL-IBM-Plex.txt), and Powershelly's language model and word list (tutor/NOTICE.txt).
 
-This work is provided "as is", without warranty of any kind. The scenarios are for learning only:
-commands, queries and settings are examples, not production instructions. As far as the law allows,
-Dean Baker isn't responsible for losses that come from using it. Nothing here limits responsibility
-that the law says can't be limited, or takes away any rights the law gives you.
+This work is free and provided "as is". The scenarios are for learning only: commands, queries and
+settings are examples, not production instructions. Dean Baker isn't responsible for what happens when
+they're used on real systems. Nothing here limits responsibility for death or injury caused by
+negligence, or for fraud, or takes away any rights the law gives you.
 
-The full terms are at https://walkingit.com/privacy/#terms
+The full terms are at https://walkingit.com/privacy/#terms. If they differ from this file, they win.
