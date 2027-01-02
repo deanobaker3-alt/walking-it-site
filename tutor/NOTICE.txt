@@ -1,0 +1,8 @@
+Powershelly, the Walking IT tutor. © 2026 Dean Baker. All rights reserved.
+
+model/ holds all-MiniLM-L6-v2 (int8), licensed under the Apache License 2.0.
+Copyright the Sentence-Transformers authors (Nils Reimers, Iryna Gurevych) and the authors of the underlying MiniLM model (Microsoft).
+Repacked into one file, with no weights changed. Full licence: apache-2.0.txt, next to this file.
+The English word list in kb.json ("english") is derived from wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq),
+whose data is licensed CC BY-SA 4.0; that list is shared under the same licence:
+https://creativecommons.org/licenses/by-sa/4.0/
